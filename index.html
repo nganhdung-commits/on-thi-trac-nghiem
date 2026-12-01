@@ -36,7 +36,8 @@
           <p>Chưa có bài nào đang phát. Hãy dán link YouTube, Playlist hoặc chọn file MP3 bên dưới!</p>
         </div>
         <div id="music-yt-wrap" class="hidden aspect-video w-full">
-          <iframe id="music-yt-iframe" class="w-full h-full" src="" title="YouTube Music Player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+          <div id="music-yt-player" class="w-full h-full"></div>
+          <iframe id="music-yt-iframe" class="hidden w-full h-full" src="" title="YouTube Music Player" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
         </div>
         <div id="music-audio-wrap" class="hidden p-3 space-y-2">
           <div id="music-audio-title" class="text-xs font-bold text-pink-400 truncate">Đang phát...</div>
@@ -62,7 +63,7 @@
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
           <button id="btn-music-repeat" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-pink-400 transition">
-            <i data-lucide="repeat-1" class="w-3.5 h-3.5"></i>
+            <i id="icon-music-repeat" data-lucide="repeat" class="w-3.5 h-3.5"></i>
             <span id="music-repeat-label">Lặp lại: Tắt</span>
           </button>
           <label for="input-local-audio" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-500 hover:underline cursor-pointer">
@@ -966,7 +967,9 @@
         musicAudioEl: document.getElementById('music-audio-el'),
         inputYtUrl: document.getElementById('input-yt-url'),
         btnAddYt: document.getElementById('btn-add-yt'),
+        musicYtPlayer: document.getElementById('music-yt-player'),
         btnMusicRepeat: document.getElementById('btn-music-repeat'),
+        iconMusicRepeat: document.getElementById('icon-music-repeat'),
         musicRepeatLabel: document.getElementById('music-repeat-label'),
         inputLocalAudio: document.getElementById('input-local-audio'),
         musicQueueCount: document.getElementById('music-queue-count'),
@@ -2081,19 +2084,19 @@
             const userCleared = Boolean(p.userCleared);
             return {
               volume: typeof p.volume === 'number' ? p.volume : 80,
-              repeat: Boolean(p.repeat),
+              repeatMode: ['off', 'one', 'all'].includes(p.repeatMode) ? p.repeatMode : (p.repeat ? 'one' : 'off'),
               queue: savedQueue.length > 0 ? savedQueue : (userCleared ? [] : [{ ...DEFAULT_MUSIC_TRACK }]),
               userCleared
             };
           }
         } catch (e) {}
-        return { volume: 80, repeat: false, queue: [{ ...DEFAULT_MUSIC_TRACK }], userCleared: false };
+        return { volume: 80, repeatMode: 'off', queue: [{ ...DEFAULT_MUSIC_TRACK }], userCleared: false };
       }
       function saveMusicPrefs() {
         try {
           localStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify({
             volume: musicVolume,
-            repeat: isMusicRepeat,
+            repeatMode: repeatMode,
             queue: musicQueue.filter(t => t.type === 'yt'),
             userCleared: musicClearedByUser
           }));
@@ -2103,18 +2106,53 @@
       const musicPrefs = loadMusicPrefs();
       let musicQueue = musicPrefs.queue;
       let musicVolume = musicPrefs.volume;
-      let isMusicRepeat = musicPrefs.repeat;
+      let repeatMode = musicPrefs.repeatMode; // 'off' | 'one' | 'all'
       let musicClearedByUser = musicPrefs.userCleared;
       let currentTrackIdx = -1;
       let isMusicPaused = false;
 
+      let ytPlayer = null;
+      let ytPlayerReady = false;
+      let pendingYtTrack = null;
+      let lastYtPlaylistIdx = -1;
+      let lastYtVideoId = null;
+
+      function ensureYtApiLoaded() {
+        if (window.YT && window.YT.Player) return true;
+        if (!document.getElementById('yt-iframe-api-script')) {
+          const tag = document.createElement('script');
+          tag.id = 'yt-iframe-api-script';
+          tag.src = 'https://www.youtube.com/iframe_api';
+          document.head.appendChild(tag);
+        }
+        return false;
+      }
+
+      window.onYouTubeIframeAPIReady = function () {
+        if (pendingYtTrack) {
+          const t = pendingYtTrack;
+          pendingYtTrack = null;
+          loadTrackIntoYtPlayer(t);
+        }
+      };
+
       function updateRepeatUI() {
         if (!el.btnMusicRepeat || !el.musicRepeatLabel) return;
-        el.musicAudioEl.loop = isMusicRepeat;
-        el.musicRepeatLabel.textContent = isMusicRepeat ? 'Lặp lại: Bật' : 'Lặp lại: Tắt';
-        el.btnMusicRepeat.className = isMusicRepeat
-          ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-pink-500/50 bg-pink-500/15 text-pink-600 dark:text-pink-400 transition'
-          : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-pink-400 transition';
+        el.musicAudioEl.loop = (repeatMode === 'one');
+        if (repeatMode === 'one') {
+          el.musicRepeatLabel.textContent = 'Lặp 1 bài';
+          if (el.iconMusicRepeat) el.iconMusicRepeat.setAttribute('data-lucide', 'repeat-1');
+          el.btnMusicRepeat.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-pink-500/50 bg-pink-500/15 text-pink-600 dark:text-pink-400 transition';
+        } else if (repeatMode === 'all') {
+          el.musicRepeatLabel.textContent = 'Lặp danh sách';
+          if (el.iconMusicRepeat) el.iconMusicRepeat.setAttribute('data-lucide', 'repeat');
+          el.btnMusicRepeat.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-indigo-500/50 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 transition';
+        } else {
+          el.musicRepeatLabel.textContent = 'Lặp lại: Tắt';
+          if (el.iconMusicRepeat) el.iconMusicRepeat.setAttribute('data-lucide', 'repeat');
+          el.btnMusicRepeat.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 hover:border-pink-400 transition';
+        }
+        lucide.createIcons();
       }
 
       function updateMiniPlayPauseUI() {
@@ -2144,6 +2182,12 @@
       }
 
       function sendYtCommand(func, args = []) {
+        if (ytPlayer && ytPlayerReady && typeof ytPlayer[func] === 'function') {
+          try {
+            ytPlayer[func](...(args || []));
+            return;
+          } catch (e) {}
+        }
         if (!el.musicYtIframe || !el.musicYtIframe.contentWindow || !el.musicYtIframe.src) return;
         try {
           el.musicYtIframe.contentWindow.postMessage(JSON.stringify({
@@ -2211,14 +2255,124 @@
           ? `&origin=${encodeURIComponent(window.location.origin)}`
           : '';
         const muteParam = state.soundEnabled ? '0' : '1';
-        const loopParam = isMusicRepeat ? '&loop=1' : '';
+        const loopParam = repeatMode !== 'off' ? '&loop=1' : '';
         if (track.kind === 'playlist' && track.listId) {
           return `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(track.listId)}&autoplay=1&enablejsapi=1&rel=0&mute=${muteParam}${loopParam}${originParam}`;
         }
-        const listParam = track.listId
-          ? `&list=${encodeURIComponent(track.listId)}`
-          : (isMusicRepeat ? `&playlist=${encodeURIComponent(track.id)}` : '');
+        const useSingleLoop = repeatMode === 'one' && track.id;
+        const listParam = useSingleLoop
+          ? `&playlist=${encodeURIComponent(track.id)}`
+          : (track.listId ? `&list=${encodeURIComponent(track.listId)}` : '');
         return `https://www.youtube.com/embed/${encodeURIComponent(track.id)}?autoplay=1&enablejsapi=1&rel=0&mute=${muteParam}${loopParam}${listParam}${originParam}`;
+      }
+
+      function handleYtPlayerStateChange(event) {
+        if (!window.YT || !window.YT.PlayerState) return;
+        const st = event.data;
+        const player = event.target;
+        if (st === window.YT.PlayerState.PLAYING) {
+          isMusicPaused = false;
+          updateMiniPlayPauseUI();
+          try {
+            if (typeof player.getPlaylistIndex === 'function') {
+              const pIdx = player.getPlaylistIndex();
+              if (typeof pIdx === 'number' && pIdx >= 0) lastYtPlaylistIdx = pIdx;
+            }
+            if (typeof player.getVideoData === 'function') {
+              const vd = player.getVideoData();
+              if (vd && vd.video_id) lastYtVideoId = vd.video_id;
+            }
+          } catch (e) {}
+        } else if (st === window.YT.PlayerState.PAUSED) {
+          isMusicPaused = true;
+          updateMiniPlayPauseUI();
+        } else if (st === window.YT.PlayerState.ENDED) {
+          if (repeatMode === 'one') {
+            try {
+              const pl = typeof player.getPlaylist === 'function' ? player.getPlaylist() : null;
+              if (Array.isArray(pl) && pl.length > 0 && lastYtPlaylistIdx >= 0) {
+                player.playVideoAt(lastYtPlaylistIdx);
+              } else if (lastYtVideoId) {
+                player.loadVideoById(lastYtVideoId);
+              } else {
+                player.seekTo(0);
+                player.playVideo();
+              }
+            } catch (e) {}
+            return;
+          }
+          try {
+            const pl = typeof player.getPlaylist === 'function' ? player.getPlaylist() : null;
+            if (Array.isArray(pl) && pl.length > 0 && lastYtPlaylistIdx >= 0 && lastYtPlaylistIdx < pl.length - 1) {
+              return; // Let YouTube playlist advance to next song inside playlist
+            }
+          } catch (e) {}
+          if (repeatMode === 'all') {
+            if (musicQueue.length > 1) {
+              playNextTrack();
+            } else {
+              try {
+                const pl = typeof player.getPlaylist === 'function' ? player.getPlaylist() : null;
+                if (Array.isArray(pl) && pl.length > 0) {
+                  player.playVideoAt(0);
+                } else {
+                  player.seekTo(0);
+                  player.playVideo();
+                }
+              } catch (e) {}
+            }
+          } else if (currentTrackIdx < musicQueue.length - 1) {
+            playTrackAt(currentTrackIdx + 1);
+          }
+        }
+      }
+
+      function loadTrackIntoYtPlayer(track) {
+        lastYtPlaylistIdx = -1;
+        lastYtVideoId = track.id || null;
+        if (!ensureYtApiLoaded()) {
+          pendingYtTrack = track;
+          el.musicYtPlayer.classList.add('hidden');
+          el.musicYtIframe.classList.remove('hidden');
+          el.musicYtIframe.src = buildYtEmbedUrl(track);
+          return;
+        }
+        el.musicYtIframe.src = '';
+        el.musicYtIframe.classList.add('hidden');
+        el.musicYtPlayer.classList.remove('hidden');
+
+        if (!ytPlayer) {
+          const playerVars = { autoplay: 1, rel: 0 };
+          if (track.listId) {
+            playerVars.listType = 'playlist';
+            playerVars.list = track.listId;
+          }
+          ytPlayer = new window.YT.Player('music-yt-player', {
+            width: '100%',
+            height: '100%',
+            videoId: track.id || undefined,
+            playerVars,
+            events: {
+              onReady: () => {
+                ytPlayerReady = true;
+                syncMusicAudioSettings();
+              },
+              onStateChange: handleYtPlayerStateChange
+            }
+          });
+          return;
+        }
+
+        if (!ytPlayerReady) {
+          pendingYtTrack = track;
+          return;
+        }
+
+        if (track.listId) {
+          ytPlayer.loadPlaylist({ list: track.listId, listType: 'playlist', index: 0 });
+        } else if (track.id) {
+          ytPlayer.loadVideoById(track.id);
+        }
       }
 
       function renderMusicQueue() {
@@ -2268,7 +2422,7 @@
           el.musicAudioEl.pause();
           el.musicAudioWrap.classList.add('hidden');
           el.musicYtWrap.classList.remove('hidden');
-          el.musicYtIframe.src = buildYtEmbedUrl(track);
+          loadTrackIntoYtPlayer(track);
         } else {
           el.musicYtIframe.src = '';
           el.musicYtWrap.classList.add('hidden');
@@ -2287,6 +2441,10 @@
 
       function stopMusicPlayer() {
         currentTrackIdx = -1;
+        pendingYtTrack = null;
+        if (ytPlayer && ytPlayerReady && typeof ytPlayer.stopVideo === 'function') {
+          try { ytPlayer.stopVideo(); } catch (e) {}
+        }
         el.musicYtIframe.src = '';
         el.musicAudioEl.pause();
         el.musicAudioEl.src = '';
@@ -2336,7 +2494,13 @@
         saveMusicPrefs();
         stopMusicPlayer();
       });
-      el.musicAudioEl.addEventListener('ended', playNextTrack);
+      el.musicAudioEl.addEventListener('ended', () => {
+        if (repeatMode === 'all') {
+          playNextTrack();
+        } else if (repeatMode === 'off' && currentTrackIdx < musicQueue.length - 1) {
+          playTrackAt(currentTrackIdx + 1);
+        }
+      });
 
       el.btnMusicMute.addEventListener('click', () => {
         state.soundEnabled = !state.soundEnabled;
@@ -2382,13 +2546,17 @@
       });
 
       el.btnMusicRepeat.addEventListener('click', () => {
-        isMusicRepeat = !isMusicRepeat;
+        const order = ['off', 'one', 'all'];
+        repeatMode = order[(order.indexOf(repeatMode) + 1) % order.length];
         saveMusicPrefs();
         updateRepeatUI();
-        if (currentTrackIdx >= 0 && musicQueue[currentTrackIdx]?.type === 'yt') {
+        if (currentTrackIdx >= 0 && musicQueue[currentTrackIdx]?.type === 'yt' && !ytPlayerReady) {
           el.musicYtIframe.src = buildYtEmbedUrl(musicQueue[currentTrackIdx]);
         }
-        showToast(isMusicRepeat ? 'Đã bật lặp lại bài hát' : 'Đã tắt lặp lại bài hát', 'info');
+        const msg = repeatMode === 'one'
+          ? 'Đã bật: Lặp 1 bài đang phát'
+          : (repeatMode === 'all' ? 'Đã bật: Lặp cả danh sách' : 'Đã tắt lặp lại');
+        showToast(msg, 'info');
       });
 
       el.inputLocalAudio.addEventListener('change', (e) => {
