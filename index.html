@@ -2410,29 +2410,11 @@
 
       function mergeSyncedQuestions(incoming) {
         if (!incoming || incoming.length === 0) return 0;
-        const onlySamples = state.questions.length > 0 && state.questions.every(q => String(q.id).startsWith('sample_'));
-        if (onlySamples) {
-          state.questions = incoming;
-          saveState();
-          return incoming.length;
-        }
-        const byId = new Map(state.questions.map(q => [q.id, q]));
-        const byText = new Map(state.questions.map(q => [q.question.toLowerCase(), q]));
-        let added = 0;
-        let updated = false;
-        incoming.forEach(q => {
-          const match = byId.get(q.id) || byText.get(q.question.toLowerCase());
-          if (!match) {
-            state.questions.push(q);
-            byId.set(q.id, q);
-            byText.set(q.question.toLowerCase(), q);
-            added += 1;
-          } else if ((!match.subject || match.subject === 'Chung') && q.subject && q.subject !== 'Chung') {
-            match.subject = q.subject;
-            updated = true;
-          }
-        });
-        if (added > 0 || updated) saveState();
+        const prevById = new Set(state.questions.map(q => q.id));
+        const added = incoming.filter(q => !prevById.has(q.id)).length;
+        const changed = added > 0 || incoming.length !== state.questions.length;
+        state.questions = incoming;
+        if (changed) saveState();
         return added;
       }
 
