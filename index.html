@@ -76,9 +76,11 @@
 
       <!-- Queue / Playlist -->
       <div class="space-y-2">
-        <div class="flex items-center justify-between">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Hàng đợi phát (<span id="music-queue-count">0</span>)</span>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-music-default" type="button" class="text-xs font-semibold text-pink-500 hover:underline">Bài mặc định</button>
+            <button id="btn-music-undo" type="button" disabled class="text-xs font-semibold text-amber-500 hover:underline disabled:opacity-40 disabled:no-underline disabled:cursor-not-allowed">Hoàn tác</button>
             <button id="btn-music-next" type="button" class="text-xs font-semibold text-indigo-500 hover:underline">Bài tiếp theo</button>
             <button id="btn-music-clear" type="button" class="text-xs font-semibold text-slate-400 hover:text-rose-500">Xóa hết</button>
           </div>
@@ -978,6 +980,8 @@
         iconMusicMute: document.getElementById('icon-music-mute'),
         inputMusicVolume: document.getElementById('input-music-volume'),
         musicVolumeLabel: document.getElementById('music-volume-label'),
+        btnMusicDefault: document.getElementById('btn-music-default'),
+        btnMusicUndo: document.getElementById('btn-music-undo'),
         btnMusicNext: document.getElementById('btn-music-next'),
         btnMusicClear: document.getElementById('btn-music-clear'),
         miniMusicBar: document.getElementById('mini-music-bar'),
@@ -2110,6 +2114,25 @@
       let musicClearedByUser = musicPrefs.userCleared;
       let currentTrackIdx = -1;
       let isMusicPaused = false;
+      const musicUndoStack = [];
+
+      function updateMusicUndoUI() {
+        if (!el.btnMusicUndo) return;
+        el.btnMusicUndo.disabled = musicUndoStack.length === 0;
+        el.btnMusicUndo.textContent = musicUndoStack.length > 0
+          ? `Hoàn tác (${musicUndoStack.length})`
+          : 'Hoàn tác';
+      }
+
+      function pushMusicUndoSnapshot() {
+        musicUndoStack.push({
+          queue: musicQueue.map(t => ({ ...t })),
+          currentTrackIdx,
+          musicClearedByUser
+        });
+        if (musicUndoStack.length > 20) musicUndoStack.shift();
+        updateMusicUndoUI();
+      }
 
       let ytPlayer = null;
       let ytPlayerReady = false;
@@ -2398,6 +2421,7 @@
           row.querySelector('.play-track-btn span:nth-child(2)').textContent = track.title;
           row.querySelector('.play-track-btn').addEventListener('click', () => playTrackAt(idx));
           row.querySelector('.del-track-btn').addEventListener('click', () => {
+            pushMusicUndoSnapshot();
             musicQueue.splice(idx, 1);
             saveMusicPrefs();
             if (currentTrackIdx === idx) {
@@ -2489,10 +2513,57 @@
       });
       el.btnMusicNext.addEventListener('click', playNextTrack);
       el.btnMusicClear.addEventListener('click', () => {
+        if (musicQueue.length === 0) return;
+        pushMusicUndoSnapshot();
         musicQueue = [];
         musicClearedByUser = true;
         saveMusicPrefs();
         stopMusicPlayer();
+      });
+
+      el.btnMusicUndo.addEventListener('click', () => {
+        if (musicUndoStack.length === 0) return;
+        const prevTrack = currentTrackIdx >= 0 ? musicQueue[currentTrackIdx] : null;
+        const snap = musicUndoStack.pop();
+        musicQueue = snap.queue;
+        musicClearedByUser = snap.musicClearedByUser;
+        saveMusicPrefs();
+        updateMusicUndoUI();
+
+        if (musicQueue.length === 0) {
+          stopMusicPlayer();
+        } else if (snap.currentTrackIdx >= 0 && snap.currentTrackIdx < musicQueue.length) {
+          const restoredTrack = musicQueue[snap.currentTrackIdx];
+          const sameActive = prevTrack && restoredTrack &&
+            prevTrack.type === restoredTrack.type &&
+            prevTrack.id === restoredTrack.id &&
+            prevTrack.listId === restoredTrack.listId &&
+            prevTrack.url === restoredTrack.url;
+          if (sameActive) {
+            currentTrackIdx = snap.currentTrackIdx;
+            renderMusicQueue();
+          } else {
+            playTrackAt(snap.currentTrackIdx);
+          }
+        } else {
+          stopMusicPlayer();
+        }
+        showToast('Đã hoàn tác thao tác hàng đợi nhạc!', 'info');
+      });
+
+      el.btnMusicDefault.addEventListener('click', () => {
+        const existingIdx = musicQueue.findIndex(t => t.type === 'yt' && t.id === DEFAULT_MUSIC_TRACK.id && !t.listId);
+        if (existingIdx !== -1) {
+          playTrackAt(existingIdx);
+          showToast('Đang phát bài mặc định!', 'success');
+          return;
+        }
+        pushMusicUndoSnapshot();
+        musicClearedByUser = false;
+        musicQueue.unshift({ ...DEFAULT_MUSIC_TRACK });
+        saveMusicPrefs();
+        playTrackAt(0);
+        showToast('Đã khôi phục và phát bài mặc định!', 'success');
       });
       el.musicAudioEl.addEventListener('ended', () => {
         if (repeatMode === 'all') {
@@ -2525,6 +2596,7 @@
         if (!raw) return;
         const parsed = parseYoutubeInput(raw);
         if (parsed) {
+          pushMusicUndoSnapshot();
           musicClearedByUser = false;
           musicQueue.push(parsed);
           saveMusicPrefs();
@@ -2562,6 +2634,7 @@
       el.inputLocalAudio.addEventListener('change', (e) => {
         const files = Array.from(e.target.files || []);
         if (files.length === 0) return;
+        pushMusicUndoSnapshot();
         const firstNewIdx = musicQueue.length;
         files.forEach(f => {
           musicQueue.push({ type: 'local', url: URL.createObjectURL(f), title: f.name });
@@ -2761,6 +2834,7 @@
       applySoundUI();
       renderDashboard();
       renderMusicQueue();
+      updateMusicUndoUI();
       updateRepeatUI();
       syncMusicAudioSettings();
       lucide.createIcons();
