@@ -813,6 +813,7 @@
               wrongIds: Array.isArray(parsed.wrongIds) ? parsed.wrongIds : [],
               totalAttempts: Number(parsed.totalAttempts) || 0,
               correctAttempts: Number(parsed.correctAttempts) || 0,
+              subjectStats: parsed.subjectStats && typeof parsed.subjectStats === 'object' ? parsed.subjectStats : {},
               soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
               theme: parsed.theme === 'light' ? 'light' : 'dark'
             };
@@ -826,6 +827,7 @@
           wrongIds: [],
           totalAttempts: 0,
           correctAttempts: 0,
+          subjectStats: {},
           soundEnabled: true,
           theme: 'dark'
         };
@@ -1146,8 +1148,26 @@
         const total = scopedQuestions.length;
         const uniqueCorrect = state.correctIds.filter(id => scopedIds.has(id)).length;
         const scopedWrongCount = state.wrongIds.filter(id => scopedIds.has(id)).length;
-        const completionPct = total > 0 ? Math.round((uniqueCorrect / total) * 100) : 0;
-        const accuracyPct = state.totalAttempts > 0 ? Math.round((state.correctAttempts / state.totalAttempts) * 100) : 0;
+        const rawCompletionPct = total > 0 ? (uniqueCorrect / total) * 100 : 0;
+        const completionPct = rawCompletionPct === 0 ? 0 : (rawCompletionPct < 10 ? Number(rawCompletionPct.toFixed(1)) : Math.round(rawCompletionPct));
+
+        let scopedTotalAttempts = 0;
+        let scopedCorrectAttempts = 0;
+        const activeSubjectList = selectedSubjects.size === 0 ? Array.from(subjectsMap.keys()) : Array.from(selectedSubjects);
+        const hasSubjectStats = state.subjectStats && Object.keys(state.subjectStats).length > 0;
+        if (hasSubjectStats) {
+          activeSubjectList.forEach(subj => {
+            const st = state.subjectStats[subj];
+            if (st) {
+              scopedTotalAttempts += Number(st.totalAttempts) || 0;
+              scopedCorrectAttempts += Number(st.correctAttempts) || 0;
+            }
+          });
+        } else if (selectedSubjects.size === 0) {
+          scopedTotalAttempts = state.totalAttempts;
+          scopedCorrectAttempts = state.correctAttempts;
+        }
+        const accuracyPct = scopedTotalAttempts > 0 ? Math.round((scopedCorrectAttempts / scopedTotalAttempts) * 100) : 0;
 
         const chaptersMap = new Map();
         scopedQuestions.forEach(q => {
@@ -1159,10 +1179,10 @@
         el.statChaptersCount.textContent = `${chaptersMap.size} chương`;
         el.statCorrectUnique.textContent = uniqueCorrect;
         el.statCompletionPct.textContent = `(${completionPct}%)`;
-        el.statCompletionBar.style.width = `${completionPct}%`;
+        el.statCompletionBar.style.width = `${Math.min(100, rawCompletionPct)}%`;
         el.statAccuracy.textContent = `${accuracyPct}%`;
-        el.statAttemptsDetail.textContent = state.totalAttempts > 0
-          ? `${state.correctAttempts}/${state.totalAttempts} lượt đúng`
+        el.statAttemptsDetail.textContent = scopedTotalAttempts > 0
+          ? `${scopedCorrectAttempts}/${scopedTotalAttempts} lượt đúng`
           : 'Chưa có lượt làm';
         el.statWrongCount.textContent = scopedWrongCount;
 
@@ -1399,8 +1419,13 @@
           selectedSet.size === correctIndices.length &&
           correctIndices.every(i => selectedSet.has(i));
 
+        const qSubj = getQuestionSubject(q);
+        if (!state.subjectStats) state.subjectStats = {};
+        if (!state.subjectStats[qSubj]) state.subjectStats[qSubj] = { totalAttempts: 0, correctAttempts: 0 };
+        state.subjectStats[qSubj].totalAttempts += 1;
         state.totalAttempts += 1;
         if (isExactMatch) {
+          state.subjectStats[qSubj].correctAttempts += 1;
           state.correctAttempts += 1;
           s.score += 1;
           if (!state.correctIds.includes(q.id)) state.correctIds.push(q.id);
@@ -1601,8 +1626,13 @@
         if (!s || s.mode !== 'flashcard') return;
         const q = s.questions[s.index];
 
+        const qSubj = getQuestionSubject(q);
+        if (!state.subjectStats) state.subjectStats = {};
+        if (!state.subjectStats[qSubj]) state.subjectStats[qSubj] = { totalAttempts: 0, correctAttempts: 0 };
+        state.subjectStats[qSubj].totalAttempts += 1;
         state.totalAttempts += 1;
         if (isKnown) {
+          state.subjectStats[qSubj].correctAttempts += 1;
           state.correctAttempts += 1;
           s.knownCount += 1;
           if (!state.correctIds.includes(q.id)) state.correctIds.push(q.id);
@@ -2016,6 +2046,7 @@
         state.wrongIds = [];
         state.totalAttempts = 0;
         state.correctAttempts = 0;
+        state.subjectStats = {};
         saveState();
         el.modalConfirmReset.classList.add('hidden');
         renderDashboard();
@@ -2401,9 +2432,9 @@
           const subject = hasExplicitSubject ? q.subject : (defaultSubject || 'Chung');
           const hasExplicitChapter = q.chapter && q.chapter !== 'Chưa phân chương';
           const chapter = hasExplicitChapter ? q.chapter : defaultChapter;
-          const stableId = q.id && !q.id.startsWith('q_')
-            ? q.id
-            : `gh_${filePrefix}_${hashText(q.question)}`;
+          const subjPrefix = hashText(subject);
+          const baseId = q.id && !q.id.startsWith('q_') ? q.id : hashText(q.question);
+          const stableId = `gh_${subjPrefix}_${filePrefix}_${baseId}`;
           return { ...q, id: stableId, subject, chapter };
         });
       }
