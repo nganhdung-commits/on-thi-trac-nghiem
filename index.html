@@ -648,6 +648,23 @@
         </div>
       </div>
 
+      <!-- Auto-sync from GitHub -->
+      <div class="rounded-xl p-3.5 bg-indigo-500/5 dark:bg-indigo-500/10 border border-indigo-500/25 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            <span>Tự động đồng bộ từ GitHub (thư mục data/)</span>
+          </span>
+          <span id="gh-sync-status" class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Tự nhận diện khi chạy trên GitHub Pages</span>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="input-gh-repo" type="text" placeholder="username/ten-repo (tự điền trên github.io)" class="flex-1 rounded-xl px-3 py-2 text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="input-gh-folder" type="text" value="data" placeholder="Thư mục (mặc định: data)" class="sm:w-32 rounded-xl px-3 py-2 text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <button id="btn-gh-sync" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition shrink-0">Đồng bộ ngay</button>
+        </div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Chỉ cần tải các file <code class="text-indigo-500">.json</code> vào thư mục <code class="text-indigo-500">data/</code> trên repo GitHub (Public), web sẽ tự nạp mỗi khi mở.</p>
+      </div>
+
       <!-- Upload .json file -->
       <div class="space-y-2">
         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cách 1: Tải lên file .json</label>
@@ -910,6 +927,10 @@
         textareaJson: document.getElementById('textarea-json'),
         importError: document.getElementById('import-error'),
         btnRestoreSamples: document.getElementById('btn-restore-samples'),
+        inputGhRepo: document.getElementById('input-gh-repo'),
+        inputGhFolder: document.getElementById('input-gh-folder'),
+        btnGhSync: document.getElementById('btn-gh-sync'),
+        ghSyncStatus: document.getElementById('gh-sync-status'),
         // Reset Modal
         btnResetProgress: document.getElementById('btn-reset-progress'),
         modalConfirmReset: document.getElementById('modal-confirm-reset'),
@@ -2242,6 +2263,179 @@
         showToast(`Đã thêm ${files.length} bài hát từ máy!`, 'success');
       });
 
+      // ========================
+      // GITHUB AUTO-SYNC (data/*.json)
+      // ========================
+      const GH_CONFIG_KEY = 'autri_gh_config_v1';
+
+      function hashText(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(36);
+      }
+
+      function detectGithubConfig() {
+        try {
+          const saved = localStorage.getItem(GH_CONFIG_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (parsed && parsed.repo) {
+              return {
+                repo: String(parsed.repo).trim(),
+                folder: (parsed.folder || 'data').trim().replace(/^\/+|\/+$/g, '') || 'data'
+              };
+            }
+          }
+        } catch (e) {}
+
+        const host = window.location.hostname || '';
+        if (host.endsWith('.github.io')) {
+          const owner = host.split('.')[0];
+          const parts = (window.location.pathname || '').split('/').filter(Boolean);
+          const repoName = parts.length > 0 ? parts[0] : host;
+          return { repo: `${owner}/${repoName}`, folder: 'data' };
+        }
+        return { repo: '', folder: 'data' };
+      }
+
+      function saveGithubConfig(repo, folder) {
+        try {
+          localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({ repo, folder }));
+        } catch (e) {}
+      }
+
+      function parseQuestionsFromRawJson(rawText, defaultChapter, filePrefix) {
+        const parsed = parseAndValidateQuestions(rawText);
+        return parsed.map((q) => {
+          const hasExplicitChapter = q.chapter && q.chapter !== 'Chưa phân chương';
+          const chapter = hasExplicitChapter ? q.chapter : defaultChapter;
+          const stableId = q.id && !q.id.startsWith('q_')
+            ? q.id
+            : `gh_${filePrefix}_${hashText(q.question)}`;
+          return { ...q, id: stableId, chapter };
+        });
+      }
+
+      function mergeSyncedQuestions(incoming) {
+        if (!incoming || incoming.length === 0) return 0;
+        const onlySamples = state.questions.length > 0 && state.questions.every(q => String(q.id).startsWith('sample_'));
+        if (onlySamples) {
+          state.questions = incoming;
+          saveState();
+          return incoming.length;
+        }
+        const existingById = new Set(state.questions.map(q => q.id));
+        const existingByText = new Set(state.questions.map(q => q.question.toLowerCase()));
+        let added = 0;
+        incoming.forEach(q => {
+          if (!existingById.has(q.id) && !existingByText.has(q.question.toLowerCase())) {
+            state.questions.push(q);
+            existingById.add(q.id);
+            existingByText.add(q.question.toLowerCase());
+            added += 1;
+          }
+        });
+        if (added > 0) saveState();
+        return added;
+      }
+
+      async function syncFromGithub({ silent = false, customRepo = null, customFolder = null } = {}) {
+        const detected = detectGithubConfig();
+        const repo = (customRepo !== null ? customRepo : detected.repo).trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+        const folder = ((customFolder !== null ? customFolder : detected.folder) || 'data').trim().replace(/^\/+|\/+$/g, '') || 'data';
+
+        if (el.inputGhRepo && repo && !el.inputGhRepo.value) el.inputGhRepo.value = repo;
+        if (el.inputGhFolder && !el.inputGhFolder.value) el.inputGhFolder.value = folder;
+
+        if (!repo || !repo.includes('/')) {
+          if (!silent) {
+            el.ghSyncStatus.textContent = 'Nhập dạng username/ten-repo';
+            showToast('Vui lòng nhập repo dạng username/ten-repo để đồng bộ.', 'error');
+          }
+          return;
+        }
+
+        if (customRepo !== null) {
+          saveGithubConfig(repo, folder);
+        }
+
+        el.ghSyncStatus.textContent = 'Đang kiểm tra thư mục GitHub...';
+        try {
+          const apiUrl = `https://api.github.com/repos/${repo}/contents/${folder}`;
+          const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
+          if (!res.ok) {
+            throw new Error(res.status === 404 ? `Không thấy thư mục "${folder}" trên ${repo}` : `Lỗi GitHub API (${res.status})`);
+          }
+          const entries = await res.json();
+          if (!Array.isArray(entries)) {
+            throw new Error(`"${folder}" không phải thư mục.`);
+          }
+          const jsonFiles = entries.filter(item =>
+            item && item.type === 'file' &&
+            item.name.toLowerCase().endsWith('.json') &&
+            item.name.toLowerCase() !== 'manifest.json' &&
+            item.download_url
+          );
+
+          if (jsonFiles.length === 0) {
+            el.ghSyncStatus.textContent = `Chưa có file .json trong ${folder}/`;
+            if (!silent) showToast(`Thư mục ${folder}/ trên GitHub chưa có file .json nào.`, 'info');
+            return;
+          }
+
+          const loadedAll = [];
+          await Promise.all(jsonFiles.map(async (file) => {
+            const fileRes = await fetch(file.download_url);
+            if (!fileRes.ok) return;
+            const rawText = await fileRes.text();
+            const baseName = file.name.replace(/\.json$/i, '');
+            try {
+              const items = parseQuestionsFromRawJson(rawText, baseName, hashText(file.name));
+              loadedAll.push(...items);
+            } catch (parseErr) {
+              // Skip invalid JSON files silently during auto-sync
+            }
+          }));
+
+          const added = mergeSyncedQuestions(loadedAll);
+          renderDashboard();
+          el.ghSyncStatus.textContent = `Đã đồng bộ ${jsonFiles.length} file (${loadedAll.length} câu)`;
+          if (!silent || added > 0) {
+            showToast(added > 0
+              ? `Đã tự động nạp ${added} câu hỏi mới từ ${jsonFiles.length} file GitHub!`
+              : `Đã kiểm tra ${jsonFiles.length} file GitHub — kho câu hỏi đã cập nhật.`, 'success');
+          }
+        } catch (err) {
+          el.ghSyncStatus.textContent = err.message || 'Không thể đồng bộ';
+          if (!silent) showToast(err.message || 'Không thể đồng bộ từ GitHub.', 'error');
+        }
+      }
+
+      if (el.btnGhSync) {
+        el.btnGhSync.addEventListener('click', () => {
+          syncFromGithub({
+            silent: false,
+            customRepo: el.inputGhRepo.value,
+            customFolder: el.inputGhFolder.value
+          });
+        });
+      }
+      if (el.inputGhRepo) {
+        el.inputGhRepo.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            syncFromGithub({
+              silent: false,
+              customRepo: el.inputGhRepo.value,
+              customFolder: el.inputGhFolder.value
+            });
+          }
+        });
+      }
+
       // Init
       applyTheme();
       applySoundUI();
@@ -2249,6 +2443,7 @@
       renderMusicQueue();
       syncMusicAudioSettings();
       lucide.createIcons();
+      syncFromGithub({ silent: true });
     })();
   </script>
 </body>
