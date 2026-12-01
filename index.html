@@ -4844,6 +4844,10 @@
         rate: 1.0,
         delaySec: 4,
         isPlaying: false,
+        isSpeakingChunk: false,
+        restartChunk: false,
+        abortCurrentChunk: null,
+        activeUtterance: null,
         timerId: null,
         countdownId: null,
         runToken: 0
@@ -4871,15 +4875,42 @@
         });
       }
 
+      function highlightAudioOption(optIdx) {
+        if (!el.audioOptionsPreview) return;
+        const rows = el.audioOptionsPreview.querySelectorAll('[data-audio-opt-idx]');
+        rows.forEach(row => {
+          const isMatch = optIdx !== null && optIdx !== undefined && Number(row.dataset.audioOptIdx) === optIdx;
+          row.className = isMatch
+            ? 'px-3 py-1.5 rounded-lg bg-cyan-500/15 border border-cyan-500 text-slate-900 dark:text-white font-semibold transition'
+            : 'px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-900/60 border border-slate-200/70 dark:border-slate-700/60 transition';
+        });
+      }
+
       function clearAudioTimers() {
         if (audioSettings.timerId) { clearTimeout(audioSettings.timerId); audioSettings.timerId = null; }
         if (audioSettings.countdownId) { clearInterval(audioSettings.countdownId); audioSettings.countdownId = null; }
       }
 
+      function sleepAudioMs(ms, token) {
+        return new Promise((resolve) => {
+          const id = setTimeout(() => resolve(token === audioSettings.runToken), ms);
+          audioSettings.timerId = id;
+        });
+      }
+
       function stopAudioPlayback() {
         audioSettings.runToken += 1;
         audioSettings.isPlaying = false;
+        audioSettings.isSpeakingChunk = false;
+        audioSettings.restartChunk = false;
+        if (typeof audioSettings.abortCurrentChunk === 'function') {
+          const fn = audioSettings.abortCurrentChunk;
+          audioSettings.abortCurrentChunk = null;
+          fn('stopped');
+        }
+        audioSettings.activeUtterance = null;
         clearAudioTimers();
+        highlightAudioOption(null);
         try {
           if ('speechSynthesis' in window) window.speechSynthesis.cancel();
         } catch (e) {}
@@ -4890,32 +4921,133 @@
         lucide.createIcons();
       }
 
-      function speakTextAsync(text, rate, token) {
-        return new Promise((resolve) => {
-          if (!('speechSynthesis' in window) || !text || !text.trim()) {
-            resolve(false);
-            return;
-          }
-          try {
-            window.speechSynthesis.cancel();
-            const utter = new SpeechSynthesisUtterance(text);
-            utter.lang = 'vi-VN';
-            utter.rate = rate || 1.0;
-            const v = preferredViVoice || pickVietnameseVoice();
-            if (v) utter.voice = v;
-            let settled = false;
-            const done = (ok) => {
-              if (settled) return;
-              settled = true;
-              resolve(ok && token === audioSettings.runToken);
-            };
-            utter.onend = () => done(true);
-            utter.onerror = () => done(false);
-            window.speechSynthesis.speak(utter);
-          } catch (e) {
-            resolve(false);
+      function splitLongSpeechChunk(text, optIndex = null, maxLen = 170) {
+        const clean = String(text || '').trim();
+        if (!clean) return [];
+        if (clean.length <= maxLen) return [{ text: clean, optIndex }];
+        const parts = clean.split(/(?<=[.!?;:])\s+/);
+        const out = [];
+        let buf = '';
+        parts.forEach(p => {
+          if (!buf) {
+            buf = p;
+          } else if ((buf.length + 1 + p.length) <= maxLen) {
+            buf += ' ' + p;
+          } else {
+            out.push({ text: buf, optIndex });
+            buf = p;
           }
         });
+        if (buf) out.push({ text: buf, optIndex });
+        return out;
+      }
+
+      function speakSingleChunkAsync(text, token) {
+        return new Promise((resolve) => {
+          if (!('speechSynthesis' in window) || !text || !text.trim() || token !== audioSettings.runToken) {
+            resolve('stopped');
+            return;
+          }
+          let settled = false;
+          let pollId = null;
+          const finish = (status) => {
+            if (settled) return;
+            settled = true;
+            if (pollId) { clearInterval(pollId); pollId = null; }
+            audioSettings.isSpeakingChunk = false;
+            audioSettings.abortCurrentChunk = null;
+            audioSettings.activeUtterance = null;
+            resolve(status);
+          };
+
+          audioSettings.abortCurrentChunk = finish;
+
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'vi-VN';
+            utter.rate = audioSettings.rate || 1.0;
+            const v = preferredViVoice || pickVietnameseVoice();
+            if (v) utter.voice = v;
+            audioSettings.activeUtterance = utter;
+            audioSettings.isSpeakingChunk = true;
+
+            utter.onend = () => {
+              if (audioSettings.restartChunk) {
+                finish('restart');
+                return;
+              }
+              if (token !== audioSettings.runToken) {
+                finish('stopped');
+                return;
+              }
+              // Guard against iOS Safari firing onend slightly before audio buffer finishes
+              if (window.speechSynthesis.speaking) {
+                let waits = 0;
+                pollId = setInterval(() => {
+                  waits += 1;
+                  if (audioSettings.restartChunk) {
+                    finish('restart');
+                  } else if (token !== audioSettings.runToken) {
+                    finish('stopped');
+                  } else if (!window.speechSynthesis.speaking || waits >= 12) {
+                    finish('done');
+                  }
+                }, 50);
+              } else {
+                finish('done');
+              }
+            };
+
+            utter.onerror = () => {
+              if (audioSettings.restartChunk) {
+                finish('restart');
+              } else if (token !== audioSettings.runToken) {
+                finish('stopped');
+              } else {
+                finish('error');
+              }
+            };
+
+            window.speechSynthesis.speak(utter);
+          } catch (e) {
+            finish('error');
+          }
+        });
+      }
+
+      async function speakChunksAsync(chunks, token, cancelFirst = false) {
+        if (!('speechSynthesis' in window) || !Array.isArray(chunks) || chunks.length === 0) return false;
+        if (cancelFirst) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          const okWait = await sleepAudioMs(90, token);
+          if (!okWait) return false;
+        }
+
+        let i = 0;
+        while (i < chunks.length) {
+          if (token !== audioSettings.runToken) return false;
+          const chunk = chunks[i];
+          highlightAudioOption(chunk.optIndex);
+          const status = await speakSingleChunkAsync(chunk.text, token);
+          if (token !== audioSettings.runToken) return false;
+
+          if (status === 'restart' || audioSettings.restartChunk) {
+            audioSettings.restartChunk = false;
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            const okPause = await sleepAudioMs(90, token);
+            if (!okPause) return false;
+            // Replay exact same chunk index i at the new rate
+            continue;
+          }
+          if (status === 'stopped') return false;
+          i += 1;
+          if (i < chunks.length) {
+            const okGap = await sleepAudioMs(70, token);
+            if (!okGap) return false;
+          }
+        }
+        highlightAudioOption(null);
+        return token === audioSettings.runToken;
       }
 
       function speakSingleQuestion(q, includeAnswer = false) {
@@ -5053,7 +5185,7 @@
         if (el.toggleAudioReadOptions.checked) {
           el.audioOptionsPreview.classList.remove('hidden');
           el.audioOptionsPreview.innerHTML = q.options.map((opt, idx) =>
-            `<div class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-900/60 border border-slate-200/70 dark:border-slate-700/60"><strong>${letters[idx] || idx + 1}.</strong> ${escapeHtml(opt)}</div>`
+            `<div data-audio-opt-idx="${idx}" class="px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-900/60 border border-slate-200/70 dark:border-slate-700/60 transition"><strong>${letters[idx] || idx + 1}.</strong> ${escapeHtml(opt)}</div>`
           ).join('');
         } else {
           el.audioOptionsPreview.classList.add('hidden');
@@ -5130,12 +5262,14 @@
         el.audioPhaseBadge.textContent = readOpts ? 'Đang đọc câu hỏi & lựa chọn...' : 'Đang đọc câu hỏi...';
         setAudioWave(true);
 
-        let questionSpeech = `Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`;
+        const qChunks = splitLongSpeechChunk(`Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`, null);
         if (readOpts) {
           const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-          questionSpeech += '. ' + q.options.map((o, i) => `Phương án ${letters[i] || i + 1}: ${cleanSpeechText(o)}`).join('. ');
+          q.options.forEach((o, i) => {
+            qChunks.push(...splitLongSpeechChunk(`Phương án ${letters[i] || i + 1}: ${cleanSpeechText(o)}`, i));
+          });
         }
-        const okQ = await speakTextAsync(questionSpeech, audioSettings.rate, token);
+        const okQ = await speakChunksAsync(qChunks, token, true);
         if (!okQ || token !== audioSettings.runToken) return;
 
         // Think countdown
@@ -5160,46 +5294,49 @@
         });
         if (token !== audioSettings.runToken) return;
 
-        // Reveal & read smart answer
+        // Reveal & read smart answer in short chunks
         revealAudioAnswerUI();
         el.audioPhaseBadge.textContent = info.isNegQuestion ? 'Đang đọc ý sai cần chọn...' : 'Đang đọc đáp án đúng...';
         setAudioWave(true);
 
         const letterStr = info.correctLetters.join(' và ');
-        let ansSpeech = '';
+        const ansChunks = [];
         if (info.isNegQuestion) {
-          ansSpeech = `Ý sai cần chọn là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+          ansChunks.push(...splitLongSpeechChunk(`Ý sai cần chọn là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`, null));
         } else if (info.kind === 'all_wrong') {
-          ansSpeech = `Không có phương án nào đúng, chọn phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+          ansChunks.push(...splitLongSpeechChunk(`Không có phương án nào đúng, chọn phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`, null));
         } else if (info.kind === 'all_above') {
           if (readOpts) {
-            ansSpeech = `Đáp án đúng là phương án ${letterStr}: Tất cả các phương án trên đều đúng.`;
+            ansChunks.push(...splitLongSpeechChunk(`Đáp án đúng là phương án ${letterStr}: Tất cả các phương án trên đều đúng.`, null));
           } else {
-            ansSpeech = `Tất cả ${info.expandedTexts.length} ý đều đúng: ${info.expandedTexts.map(cleanSpeechText).join('. ')}`;
+            ansChunks.push({ text: `Tất cả ${info.expandedTexts.length} ý đều đúng:`, optIndex: null });
+            info.expandedTexts.forEach(t => ansChunks.push(...splitLongSpeechChunk(cleanSpeechText(t), null)));
           }
         } else if (info.kind === 'combo') {
           if (readOpts) {
-            ansSpeech = `Đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+            ansChunks.push(...splitLongSpeechChunk(`Đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`, null));
           } else {
-            ansSpeech = `Các ý đúng gồm: ${info.expandedTexts.map(cleanSpeechText).join('. ')}`;
+            ansChunks.push({ text: 'Các ý đúng gồm:', optIndex: null });
+            info.expandedTexts.forEach(t => ansChunks.push(...splitLongSpeechChunk(cleanSpeechText(t), null)));
           }
         } else if (info.correctLetters.length > 1) {
-          ansSpeech = `Các đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+          ansChunks.push(...splitLongSpeechChunk(`Các đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`, null));
         } else {
-          ansSpeech = readOpts
+          const singleAns = readOpts
             ? `Đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`
             : `Đáp án đúng là: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+          ansChunks.push(...splitLongSpeechChunk(singleAns, null));
         }
 
         if (el.toggleAudioReadExplain.checked) {
           if (q.explanation && !isBoilerplateExplanation(q.explanation)) {
-            ansSpeech += '. Giải thích: ' + cleanSpeechText(q.explanation);
+            ansChunks.push(...splitLongSpeechChunk('Giải thích: ' + cleanSpeechText(q.explanation), null));
           }
           if (state.notes[q.id]) {
-            ansSpeech += '. Mẹo nhớ: ' + cleanSpeechText(state.notes[q.id]);
+            ansChunks.push(...splitLongSpeechChunk('Mẹo nhớ: ' + cleanSpeechText(state.notes[q.id]), null));
           }
         }
-        const okA = await speakTextAsync(ansSpeech, audioSettings.rate, token);
+        const okA = await speakChunksAsync(ansChunks, token, false);
         setAudioWave(false);
         if (!okA || token !== audioSettings.runToken) return;
 
@@ -5266,8 +5403,19 @@
       });
       el.audioRateBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          audioSettings.rate = parseFloat(btn.dataset.rate) || 1.0;
+          const nextRate = parseFloat(btn.dataset.rate) || 1.0;
+          if (nextRate === audioSettings.rate) return;
+          audioSettings.rate = nextRate;
           updateAudioSettingsUI();
+          if (audioSettings.isPlaying && audioSettings.isSpeakingChunk) {
+            audioSettings.restartChunk = true;
+            try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+            if (typeof audioSettings.abortCurrentChunk === 'function') {
+              const fn = audioSettings.abortCurrentChunk;
+              audioSettings.abortCurrentChunk = null;
+              fn('restart');
+            }
+          }
         });
       });
       el.audioDelayBtns.forEach(btn => {
