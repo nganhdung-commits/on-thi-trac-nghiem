@@ -57,7 +57,7 @@
       <div class="space-y-2">
         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Dán link Video hoặc Playlist YouTube</label>
         <div class="flex gap-2">
-          <input id="input-yt-url" type="text" placeholder="Dán link YouTube, Playlist (list=...) hoặc từ khóa" class="flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+          <input id="input-yt-url" type="text" placeholder="Dán link YouTube, Playlist (list=...) hoặc từ khóa rồi nhấn Enter" class="flex-1 rounded-xl px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500" />
           <button id="btn-add-yt" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-pink-600 hover:bg-pink-500 text-white transition shrink-0">Phát / Thêm</button>
         </div>
         <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
@@ -1750,7 +1750,7 @@
 
       // Keyboard shortcuts
       document.addEventListener('keydown', (e) => {
-        if (!el.modalImport.classList.contains('hidden') || !el.modalConfirmReset.classList.contains('hidden')) return;
+        if (!el.modalImport.classList.contains('hidden') || !el.modalConfirmReset.classList.contains('hidden') || !el.modalMusic.classList.contains('hidden')) return;
         if (!currentSession) return;
 
         if (currentSession.mode === 'flashcard' && !el.viewFlashcard.classList.contains('hidden')) {
@@ -1925,24 +1925,35 @@
       // BOT NHẠC HỌC BÀI (YouTube Video/Playlist + Local MP3 + Volume/Mute)
       // ========================
       const MUSIC_STORAGE_KEY = 'autri_music_prefs_v1';
+      const DEFAULT_MUSIC_TRACK = {
+        type: 'yt',
+        kind: 'video',
+        id: 'Y2AtYLblR9E',
+        listId: null,
+        title: 'Nhạc mặc định (Y2AtYLblR9E)'
+      };
       function loadMusicPrefs() {
         try {
           const raw = localStorage.getItem(MUSIC_STORAGE_KEY);
           if (raw) {
             const p = JSON.parse(raw);
+            const savedQueue = Array.isArray(p.queue) ? p.queue.filter(t => t && t.type === 'yt') : [];
+            const userCleared = Boolean(p.userCleared);
             return {
               volume: typeof p.volume === 'number' ? p.volume : 80,
-              queue: Array.isArray(p.queue) ? p.queue.filter(t => t && t.type === 'yt') : []
+              queue: savedQueue.length > 0 ? savedQueue : (userCleared ? [] : [{ ...DEFAULT_MUSIC_TRACK }]),
+              userCleared
             };
           }
         } catch (e) {}
-        return { volume: 80, queue: [] };
+        return { volume: 80, queue: [{ ...DEFAULT_MUSIC_TRACK }], userCleared: false };
       }
       function saveMusicPrefs() {
         try {
           localStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify({
             volume: musicVolume,
-            queue: musicQueue.filter(t => t.type === 'yt')
+            queue: musicQueue.filter(t => t.type === 'yt'),
+            userCleared: musicClearedByUser
           }));
         } catch (e) {}
       }
@@ -1950,6 +1961,7 @@
       const musicPrefs = loadMusicPrefs();
       let musicQueue = musicPrefs.queue;
       let musicVolume = musicPrefs.volume;
+      let musicClearedByUser = musicPrefs.userCleared;
       let currentTrackIdx = -1;
       let isMusicPaused = false;
 
@@ -2140,6 +2152,9 @@
         renderMusicQueue();
         syncMusicAudioSettings();
         el.modalMusic.classList.remove('hidden');
+        if (currentTrackIdx === -1 && musicQueue.length > 0) {
+          playTrackAt(0);
+        }
         lucide.createIcons();
       });
       el.btnCloseMusic.addEventListener('click', () => el.modalMusic.classList.add('hidden'));
@@ -2162,6 +2177,7 @@
       el.btnMusicNext.addEventListener('click', playNextTrack);
       el.btnMusicClear.addEventListener('click', () => {
         musicQueue = [];
+        musicClearedByUser = true;
         saveMusicPrefs();
         stopMusicPlayer();
       });
@@ -2185,11 +2201,12 @@
         syncMusicAudioSettings();
       });
 
-      el.btnAddYt.addEventListener('click', () => {
+      function addYoutubeFromInput() {
         const raw = el.inputYtUrl.value.trim();
         if (!raw) return;
         const parsed = parseYoutubeInput(raw);
         if (parsed) {
+          musicClearedByUser = false;
           musicQueue.push(parsed);
           saveMusicPrefs();
           el.inputYtUrl.value = '';
@@ -2198,6 +2215,14 @@
         } else {
           window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(raw)}`, '_blank', 'noopener,noreferrer');
           showToast('Đã mở YouTube để bạn tìm bài và copy link dán lại vào đây!', 'info');
+        }
+      }
+
+      el.btnAddYt.addEventListener('click', addYoutubeFromInput);
+      el.inputYtUrl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addYoutubeFromInput();
         }
       });
 
