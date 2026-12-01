@@ -228,20 +228,20 @@
 
   <!-- Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-navy-900/85 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-4xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
       <!-- Brand -->
       <button id="btn-home-logo" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
           <i data-lucide="graduation-cap" class="w-5 h-5"></i>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">AuTri Quiz</h1>
+          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight leading-tight text-slate-900 dark:text-white">AuTri Quiz</h1>
           <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Ôn tập trắc nghiệm cá nhân</p>
         </div>
       </button>
 
       <!-- Header Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <!-- Quick Search Trigger (Ctrl+K) -->
         <button id="btn-open-search" type="button" title="Tra cứu nhanh toàn kho (Ctrl+K)" aria-label="Tra cứu nhanh câu hỏi" class="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold">
           <i data-lucide="search" class="w-4 h-4 text-indigo-500"></i>
@@ -927,7 +927,10 @@
             <button id="btn-audio-reveal" type="button" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600/10 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-400 hover:text-white transition">Hiện ngay</button>
           </div>
           <div id="audio-answer-revealed" class="hidden space-y-2">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Đáp án đúng</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="audio-answer-header" class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Đáp án đúng</div>
+              <span id="audio-negative-badge" class="hidden px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-500 font-bold text-[11px]">Đề hỏi chọn ý SAI</span>
+            </div>
             <div id="audio-answers-list" class="space-y-1.5"></div>
             <p id="audio-explanation-text" class="hidden text-xs sm:text-sm text-slate-600 dark:text-slate-300 pt-1.5 border-t border-slate-200 dark:border-slate-700/70 leading-relaxed"></p>
             <p id="audio-note-text" class="hidden text-xs text-amber-600 dark:text-amber-400 font-medium"></p>
@@ -935,18 +938,18 @@
         </div>
 
         <!-- Transport Controls -->
-        <div class="flex items-center justify-center gap-3 pt-1">
-          <button id="btn-audio-prev" type="button" title="Câu trước" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95">
+        <div class="flex items-center justify-center gap-2 sm:gap-3 pt-1">
+          <button id="btn-audio-prev" type="button" title="Câu trước" class="p-3 sm:p-3.5 rounded-2xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95 shrink-0">
             <i data-lucide="skip-back" class="w-5 h-5"></i>
           </button>
-          <button id="btn-audio-play-pause" type="button" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-cyan-600/20 inline-flex items-center gap-2 transition active:scale-95">
-            <i id="icon-audio-play-pause" data-lucide="play" class="w-5 h-5 fill-current"></i>
+          <button id="btn-audio-play-pause" type="button" class="px-5 sm:px-7 py-3 sm:py-3.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-indigo-600 hover:from-cyan-500 hover:to-indigo-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-cyan-600/20 inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition active:scale-95">
+            <i id="icon-audio-play-pause" data-lucide="play" class="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0"></i>
             <span id="audio-play-label">Bắt đầu nghe</span>
           </button>
-          <button id="btn-audio-replay" type="button" title="Đọc lại câu này" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95">
+          <button id="btn-audio-replay" type="button" title="Đọc lại câu này" class="p-3 sm:p-3.5 rounded-2xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95 shrink-0">
             <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
           </button>
-          <button id="btn-audio-next" type="button" title="Câu tiếp" class="p-3.5 rounded-2xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95">
+          <button id="btn-audio-next" type="button" title="Câu tiếp" class="p-3 sm:p-3.5 rounded-2xl bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95 shrink-0">
             <i data-lucide="skip-forward" class="w-5 h-5"></i>
           </button>
         </div>
@@ -976,7 +979,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-700/70 cursor-pointer">
               <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Đọc lựa chọn A/B/C/D</span>
-              <input id="toggle-audio-read-options" type="checkbox" class="w-4 h-4 accent-cyan-600 rounded cursor-pointer" />
+              <input id="toggle-audio-read-options" type="checkbox" checked class="w-4 h-4 accent-cyan-600 rounded cursor-pointer" />
             </label>
             <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-700/70 cursor-pointer">
               <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Đọc giải thích & mẹo</span>
@@ -1644,6 +1647,8 @@
         audioAnswerMask: document.getElementById('audio-answer-mask'),
         btnAudioReveal: document.getElementById('btn-audio-reveal'),
         audioAnswerRevealed: document.getElementById('audio-answer-revealed'),
+        audioAnswerHeader: document.getElementById('audio-answer-header'),
+        audioNegativeBadge: document.getElementById('audio-negative-badge'),
         audioAnswersList: document.getElementById('audio-answers-list'),
         audioExplanationText: document.getElementById('audio-explanation-text'),
         audioNoteText: document.getElementById('audio-note-text'),
@@ -4952,11 +4957,90 @@
         el.audioAnswerRevealed.classList.remove('hidden');
       }
 
+      function cleanSpeechText(str) {
+        return String(str || '')
+          .replace(/\[AI\]\s*/gi, '')
+          .replace(/\(\s*tr\.?\s*\d+[^)]*\)/gi, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function isBoilerplateExplanation(exp) {
+        const t = cleanSpeechText(exp);
+        return !t || /^đáp án đúng được xác định theo tài liệu là/i.test(t);
+      }
+
+      function analyzeQuestionForAudio(q) {
+        const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+        const correctIdxs = getAnswerIndices(q);
+        const rawCorrectTexts = correctIdxs.map(i => q.options[i]).filter(Boolean);
+        const isNegQuestion = /tìm\s*(đáp\s*án|phương\s*án|câu|ý|luận\s*điểm)\s*(sai|không\s*đúng|không\s*chính\s*xác)|đâu\s*không\s*phải|luận\s*điểm\s*nào.*sai|chọn\s*(đáp\s*án|ý|phương\s*án)\s*sai/i.test(q.question);
+        const isAllWrong = (txt) => /đều\s*sai|không\s*có\s*(đáp\s*án|phương\s*án|ý\s*nào)|không\s*đáp\s*án\s*nào\s*đúng|tất\s*cả\s*(đều\s*)?sai|không\s*ý\s*nào\s*đúng/i.test(txt.trim());
+        const isAllOfAbove = (txt) => /tất\s*cả.*(đáp\s*án|phương\s*án|ý\s*trên|đều\s*đúng)|^tất\s*cả(\s*các)?\s*(đáp\s*án|phương\s*án|ý)?(\s*trên)?$|^cả\s*(hai|ba|bốn|2|3|4)\s*(đáp\s*án|phương\s*án|ý)?(\s*trên)?(\s*đều)?(\s*đúng)?$/i.test(txt.trim());
+        const getSpecificLetters = (txt) => {
+          const t = txt.trim();
+          const hasCombo = /^(cả\s*)?([a-f])(\s*(,|và|&|\+)\s*[a-f])+\s*(đều\s*)?(đúng|chính\s*xác)?$/i.test(t) ||
+                           /cả\s*(hai\s*)?(ý|đáp\s*án|phương\s*án)?\s*([a-f])(\s*(,|và|&)\s*[a-f])+/i.test(t);
+          if (!hasCombo) return null;
+          const lMap = { A: 0, B: 1, C: 2, D: 3, E: 4, F: 5 };
+          const matches = t.toUpperCase().match(/\b[A-F]\b/g);
+          if (!matches) return null;
+          const idxs = [...new Set(matches.map(ch => lMap[ch]).filter(idx => idx !== undefined && idx < q.options.length))];
+          return idxs.length >= 2 ? idxs : null;
+        };
+
+        let expandedTexts = [...rawCorrectTexts];
+        let kind = 'normal';
+        let headerLabel = correctIdxs.length > 1 ? `Các đáp án đúng (${correctIdxs.length})` : 'Đáp án đúng';
+
+        if (rawCorrectTexts.some(isAllWrong)) {
+          kind = 'all_wrong';
+          headerLabel = 'Không có phương án nào đúng';
+        } else {
+          let matchedLetters = null;
+          for (const ct of rawCorrectTexts) {
+            const r = getSpecificLetters(ct);
+            if (r) { matchedLetters = r; break; }
+          }
+          if (matchedLetters) {
+            const picked = matchedLetters.map(idx => q.options[idx]).filter(opt => opt && !getSpecificLetters(opt) && !isAllOfAbove(opt));
+            if (picked.length > 0) {
+              kind = 'combo';
+              expandedTexts = picked;
+              headerLabel = `Các ý đúng (${picked.length})`;
+            }
+          } else if (rawCorrectTexts.some(isAllOfAbove)) {
+            const substantive = q.options.filter(opt => !isAllOfAbove(opt) && !isAllWrong(opt));
+            if (substantive.length > 0) {
+              kind = 'all_above';
+              expandedTexts = substantive;
+              headerLabel = `Tất cả các ý đều đúng (${substantive.length})`;
+            }
+          }
+        }
+
+        if (isNegQuestion) {
+          headerLabel = 'Ý sai cần chọn';
+        }
+
+        const correctLetters = correctIdxs.map(i => letters[i] || String(i + 1));
+        return {
+          isNegQuestion,
+          kind,
+          headerLabel,
+          correctIdxs,
+          correctLetters,
+          rawCorrectTexts,
+          expandedTexts
+        };
+      }
+
       function renderAudioQuestion() {
         const s = currentSession;
         if (!s || s.mode !== 'audio') return;
         const q = s.questions[s.index];
         const total = s.questions.length;
+        const info = analyzeQuestionForAudio(q);
 
         el.audioProgressText.textContent = `${s.index + 1} / ${total}`;
         el.audioProgressBar.style.width = `${Math.round(((s.index + 1) / total) * 100)}%`;
@@ -4978,9 +5062,26 @@
         el.audioAnswerMask.classList.remove('hidden');
         el.audioAnswerRevealed.classList.add('hidden');
 
-        const correctTexts = getAnswerIndices(q).map(i => q.options[i]).filter(Boolean);
-        el.audioAnswersList.innerHTML = correctTexts.map(txt =>
-          `<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-300">${escapeHtml(txt)}</div>`
+        if (el.audioAnswerHeader) {
+          el.audioAnswerHeader.textContent = info.headerLabel;
+          el.audioAnswerHeader.className = (info.isNegQuestion || info.kind === 'all_wrong')
+            ? 'text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400'
+            : 'text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400';
+        }
+        if (el.audioNegativeBadge) {
+          el.audioNegativeBadge.classList.toggle('hidden', !info.isNegQuestion);
+        }
+
+        const boxCls = (info.isNegQuestion || info.kind === 'all_wrong')
+          ? 'p-3 rounded-xl bg-amber-500/10 border border-amber-500/35 text-sm sm:text-base font-bold text-amber-700 dark:text-amber-300'
+          : 'p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-300';
+
+        const displayItems = info.kind === 'all_above' || info.kind === 'combo'
+          ? info.expandedTexts
+          : info.correctIdxs.map(i => `${letters[i] || i + 1}. ${q.options[i]}`);
+
+        el.audioAnswersList.innerHTML = displayItems.map(txt =>
+          `<div class="${boxCls}">${escapeHtml(txt)}</div>`
         ).join('');
 
         if (q.explanation && q.explanation.trim()) {
@@ -5023,13 +5124,16 @@
         lucide.createIcons();
 
         const q = s.questions[s.index];
-        el.audioPhaseBadge.textContent = 'Đang đọc câu hỏi...';
+        const info = analyzeQuestionForAudio(q);
+        const readOpts = el.toggleAudioReadOptions.checked;
+
+        el.audioPhaseBadge.textContent = readOpts ? 'Đang đọc câu hỏi & lựa chọn...' : 'Đang đọc câu hỏi...';
         setAudioWave(true);
 
-        let questionSpeech = `Câu ${s.index + 1}. ${q.question}`;
-        if (el.toggleAudioReadOptions.checked) {
+        let questionSpeech = `Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`;
+        if (readOpts) {
           const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-          questionSpeech += '. ' + q.options.map((o, i) => `Đáp án ${letters[i] || i + 1}: ${o}`).join('. ');
+          questionSpeech += '. ' + q.options.map((o, i) => `Phương án ${letters[i] || i + 1}: ${cleanSpeechText(o)}`).join('. ');
         }
         const okQ = await speakTextAsync(questionSpeech, audioSettings.rate, token);
         if (!okQ || token !== audioSettings.runToken) return;
@@ -5056,15 +5160,44 @@
         });
         if (token !== audioSettings.runToken) return;
 
-        // Reveal & read answer
+        // Reveal & read smart answer
         revealAudioAnswerUI();
-        el.audioPhaseBadge.textContent = 'Đang đọc đáp án đúng...';
+        el.audioPhaseBadge.textContent = info.isNegQuestion ? 'Đang đọc ý sai cần chọn...' : 'Đang đọc đáp án đúng...';
         setAudioWave(true);
-        const correctTexts = getAnswerIndices(q).map(i => q.options[i]).filter(Boolean);
-        let ansSpeech = 'Đáp án đúng là: ' + correctTexts.join('. ');
+
+        const letterStr = info.correctLetters.join(' và ');
+        let ansSpeech = '';
+        if (info.isNegQuestion) {
+          ansSpeech = `Ý sai cần chọn là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+        } else if (info.kind === 'all_wrong') {
+          ansSpeech = `Không có phương án nào đúng, chọn phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+        } else if (info.kind === 'all_above') {
+          if (readOpts) {
+            ansSpeech = `Đáp án đúng là phương án ${letterStr}: Tất cả các phương án trên đều đúng.`;
+          } else {
+            ansSpeech = `Tất cả ${info.expandedTexts.length} ý đều đúng: ${info.expandedTexts.map(cleanSpeechText).join('. ')}`;
+          }
+        } else if (info.kind === 'combo') {
+          if (readOpts) {
+            ansSpeech = `Đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+          } else {
+            ansSpeech = `Các ý đúng gồm: ${info.expandedTexts.map(cleanSpeechText).join('. ')}`;
+          }
+        } else if (info.correctLetters.length > 1) {
+          ansSpeech = `Các đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+        } else {
+          ansSpeech = readOpts
+            ? `Đáp án đúng là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`
+            : `Đáp án đúng là: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`;
+        }
+
         if (el.toggleAudioReadExplain.checked) {
-          if (q.explanation && q.explanation.trim()) ansSpeech += '. Giải thích: ' + q.explanation;
-          if (state.notes[q.id]) ansSpeech += '. Mẹo nhớ: ' + state.notes[q.id];
+          if (q.explanation && !isBoilerplateExplanation(q.explanation)) {
+            ansSpeech += '. Giải thích: ' + cleanSpeechText(q.explanation);
+          }
+          if (state.notes[q.id]) {
+            ansSpeech += '. Mẹo nhớ: ' + cleanSpeechText(state.notes[q.id]);
+          }
         }
         const okA = await speakTextAsync(ansSpeech, audioSettings.rate, token);
         setAudioWave(false);
