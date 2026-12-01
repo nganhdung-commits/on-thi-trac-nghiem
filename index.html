@@ -328,6 +328,15 @@
           </div>
         </div>
 
+        <!-- Subject Multi-Select Pills -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chọn Môn học (chọn 1 hoặc nhiều)</span>
+            <span id="selected-subjects-hint" class="text-[11px] font-semibold text-indigo-500 dark:text-indigo-400">Tất cả các môn</span>
+          </div>
+          <div id="subject-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
         <!-- Chapter Select -->
         <div class="space-y-2">
           <label for="select-chapter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chọn Chương</label>
@@ -662,7 +671,7 @@
           <input id="input-gh-folder" type="text" value="data" placeholder="Thư mục (mặc định: data)" class="sm:w-32 rounded-xl px-3 py-2 text-xs bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           <button id="btn-gh-sync" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition shrink-0">Đồng bộ ngay</button>
         </div>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400">Chỉ cần tải các file <code class="text-indigo-500">.json</code> vào thư mục <code class="text-indigo-500">data/</code> trên repo GitHub (Public), web sẽ tự nạp mỗi khi mở.</p>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400">Tạo thư mục theo tên môn trong <code class="text-indigo-500">data/</code> (ví dụ <code class="text-indigo-500">data/CNXHKH/chuong1.json</code>) trên repo GitHub (Public), web sẽ tự nạp và phân loại môn mỗi khi mở.</p>
       </div>
 
       <!-- Upload .json file -->
@@ -745,6 +754,7 @@
       const SAMPLE_QUESTIONS = [
         {
           id: 'sample_1',
+          subject: 'CNXHKH',
           chapter: 'Chương 1: Nhập môn Chủ nghĩa xã hội khoa học',
           question: 'Chủ nghĩa xã hội khoa học là một trong ba bộ phận cấu thành của hệ thống lý luận nào?',
           options: [
@@ -758,6 +768,7 @@
         },
         {
           id: 'sample_2',
+          subject: 'CNXHKH',
           chapter: 'Chương 1: Nhập môn Chủ nghĩa xã hội khoa học',
           question: 'Tác phẩm nào đánh dấu sự ra đời của Chủ nghĩa xã hội khoa học?',
           options: [
@@ -771,6 +782,7 @@
         },
         {
           id: 'sample_3',
+          subject: 'CNXHKH',
           chapter: 'Chương 2: Sứ mệnh lịch sử của giai cấp công nhân',
           question: 'Những nội dung nào thuộc ba phát kiến vĩ đại của C.Mác và Ph.Ăngghen? (Chọn nhiều đáp án)',
           options: [
@@ -828,6 +840,7 @@
       }
 
       let state = loadState();
+      let selectedSubjects = new Set(); // empty = ALL subjects
       let selectedCount = 'ALL';
       let studyMode = 'quiz'; // 'quiz' | 'flashcard'
       let currentSession = null;
@@ -847,6 +860,8 @@
         statAccuracy: document.getElementById('stat-accuracy'),
         statAttemptsDetail: document.getElementById('stat-attempts-detail'),
         statWrongCount: document.getElementById('stat-wrong-count'),
+        subjectPills: document.getElementById('subject-pills'),
+        selectedSubjectsHint: document.getElementById('selected-subjects-hint'),
         selectChapter: document.getElementById('select-chapter'),
         modePills: document.querySelectorAll('.mode-pill'),
         countPills: document.querySelectorAll('.count-pill'),
@@ -1057,18 +1072,85 @@
         }
       }
 
+      function getQuestionSubject(q) {
+        return (q.subject && String(q.subject).trim()) ? String(q.subject).trim() : 'Chung';
+      }
+
+      function getFilteredBySubjects() {
+        if (selectedSubjects.size === 0) return state.questions;
+        return state.questions.filter(q => selectedSubjects.has(getQuestionSubject(q)));
+      }
+
       function renderDashboard() {
-        const total = state.questions.length;
         const validIds = new Set(state.questions.map(q => q.id));
         state.correctIds = state.correctIds.filter(id => validIds.has(id));
         state.wrongIds = state.wrongIds.filter(id => validIds.has(id));
 
-        const uniqueCorrect = state.correctIds.length;
+        const subjectsMap = new Map();
+        state.questions.forEach(q => {
+          const subj = getQuestionSubject(q);
+          subjectsMap.set(subj, (subjectsMap.get(subj) || 0) + 1);
+        });
+        // Prune selected subjects that no longer exist
+        Array.from(selectedSubjects).forEach(sName => {
+          if (!subjectsMap.has(sName)) selectedSubjects.delete(sName);
+        });
+
+        // Render subject pills
+        if (el.subjectPills) {
+          el.subjectPills.innerHTML = '';
+          const allActive = selectedSubjects.size === 0;
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = allActive
+            ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20'
+            : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-50 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+          allBtn.textContent = `Tất cả (${state.questions.length})`;
+          allBtn.addEventListener('click', () => {
+            selectedSubjects.clear();
+            renderDashboard();
+          });
+          el.subjectPills.appendChild(allBtn);
+
+          Array.from(subjectsMap.entries()).forEach(([subj, count]) => {
+            const isSel = selectedSubjects.has(subj);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = isSel
+              ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20'
+              : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-50 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+            btn.textContent = `${subj} (${count})`;
+            btn.addEventListener('click', () => {
+              if (selectedSubjects.has(subj)) {
+                selectedSubjects.delete(subj);
+              } else {
+                selectedSubjects.add(subj);
+                if (selectedSubjects.size === subjectsMap.size && subjectsMap.size > 1) {
+                  selectedSubjects.clear();
+                }
+              }
+              renderDashboard();
+            });
+            el.subjectPills.appendChild(btn);
+          });
+
+          if (el.selectedSubjectsHint) {
+            el.selectedSubjectsHint.textContent = selectedSubjects.size === 0
+              ? `Tất cả (${subjectsMap.size} môn)`
+              : `Đã chọn ${selectedSubjects.size} môn`;
+          }
+        }
+
+        const scopedQuestions = getFilteredBySubjects();
+        const scopedIds = new Set(scopedQuestions.map(q => q.id));
+        const total = scopedQuestions.length;
+        const uniqueCorrect = state.correctIds.filter(id => scopedIds.has(id)).length;
+        const scopedWrongCount = state.wrongIds.filter(id => scopedIds.has(id)).length;
         const completionPct = total > 0 ? Math.round((uniqueCorrect / total) * 100) : 0;
         const accuracyPct = state.totalAttempts > 0 ? Math.round((state.correctAttempts / state.totalAttempts) * 100) : 0;
 
         const chaptersMap = new Map();
-        state.questions.forEach(q => {
+        scopedQuestions.forEach(q => {
           const ch = (q.chapter || 'Chưa phân chương').trim();
           chaptersMap.set(ch, (chaptersMap.get(ch) || 0) + 1);
         });
@@ -1082,7 +1164,7 @@
         el.statAttemptsDetail.textContent = state.totalAttempts > 0
           ? `${state.correctAttempts}/${state.totalAttempts} lượt đúng`
           : 'Chưa có lượt làm';
-        el.statWrongCount.textContent = state.wrongIds.length;
+        el.statWrongCount.textContent = scopedWrongCount;
 
         const currentVal = el.selectChapter.value || 'ALL';
         el.selectChapter.innerHTML = `<option value="ALL">Tất cả các chương (${total} câu)</option>`;
@@ -1094,6 +1176,8 @@
         });
         if (chaptersMap.has(currentVal) || currentVal === 'ALL') {
           el.selectChapter.value = currentVal;
+        } else {
+          el.selectChapter.value = 'ALL';
         }
 
         // Study mode pills
@@ -1140,19 +1224,21 @@
           pool = [...customQuestions];
         } else if (wrongOnly) {
           const wrongSet = new Set(state.wrongIds);
-          pool = state.questions.filter(q => wrongSet.has(q.id));
+          const scoped = getFilteredBySubjects();
+          pool = scoped.filter(q => wrongSet.has(q.id));
           if (pool.length === 0) {
-            showToast('Kho câu sai hiện đang trống! Bạn đã ôn hết rồi.', 'success');
+            showToast('Kho câu sai cho môn đã chọn hiện đang trống!', 'success');
             return;
           }
         } else {
+          const scoped = getFilteredBySubjects();
           const ch = el.selectChapter.value;
           pool = ch === 'ALL'
-            ? [...state.questions]
-            : state.questions.filter(q => (q.chapter || 'Chưa phân chương').trim() === ch);
+            ? [...scoped]
+            : scoped.filter(q => (q.chapter || 'Chưa phân chương').trim() === ch);
 
           if (pool.length === 0) {
-            showToast('Không có câu hỏi nào trong chương đã chọn.', 'error');
+            showToast('Không có câu hỏi nào trong môn/chương đã chọn.', 'error');
             return;
           }
         }
@@ -1672,6 +1758,7 @@
 
           normalized.push({
             id: item.id ? String(item.id) : `q_${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${idx}`,
+            subject: item.subject ? String(item.subject).trim() : 'Chung',
             chapter: (item.chapter || 'Chưa phân chương').toString().trim(),
             question: item.question.trim(),
             options: item.options.map(o => String(o).trim()),
@@ -2307,15 +2394,17 @@
         } catch (e) {}
       }
 
-      function parseQuestionsFromRawJson(rawText, defaultChapter, filePrefix) {
+      function parseQuestionsFromRawJson(rawText, defaultSubject, defaultChapter, filePrefix) {
         const parsed = parseAndValidateQuestions(rawText);
         return parsed.map((q) => {
+          const hasExplicitSubject = q.subject && q.subject !== 'Chung';
+          const subject = hasExplicitSubject ? q.subject : (defaultSubject || 'Chung');
           const hasExplicitChapter = q.chapter && q.chapter !== 'Chưa phân chương';
           const chapter = hasExplicitChapter ? q.chapter : defaultChapter;
           const stableId = q.id && !q.id.startsWith('q_')
             ? q.id
             : `gh_${filePrefix}_${hashText(q.question)}`;
-          return { ...q, id: stableId, chapter };
+          return { ...q, id: stableId, subject, chapter };
         });
       }
 
@@ -2327,18 +2416,23 @@
           saveState();
           return incoming.length;
         }
-        const existingById = new Set(state.questions.map(q => q.id));
-        const existingByText = new Set(state.questions.map(q => q.question.toLowerCase()));
+        const byId = new Map(state.questions.map(q => [q.id, q]));
+        const byText = new Map(state.questions.map(q => [q.question.toLowerCase(), q]));
         let added = 0;
+        let updated = false;
         incoming.forEach(q => {
-          if (!existingById.has(q.id) && !existingByText.has(q.question.toLowerCase())) {
+          const match = byId.get(q.id) || byText.get(q.question.toLowerCase());
+          if (!match) {
             state.questions.push(q);
-            existingById.add(q.id);
-            existingByText.add(q.question.toLowerCase());
+            byId.set(q.id, q);
+            byText.set(q.question.toLowerCase(), q);
             added += 1;
+          } else if ((!match.subject || match.subject === 'Chung') && q.subject && q.subject !== 'Chung') {
+            match.subject = q.subject;
+            updated = true;
           }
         });
-        if (added > 0) saveState();
+        if (added > 0 || updated) saveState();
         return added;
       }
 
@@ -2373,27 +2467,51 @@
           if (!Array.isArray(entries)) {
             throw new Error(`"${folder}" không phải thư mục.`);
           }
-          const jsonFiles = entries.filter(item =>
-            item && item.type === 'file' &&
-            item.name.toLowerCase().endsWith('.json') &&
-            item.name.toLowerCase() !== 'manifest.json' &&
-            item.download_url
-          );
+          const fileEntries = [];
+          entries.forEach(item => {
+            if (item && item.type === 'file' &&
+                item.name.toLowerCase().endsWith('.json') &&
+                item.name.toLowerCase() !== 'manifest.json' &&
+                item.download_url) {
+              fileEntries.push({ subject: 'Chung', file: item });
+            }
+          });
 
-          if (jsonFiles.length === 0) {
+          const subDirs = entries.filter(item => item && item.type === 'dir');
+          await Promise.all(subDirs.map(async (dir) => {
+            try {
+              const subRes = await fetch(`https://api.github.com/repos/${repo}/contents/${folder}/${encodeURIComponent(dir.name)}`, {
+                headers: { Accept: 'application/vnd.github.v3+json' }
+              });
+              if (!subRes.ok) return;
+              const subItems = await subRes.json();
+              if (!Array.isArray(subItems)) return;
+              subItems.forEach(subFile => {
+                if (subFile && subFile.type === 'file' &&
+                    subFile.name.toLowerCase().endsWith('.json') &&
+                    subFile.name.toLowerCase() !== 'manifest.json' &&
+                    subFile.download_url) {
+                  fileEntries.push({ subject: dir.name, file: subFile });
+                }
+              });
+            } catch (e) {}
+          }));
+
+          if (fileEntries.length === 0) {
             el.ghSyncStatus.textContent = `Chưa có file .json trong ${folder}/`;
             if (!silent) showToast(`Thư mục ${folder}/ trên GitHub chưa có file .json nào.`, 'info');
             return;
           }
 
+          const jsonFiles = fileEntries;
           const loadedAll = [];
-          await Promise.all(jsonFiles.map(async (file) => {
+          await Promise.all(jsonFiles.map(async ({ subject, file }) => {
             const fileRes = await fetch(file.download_url);
             if (!fileRes.ok) return;
             const rawText = await fileRes.text();
             const baseName = file.name.replace(/\.json$/i, '');
             try {
-              const items = parseQuestionsFromRawJson(rawText, baseName, hashText(file.name));
+              const items = parseQuestionsFromRawJson(rawText, subject, baseName, hashText(`${subject}/${file.name}`));
               loadedAll.push(...items);
             } catch (parseErr) {
               // Skip invalid JSON files silently during auto-sync
