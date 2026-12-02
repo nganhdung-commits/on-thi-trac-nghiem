@@ -1,0 +1,506 @@
+[
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Cơ quan hành chính nhà nước cao nhất của nước Cộng hòa xã hội chủ nghĩa Việt Nam là cơ quan nào?",
+    "options": [
+      "Quốc hội",
+      "Chủ tịch nước",
+      "Chính phủ",
+      "Tòa án nhân dân tối cao"
+    ],
+    "answer": 2,
+    "explanation": "Theo Điều 94 Hiến pháp năm 2013, Chính phủ là cơ quan hành chính nhà nước cao nhất của nước Cộng hòa xã hội chủ nghĩa Việt Nam, thực hiện quyền hành pháp."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Đặc điểm nào sau đây phù hợp với cơ quan hành chính nhà nước?",
+    "options": [
+      "Thực hiện chủ yếu quyền lập pháp",
+      "Có thẩm quyền không giới hạn trong mọi lĩnh vực quyền lực nhà nước",
+      "Hoạt động độc lập, không chịu sự giám sát của cơ quan quyền lực nhà nước",
+      "Chịu sự giám sát, lãnh đạo của cơ quan quyền lực nhà nước tương ứng"
+    ],
+    "answer": 3,
+    "explanation": "Cơ quan hành chính nhà nước do cơ quan quyền lực nhà nước tương ứng (Quốc hội hoặc Hội đồng nhân dân) thành lập, chịu trách nhiệm và sự giám sát của cơ quan đó."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Giữa các cơ quan hành chính nhà nước tồn tại những mối quan hệ nào?",
+    "options": [
+      "Chỉ có quan hệ ngang cấp",
+      "Quan hệ trực thuộc trên – dưới và quan hệ ngang",
+      "Chỉ có quan hệ giữa cơ quan trung ương với Tòa án",
+      "Các cơ quan hoàn toàn độc lập với nhau"
+    ],
+    "answer": 1,
+    "explanation": "Hệ thống cơ quan hành chính nhà nước được tổ chức theo thứ bậc hành chính, tồn tại cả quan hệ trực thuộc dọc (trên – dưới) và quan hệ phối hợp ngang cấp."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Cán bộ, công chức không được thực hiện hành vi nào sau đây?",
+    "options": [
+      "Khiếu nại theo quy định của pháp luật",
+      "Tham gia đào tạo, bồi dưỡng nâng cao trình độ",
+      "Tham gia đình công",
+      "Tố cáo hành vi vi phạm pháp luật"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 3 Điều 18 Luật Cán bộ, công chức, một trong những việc cán bộ, công chức không được làm liên quan đến đạo đức công vụ là tham gia đình công."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Cán bộ sử dụng xe công vào việc riêng trái quy định thuộc trường hợp nào sau đây?",
+    "options": [
+      "Sử dụng tài sản công của Nhà nước trái pháp luật, là việc cán bộ, công chức không được làm",
+      "Thực hiện quyền được bảo đảm phương tiện thi hành công vụ",
+      "Thực hiện quyền nghỉ ngơi của cán bộ",
+      "Được phép nếu không làm hư hỏng phương tiện"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 18 Luật Cán bộ, công chức, cán bộ, công chức không được lợi dụng, lạm dụng nhiệm vụ, quyền hạn hoặc sử dụng thông tin, tài sản công của Nhà nước trái pháp luật."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Người từ đủ 14 tuổi đến dưới 16 tuổi bị xử phạt vi phạm hành chính trong trường hợp nào?",
+    "options": [
+      "Không bị xử phạt trong mọi trường hợp",
+      "Đối với vi phạm hành chính do cố ý",
+      "Đối với mọi vi phạm hành chính, không phụ thuộc hình thức lỗi",
+      "Chỉ khi đã đủ 18 tuổi tại thời điểm ra quyết định xử phạt"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm a khoản 1 Điều 5 Luật Xử lý vi phạm hành chính, người từ đủ 14 tuổi đến dưới 16 tuổi chỉ bị xử phạt vi phạm hành chính về vi phạm hành chính do cố ý."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Yếu tố nào sau đây không nhất thiết phải có để xác định một vi phạm hành chính?",
+    "options": [
+      "Hậu quả có hại thực tế và quan hệ nhân quả giữa hành vi với hậu quả",
+      "Hành vi trái pháp luật hành chính",
+      "Lỗi của chủ thể thực hiện hành vi",
+      "Chủ thể có năng lực chịu trách nhiệm hành chính"
+    ],
+    "answer": 0,
+    "explanation": "Nhiều vi phạm hành chính có cấu thành hình thức, chỉ cần có hành vi trái pháp luật hành chính có lỗi do chủ thể có năng lực trách nhiệm hành chính thực hiện mà không đòi hỏi phải phát sinh hậu quả thiệt hại thực tế."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Biện pháp “buộc cải chính thông tin sai sự thật hoặc gây nhầm lẫn” được xếp vào nhóm nào?",
+    "options": [
+      "Hình thức xử phạt chính",
+      "Hình thức xử phạt bổ sung",
+      "Biện pháp khắc phục hậu quả",
+      "Biện pháp tư pháp hình sự"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 28 Luật Xử lý vi phạm hành chính, buộc cải chính thông tin sai sự thật hoặc gây nhầm lẫn là một trong các biện pháp khắc phục hậu quả."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Biện pháp nào sau đây là biện pháp xử lý hành chính, không phải hình thức xử phạt vi phạm hành chính?",
+    "options": [
+      "Cảnh cáo",
+      "Phạt tiền",
+      "Trục xuất",
+      "Giáo dục tại xã, phường, thị trấn"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 89 Luật Xử lý vi phạm hành chính, giáo dục tại xã, phường, thị trấn là biện pháp xử lý hành chính; còn cảnh cáo, phạt tiền, trục xuất là các hình thức xử phạt vi phạm hành chính."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Tham nhũng được hiểu là hành vi nào sau đây?",
+    "options": [
+      "Bất kỳ hành vi vi phạm nội quy nào của người lao động",
+      "Hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi",
+      "Mọi hành vi gây lãng phí tài sản của cá nhân",
+      "Hành vi thiếu trách nhiệm không gắn với chức vụ, quyền hạn"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 1 Điều 3 Luật Phòng, chống tham nhũng 2018, tham nhũng là hành vi của người có chức vụ, quyền hạn đã lợi dụng chức vụ, quyền hạn đó vì vụ lợi."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Người có chức vụ, quyền hạn lợi dụng chức vụ, quyền hạn để chiếm đoạt tài sản mà mình có trách nhiệm quản lý thực hiện hành vi nào?",
+    "options": [
+      "Tham ô tài sản",
+      "Nhận hối lộ",
+      "Nhũng nhiễu vì vụ lợi",
+      "Lãng phí tài sản công"
+    ],
+    "answer": 0,
+    "explanation": "Theo điểm a khoản 1 Điều 2 Luật Phòng, chống tham nhũng 2018, hành vi lợi dụng chức vụ, quyền hạn để chiếm đoạt tài sản mình có trách nhiệm quản lý là tham ô tài sản."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nội dung nào thể hiện đúng trách nhiệm của công dân trong phòng, chống tham nhũng?",
+    "options": [
+      "Chỉ được tham gia khi có yêu cầu bằng văn bản của cơ quan nhà nước",
+      "Không được phản ánh nếu chưa tự mình chứng minh toàn bộ vụ việc",
+      "Chỉ có thể tham gia thông qua cơ quan báo chí",
+      "Có thể trực tiếp hoặc thông qua các tổ chức, thiết chế cộng đồng để phát hiện, phản ánh, tố cáo và giám sát"
+    ],
+    "answer": 3,
+    "explanation": "Theo Luật Phòng, chống tham nhũng 2018, công dân có quyền trực tiếp hoặc thông qua Ban thanh tra nhân dân, tổ chức mà mình là thành viên để phát hiện, phản ánh, tố cáo, kiến nghị và giám sát việc phòng, chống tham nhũng."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Luật Hành chính được hiểu khái quát là ngành luật điều chỉnh lĩnh vực nào?",
+    "options": [
+      "Quan hệ tài sản và nhân thân giữa các chủ thể bình đẳng",
+      "Các quan hệ phát sinh trong tổ chức và thực hiện hoạt động chấp hành, điều hành của Nhà nước",
+      "Quan hệ phát sinh từ việc xét xử tội phạm",
+      "Quan hệ lao động giữa người lao động và người sử dụng lao động"
+    ],
+    "answer": 1,
+    "explanation": "Luật Hành chính là ngành luật trong hệ thống pháp luật Việt Nam điều chỉnh các quan hệ xã hội phát sinh trong quá trình tổ chức và thực hiện hoạt động chấp hành, điều hành của Nhà nước."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Đối tượng điều chỉnh của Luật Hành chính là nhóm quan hệ xã hội nào?",
+    "options": [
+      "Những quan hệ mang tính chấp hành, điều hành phát sinh trong hoạt động quản lý nhà nước",
+      "Chỉ những quan hệ phát sinh trong hoạt động xét xử của Tòa án",
+      "Mọi quan hệ đạo đức và tập quán trong xã hội",
+      "Chỉ những quan hệ hợp đồng giữa cá nhân với doanh nghiệp"
+    ],
+    "answer": 0,
+    "explanation": "Đối tượng điều chỉnh của Luật Hành chính là các quan hệ xã hội mang tính chất chấp hành và điều hành phát sinh trong lĩnh vực quản lý hành chính nhà nước."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Phương pháp điều chỉnh chủ yếu của Luật Hành chính là phương pháp nào?",
+    "options": [
+      "Tự định đoạt",
+      "Hòa giải",
+      "Khuyến nghị",
+      "Mệnh lệnh – phục tùng"
+    ],
+    "answer": 3,
+    "explanation": "Do tính chất bất bình đẳng về ý chí giữa chủ thể quản lý và đối tượng bị quản lý, phương pháp điều chỉnh chủ yếu của Luật Hành chính là mệnh lệnh – phục tùng."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Trong trường hợp đặc biệt, Luật Hành chính sử dụng phương pháp thỏa thuận khi nào?",
+    "options": [
+      "Khi cơ quan nhà nước xét xử vụ án hình sự",
+      "Khi cá nhân lập di chúc",
+      "Khi ban hành quyết định liên tịch hoặc ký kết, thực hiện hợp đồng hành chính",
+      "Khi Quốc hội thông qua luật"
+    ],
+    "answer": 2,
+    "explanation": "Bên cạnh phương pháp mệnh lệnh – phục tùng, Luật Hành chính sử dụng phương pháp thỏa thuận trong một số trường hợp như phối hợp ban hành quyết định liên tịch hoặc ký kết hợp đồng hành chính."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Cơ quan hành chính nhà nước là gì?",
+    "options": [
+      "Cơ quan chuyên thực hiện chức năng xét xử",
+      "Tổ chức xã hội tự nguyện không mang quyền lực nhà nước",
+      "Bộ phận của bộ máy nhà nước được thành lập để chuyên thực hiện chức năng quản lý nhà nước",
+      "Cơ quan duy nhất có quyền ban hành luật"
+    ],
+    "answer": 2,
+    "explanation": "Cơ quan hành chính nhà nước là bộ phận cấu thành của bộ máy nhà nước, được thành lập để thực hiện chức năng quản lý hành chính nhà nước trên các lĩnh vực của đời sống xã hội."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Hoạt động mang tính “dưới luật” của cơ quan hành chính nhà nước được hiểu như thế nào?",
+    "options": [
+      "Hoạt động có thể trái luật nếu cần thiết cho quản lý",
+      "Hoạt động được tiến hành trên cơ sở và để thi hành luật",
+      "Hoạt động chỉ được thực hiện khi chưa có luật điều chỉnh",
+      "Hoạt động có giá trị pháp lý cao hơn luật"
+    ],
+    "answer": 1,
+    "explanation": "Tính chất chấp hành thể hiện ở việc mọi hoạt động của cơ quan hành chính nhà nước phải tuân thủ Hiến pháp, luật và được tiến hành trên cơ sở, nhằm tổ chức thi hành luật."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nhóm nào sau đây gồm các cơ quan hành chính nhà nước có thẩm quyền chung?",
+    "options": [
+      "Chính phủ và Ủy ban nhân dân các cấp",
+      "Các Bộ và cơ quan ngang Bộ",
+      "Tòa án nhân dân và Viện kiểm sát nhân dân",
+      "Các Sở và phòng chuyên môn"
+    ],
+    "answer": 0,
+    "explanation": "Chính phủ ở trung ương và Ủy ban nhân dân các cấp ở địa phương là các cơ quan hành chính nhà nước có thẩm quyền chung, quản lý mọi mặt đời sống xã hội trong phạm vi lãnh thổ."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Cách phân loại cơ quan hành chính nhà nước theo địa giới hoạt động nào sau đây là đúng?",
+    "options": [
+      "Chính phủ là cơ quan địa phương; Ủy ban nhân dân là cơ quan trung ương",
+      "Bộ là cơ quan địa phương; Sở là cơ quan trung ương",
+      "Tất cả cơ quan hành chính đều chỉ hoạt động ở trung ương",
+      "Chính phủ, Bộ là cơ quan trung ương; Ủy ban nhân dân và cơ quan chuyên môn thuộc Ủy ban nhân dân là cơ quan địa phương"
+    ],
+    "answer": 3,
+    "explanation": "Theo địa giới hoạt động, Chính phủ, các Bộ và cơ quan ngang Bộ thuộc cấp trung ương; còn Ủy ban nhân dân các cấp và các cơ quan chuyên môn thuộc Ủy ban nhân dân là cơ quan hành chính ở địa phương."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Cán bộ là ai?",
+    "options": [
+      "Công dân Việt Nam giữ chức vụ, chức danh theo nhiệm kỳ do bầu cử, phê chuẩn, bổ nhiệm hoặc chỉ định trong các cơ quan, tổ chức được luật xác định, trong biên chế và hưởng lương từ ngân sách nhà nước",
+      "Mọi người làm việc theo hợp đồng tại doanh nghiệp tư nhân",
+      "Người được tuyển dụng theo vị trí việc làm tại đơn vị sự nghiệp công lập",
+      "Mọi công dân đủ 18 tuổi làm việc cho cơ quan nhà nước"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 1 Điều 4 Luật Cán bộ, công chức, cán bộ là công dân Việt Nam được bầu cử, phê chuẩn, bổ nhiệm giữ chức vụ, chức danh theo nhiệm kỳ trong cơ quan của Đảng, Nhà nước, tổ chức chính trị – xã hội, trong biên chế và hưởng lương từ ngân sách nhà nước."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nội dung nào mô tả đúng nhất về công chức theo tài liệu?",
+    "options": [
+      "Người làm việc tự do nhưng thường xuyên hợp tác với cơ quan nhà nước",
+      "Người giữ chức danh theo nhiệm kỳ do Nhân dân bầu trực tiếp",
+      "Công dân Việt Nam được tuyển dụng vào vị trí việc làm trong các cơ quan, tổ chức thuộc phạm vi luật định, trong biên chế và hưởng lương từ ngân sách nhà nước",
+      "Người làm việc tại mọi đơn vị sự nghiệp theo hợp đồng lao động"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 2 Điều 4 Luật Cán bộ, công chức, công chức là công dân Việt Nam được tuyển dụng, bổ nhiệm vào ngạch, chức vụ, chức danh tương ứng với vị trí việc làm trong cơ quan của Đảng, Nhà nước, tổ chức chính trị – xã hội, trong biên chế và hưởng lương từ ngân sách nhà nước."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nguyên tắc nào sau đây được áp dụng trong quản lý cán bộ, công chức?",
+    "options": [
+      "Đánh giá chủ yếu dựa trên quan hệ cá nhân",
+      "Không cần gắn tiêu chuẩn chức danh với vị trí việc làm",
+      "Loại trừ nguyên tắc bình đẳng giới",
+      "Đánh giá, phân loại dựa trên phẩm chất chính trị, đạo đức và năng lực thi hành công vụ"
+    ],
+    "answer": 3,
+    "explanation": "Theo Luật Cán bộ, công chức, việc đánh giá, sử dụng và quản lý cán bộ, công chức phải căn cứ vào phẩm chất chính trị, đạo đức, năng lực và kết quả thực hiện nhiệm vụ công vụ."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Khi có căn cứ cho rằng quyết định của cấp trên trái pháp luật, cán bộ, công chức phải xử sự như thế nào?",
+    "options": [
+      "Tự ý hủy quyết định và chấm dứt công việc",
+      "Kịp thời báo cáo bằng văn bản; nếu người ra quyết định vẫn yêu cầu thi hành thì chấp hành, đồng thời báo cáo cấp trên trực tiếp của người ra quyết định",
+      "Luôn từ chối thi hành mà không cần báo cáo",
+      "Chỉ trao đổi miệng với đồng nghiệp rồi tự quyết định"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 5 Điều 9 Luật Cán bộ, công chức, khi phát hiện quyết định của cấp trên có dấu hiệu trái pháp luật, cán bộ, công chức phải báo cáo kịp thời bằng văn bản; nếu vẫn bị yêu cầu thi hành thì phải chấp hành nhưng không chịu trách nhiệm về hậu quả và báo cáo lên cấp trên trực tiếp của người ra quyết định."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nội dung nào sau đây là quyền của cán bộ, công chức về bảo đảm điều kiện thi hành công vụ?",
+    "options": [
+      "Được sử dụng tài sản công vào mọi mục đích cá nhân",
+      "Được từ chối mọi nhiệm vụ không phù hợp sở thích",
+      "Được tham gia đình công để yêu cầu tăng lương",
+      "Được giao quyền tương xứng với nhiệm vụ và được pháp luật bảo vệ khi thi hành công vụ"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 11 Luật Cán bộ, công chức, cán bộ, công chức được giao quyền tương xứng với nhiệm vụ, được bảo đảm trang thiết bị làm việc và được pháp luật bảo vệ khi thi hành công vụ."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Việc tuyển dụng công chức phải căn cứ chủ yếu vào yếu tố nào?",
+    "options": [
+      "Yêu cầu, nhiệm vụ, vị trí việc làm và chỉ tiêu biên chế",
+      "Nguyện vọng cá nhân của người dự tuyển",
+      "Thâm niên của gia đình trong cơ quan nhà nước",
+      "Khả năng tự bảo đảm toàn bộ tiền lương"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 35 Luật Cán bộ, công chức, việc tuyển dụng công chức phải căn cứ vào yêu cầu nhiệm vụ, vị trí việc làm và chỉ tiêu biên chế của cơ quan sử dụng công chức."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Hình thức kỷ luật nào được liệt kê đối với công chức nhưng không nằm trong danh mục hình thức kỷ luật đối với cán bộ theo tài liệu?",
+    "options": [
+      "Khiển trách",
+      "Hạ bậc lương",
+      "Cảnh cáo",
+      "Cách chức"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 78 và Điều 79 Luật Cán bộ, công chức, hình thức kỷ luật hạ bậc lương (và giáng chức) áp dụng đối với công chức, không áp dụng đối với cán bộ."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Viên chức được hiểu là ai?",
+    "options": [
+      "Người giữ chức vụ theo nhiệm kỳ trong cơ quan quyền lực nhà nước",
+      "Người lao động trong mọi doanh nghiệp có vốn nhà nước",
+      "Công dân Việt Nam được tuyển dụng theo vị trí việc làm, làm việc tại đơn vị sự nghiệp công lập theo chế độ hợp đồng làm việc và hưởng lương từ quỹ lương của đơn vị",
+      "Mọi người làm việc không hưởng lương cho tổ chức xã hội"
+    ],
+    "answer": 2,
+    "explanation": "Theo Điều 2 Luật Viên chức, viên chức là công dân Việt Nam được tuyển dụng theo vị trí việc làm, làm việc tại đơn vị sự nghiệp công lập theo chế độ hợp đồng làm việc, hưởng lương từ quỹ lương của đơn vị sự nghiệp công lập."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Quyền nào sau đây thuộc quyền của viên chức trong hoạt động nghề nghiệp?",
+    "options": [
+      "Tự ý bỏ việc khi không đồng ý với phân công",
+      "Từ chối thực hiện công việc hoặc nhiệm vụ trái với quy định của pháp luật",
+      "Sử dụng tài sản công cho hoạt động kinh doanh riêng",
+      "Không phải chịu trách nhiệm về kết quả công việc"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 5 Điều 11 Luật Viên chức, viên chức có quyền được từ chối thực hiện công việc hoặc nhiệm vụ trái với quy định của pháp luật trong hoạt động nghề nghiệp."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Vi phạm hành chính là hành vi như thế nào?",
+    "options": [
+      "Mọi hành vi gây thiệt hại, kể cả khi pháp luật không quy định",
+      "Hành vi vi phạm nội quy cơ quan và chỉ bị xử lý kỷ luật",
+      "Hành vi nguy hiểm cho xã hội đã được xác định là tội phạm",
+      "Hành vi có lỗi do cá nhân hoặc tổ chức thực hiện, vi phạm quy định quản lý nhà nước, không phải tội phạm và phải bị xử phạt theo pháp luật"
+    ],
+    "answer": 3,
+    "explanation": "Theo khoản 1 Điều 2 Luật Xử lý vi phạm hành chính, vi phạm hành chính là hành vi có lỗi do cá nhân, tổ chức thực hiện, vi phạm quy định của pháp luật về quản lý nhà nước mà không phải là tội phạm và theo quy định của pháp luật phải bị xử phạt vi phạm hành chính."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Biện pháp nào sau đây là hình thức xử phạt vi phạm hành chính?",
+    "options": [
+      "Buộc khôi phục lại tình trạng ban đầu",
+      "Buộc tháo dỡ công trình xây dựng trái phép",
+      "Tịch thu tang vật, phương tiện vi phạm hành chính",
+      "Buộc cải chính thông tin sai sự thật"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 21 Luật Xử lý vi phạm hành chính, tịch thu tang vật, phương tiện vi phạm hành chính là một trong các hình thức xử phạt; các phương án còn lại là biện pháp khắc phục hậu quả."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nhận định nào sau đây đúng với nguyên tắc xử phạt vi phạm hành chính?",
+    "options": [
+      "Một hành vi vi phạm hành chính chỉ bị xử phạt một lần; nếu nhiều người cùng thực hiện thì mỗi người đều bị xử phạt về hành vi đó",
+      "Một hành vi có thể bị xử phạt nhiều lần bởi nhiều cơ quan khác nhau",
+      "Nhiều người cùng vi phạm thì chỉ người tổ chức bị xử phạt",
+      "Một người thực hiện nhiều hành vi chỉ bị xử phạt đối với hành vi nặng nhất"
+    ],
+    "answer": 0,
+    "explanation": "Theo điểm d khoản 1 Điều 3 Luật Xử lý vi phạm hành chính, một hành vi vi phạm hành chính chỉ bị xử phạt một lần và nhiều người cùng thực hiện một hành vi vi phạm hành chính thì mỗi người vi phạm đều bị xử phạt về hành vi đó."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Ai có trách nhiệm chứng minh vi phạm hành chính?",
+    "options": [
+      "Chỉ cá nhân bị xử phạt",
+      "Chỉ người bị thiệt hại",
+      "Người có thẩm quyền xử phạt; cá nhân, tổ chức bị xử phạt có quyền chứng minh mình không vi phạm",
+      "Bất kỳ người làm chứng nào có mặt tại hiện trường"
+    ],
+    "answer": 2,
+    "explanation": "Theo điểm đ khoản 1 Điều 3 Luật Xử lý vi phạm hành chính, người có thẩm quyền xử phạt có trách nhiệm chứng minh vi phạm hành chính; cá nhân, tổ chức bị xử phạt có quyền tự mình hoặc thông qua người đại diện hợp pháp chứng minh mình không vi phạm."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Đối với cùng một hành vi vi phạm hành chính, mức phạt tiền đối với tổ chức được xác định thế nào so với cá nhân?",
+    "options": [
+      "Bằng một nửa mức phạt đối với cá nhân",
+      "Bằng hai lần mức phạt đối với cá nhân",
+      "Luôn bằng mức phạt đối với cá nhân",
+      "Bằng ba lần mức phạt đối với cá nhân"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm e khoản 1 Điều 3 Luật Xử lý vi phạm hành chính, đối với cùng một hành vi vi phạm hành chính thì mức phạt tiền đối với tổ chức bằng 02 lần mức phạt tiền đối với cá nhân."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nhận định nào sau đây đúng về trách nhiệm hành chính?",
+    "options": [
+      "Chỉ phát sinh từ tội phạm và luôn do Tòa án áp dụng",
+      "Người chịu trách nhiệm hành chính luôn mang án tích",
+      "Có tính nghiêm khắc hơn trách nhiệm hình sự",
+      "Có cơ sở là vi phạm hành chính, thường do cơ quan hoặc người có thẩm quyền hành chính áp dụng và không làm phát sinh án tích"
+    ],
+    "answer": 3,
+    "explanation": "Trách nhiệm hành chính phát sinh trên cơ sở vi phạm hành chính, chủ yếu do cơ quan, người có thẩm quyền quản lý hành chính áp dụng và không để lại án tích như trách nhiệm hình sự."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Một công chức nhận tiền của người dân để ưu tiên giải quyết hồ sơ hành chính. Hành vi này thuộc loại nào?",
+    "options": [
+      "Tham nhũng trong khu vực nhà nước",
+      "Tham nhũng ngoài khu vực nhà nước",
+      "Vi phạm dân sự",
+      "Vi phạm kỷ luật nhưng không phải tham nhũng"
+    ],
+    "answer": 0,
+    "explanation": "Theo điểm b khoản 1 Điều 2 Luật Phòng, chống tham nhũng 2018, công chức nhận tiền để ưu tiên giải quyết công việc là hành vi nhận hối lộ, thuộc nhóm hành vi tham nhũng trong khu vực nhà nước."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nhóm hành vi nào được xác định là hành vi tham nhũng trong khu vực ngoài nhà nước?",
+    "options": [
+      "Đi muộn, nghỉ việc riêng và vi phạm nội quy lao động",
+      "Gây thiệt hại tài sản do sự kiện bất khả kháng",
+      "Không hoàn thành chỉ tiêu kinh doanh nhưng không vì vụ lợi",
+      "Tham ô tài sản; nhận hối lộ; đưa hoặc môi giới hối lộ để giải quyết công việc của doanh nghiệp, tổ chức mình vì vụ lợi"
+    ],
+    "answer": 3,
+    "explanation": "Theo khoản 2 Điều 2 Luật Phòng, chống tham nhũng 2018, các hành vi tham nhũng trong khu vực ngoài nhà nước gồm tham ô tài sản, nhận hối lộ và đưa hối lộ, môi giới hối lộ để giải quyết công việc của doanh nghiệp, tổ chức mình vì vụ lợi."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Nội dung nào sau đây là biện pháp phòng ngừa tham nhũng?",
+    "options": [
+      "Hạn chế công khai thông tin về hoạt động của cơ quan",
+      "Ưu tiên thanh toán bằng tiền mặt trong mọi giao dịch công",
+      "Chuyển đổi vị trí công tác của người có chức vụ, quyền hạn theo quy định",
+      "Cản trở người cung cấp thông tin về hành vi tham nhũng"
+    ],
+    "answer": 2,
+    "explanation": "Theo Điều 24 Luật Phòng, chống tham nhũng 2018, định kỳ chuyển đổi vị trí công tác của người có chức vụ, quyền hạn là một biện pháp quan trọng nhằm phòng ngừa tham nhũng."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Tài sản nào sau đây thuộc diện phải kê khai khi mỗi tài sản có giá trị từ 50 triệu đồng trở lên?",
+    "options": [
+      "Kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác",
+      "Chỉ đồ dùng sinh hoạt hằng ngày",
+      "Chỉ tài sản đã đăng ký ở nước ngoài",
+      "Mọi vật dụng cá nhân, không phụ thuộc giá trị"
+    ],
+    "answer": 0,
+    "explanation": "Theo điểm c khoản 1 Điều 35 Luật Phòng, chống tham nhũng 2018, người có nghĩa vụ kê khai phải kê khai kim khí quý, đá quý, tiền, giấy tờ có giá và động sản khác mà mỗi tài sản có giá trị từ 50 triệu đồng trở lên."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Một căn cứ xác minh tài sản, thu nhập là có biến động tăng từ mức nào trở lên so với lần kê khai liền trước mà giải trình nguồn gốc không hợp lý?",
+    "options": [
+      "50 triệu đồng",
+      "300 triệu đồng",
+      "500 triệu đồng",
+      "1 tỷ đồng"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm b khoản 1 Điều 41 Luật Phòng, chống tham nhũng 2018, cơ quan kiểm soát tài sản, thu nhập xác minh khi có biến động tăng về tài sản, thu nhập từ 300 triệu đồng trở lên so với tài sản, thu nhập đã kê khai lần liền trước đó mà người có nghĩa vụ kê khai giải trình không hợp lý về nguồn gốc."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Trưởng phòng mua hàng của một công ty tư nhân nhận tiền từ nhà cung cấp để giúp doanh nghiệp đó trúng hợp đồng. Hành vi này thuộc loại nào?",
+    "options": [
+      "Tham nhũng trong khu vực nhà nước",
+      "Vi phạm hành chính thông thường",
+      "Tham nhũng ngoài khu vực nhà nước",
+      "Tranh chấp thương mại"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 2 Điều 2 Luật Phòng, chống tham nhũng 2018, người có chức vụ, quyền hạn trong doanh nghiệp, tổ chức khu vực ngoài nhà nước nhận hối lộ để giải quyết công việc vì vụ lợi là hành vi tham nhũng ngoài khu vực nhà nước."
+  },
+  {
+    "chapter": "Chương 5: Luật Hành chính",
+    "question": "Theo pháp luật hình sự Việt Nam, ai có thể là chủ thể trực tiếp của tội phạm tham nhũng?",
+    "options": [
+      "Bất kỳ cá nhân nào từ đủ 16 tuổi",
+      "Chỉ cán bộ, công chức trong cơ quan nhà nước",
+      "Người có chức vụ, quyền hạn trong khu vực nhà nước; trong trường hợp luật định, người có chức vụ, quyền hạn trong doanh nghiệp, tổ chức ngoài Nhà nước cũng có thể là chủ thể",
+      "Chỉ người đứng đầu cơ quan, tổ chức"
+    ],
+    "answer": 2,
+    "explanation": "Theo Bộ luật Hình sự 2015 (sửa đổi, bổ sung 2017), chủ thể của tội phạm tham nhũng là người có chức vụ, quyền hạn trong cơ quan nhà nước và mở rộng đối với người có chức vụ, quyền hạn trong doanh nghiệp, tổ chức ngoài Nhà nước ở một số tội danh (như Tham ô tài sản, Nhận hối lộ)."
+  }
+]
