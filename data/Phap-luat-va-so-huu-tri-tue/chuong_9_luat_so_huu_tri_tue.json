@@ -1,0 +1,470 @@
+[
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền sở hữu trí tuệ theo pháp luật Việt Nam bao gồm những nhóm quyền nào?",
+    "options": [
+      "Quyền tác giả và quyền liên quan; quyền sở hữu công nghiệp; quyền đối với giống cây trồng",
+      "Quyền sở hữu tài sản; quyền thừa kế; quyền nhân thân",
+      "Quyền sáng chế; quyền kinh doanh; quyền cạnh tranh",
+      "Quyền tác giả; quyền hợp đồng; quyền sở hữu đất đai"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 3 và Điều 4 Luật Sở hữu trí tuệ, đối tượng quyền sở hữu trí tuệ được chia thành ba nhóm chính: quyền tác giả và quyền liên quan đến quyền tác giả, quyền sở hữu công nghiệp và quyền đối với giống cây trồng."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Đối tượng nào sau đây không được bảo hộ dưới danh nghĩa quyền tác giả nếu chỉ tồn tại dưới dạng ý tưởng thuần túy?",
+    "options": [
+      "Một bài thơ đã được viết ra",
+      "Một phương pháp kinh doanh chưa được thể hiện thành tác phẩm",
+      "Một bức tranh đã được vẽ",
+      "Một bài giảng đã được ghi âm"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 1 Điều 6 Luật Sở hữu trí tuệ, quyền tác giả chỉ bảo hộ hình thức thể hiện vật chất của tác phẩm, không bảo hộ ý tưởng, phương pháp hay khái niệm thuần túy chưa được thể hiện thành tác phẩm."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền tác giả phát sinh vào thời điểm nào?",
+    "options": [
+      "Khi tác phẩm được sáng tạo và thể hiện dưới một hình thức vật chất nhất định",
+      "Khi tác phẩm được đăng ký tại cơ quan nhà nước",
+      "Khi tác phẩm được bán lần đầu",
+      "Khi tác phẩm được công bố trên Internet"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 1 Điều 6 Luật Sở hữu trí tuệ, quyền tác giả phát sinh kể từ khi tác phẩm được sáng tạo và được thể hiện dưới một hình thức vật chất nhất định, không phân biệt nội dung, chất lượng, hình thức hay đã công bố, đăng ký hay chưa."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Đăng ký quyền tác giả có phải là điều kiện bắt buộc để quyền tác giả phát sinh không?",
+    "options": [
+      "Có, trong mọi trường hợp",
+      "Có, trừ tác phẩm văn học",
+      "Không; quyền phát sinh theo việc sáng tạo và thể hiện tác phẩm theo luật định",
+      "Không, nhưng chỉ khi tác phẩm đã được công bố"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 6 và khoản 2 Điều 49 Luật Sở hữu trí tuệ, việc nộp đơn đăng ký không phải là thủ tục bắt buộc để được hưởng quyền tác giả vì quyền này phát sinh tự động khi tác phẩm được sáng tạo và thể hiện dưới hình thức vật chất."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Giấy chứng nhận đăng ký quyền tác giả có ý nghĩa pháp lý nào sau đây?",
+    "options": [
+      "Là căn cứ duy nhất làm phát sinh quyền tác giả",
+      "Là chứng cứ quan trọng về thông tin đăng ký; người được cấp được miễn chứng minh quyền, trừ khi có chứng cứ ngược lại",
+      "Tự động chuyển toàn bộ quyền tài sản cho người đứng tên",
+      "Có hiệu lực bảo hộ trên toàn thế giới"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 3 Điều 49 Luật Sở hữu trí tuệ, tổ chức, cá nhân đã được cấp Giấy chứng nhận đăng ký quyền tác giả không có nghĩa vụ chứng minh quyền tác giả thuộc về mình khi có tranh chấp, trừ trường hợp có chứng cứ ngược lại."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền nào sau đây là quyền nhân thân của tác giả?",
+    "options": [
+      "Quyền phân phối bản gốc hoặc bản sao tác phẩm",
+      "Quyền cho thuê bản sao chương trình máy tính",
+      "Quyền đặt tên cho tác phẩm",
+      "Quyền truyền đạt tác phẩm đến công chúng"
+    ],
+    "answer": 2,
+    "explanation": "Theo Điều 19 Luật Sở hữu trí tuệ, quyền đặt tên cho tác phẩm là một trong các quyền nhân thân của tác giả, còn các quyền phân phối, cho thuê và truyền đạt tác phẩm thuộc nhóm quyền tài sản theo Điều 20."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền nào sau đây là quyền tài sản của chủ sở hữu quyền tác giả?",
+    "options": [
+      "Quyền đứng tên thật hoặc bút danh trên tác phẩm",
+      "Quyền bảo vệ sự toàn vẹn của tác phẩm",
+      "Quyền được nêu tên khi tác phẩm được sử dụng",
+      "Quyền sao chép tác phẩm"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 20 Luật Sở hữu trí tuệ, quyền sao chép trực tiếp hoặc gián tiếp toàn bộ hoặc một phần tác phẩm là quyền tài sản; ba phương án còn lại đều là quyền nhân thân theo Điều 19."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền liên quan đến quyền tác giả bảo hộ trực tiếp nhóm chủ thể nào?",
+    "options": [
+      "Người biểu diễn, nhà sản xuất bản ghi âm/ghi hình và tổ chức phát sóng",
+      "Chỉ tác giả của tác phẩm văn học",
+      "Chỉ người đăng ký nhãn hiệu",
+      "Chỉ người phát minh ra sáng chế"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 3 Điều 4 và Điều 16 Luật Sở hữu trí tuệ, chủ thể của quyền liên quan đến quyền tác giả bao gồm người biểu diễn, nhà sản xuất bản ghi âm, ghi hình và tổ chức phát sóng."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền liên quan phát sinh khi nào, nếu không gây phương hại đến quyền tác giả?",
+    "options": [
+      "Chỉ khi cuộc biểu diễn hoặc bản ghi được đăng ký",
+      "Khi cuộc biểu diễn, bản ghi âm/ghi hình hoặc chương trình phát sóng được định hình hoặc thực hiện theo luật định",
+      "Khi sản phẩm được bán ra thị trường",
+      "Khi tổ chức phát sóng được cấp giấy phép kinh doanh"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 2 Điều 6 Luật Sở hữu trí tuệ, quyền liên quan phát sinh kể từ khi cuộc biểu diễn, bản ghi âm, ghi hình, chương trình phát sóng, tín hiệu vệ tinh mang chương trình được mã hóa được định hình hoặc thực hiện mà không gây phương hại đến quyền tác giả."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Luật Sở hữu trí tuệ sửa đổi năm 2025 quy định thế nào về đối tượng sở hữu trí tuệ được tạo ra có sử dụng hệ thống trí tuệ nhân tạo?",
+    "options": [
+      "Mọi đầu ra do AI tạo ra đương nhiên thuộc quyền của người dùng",
+      "Đầu ra do AI tạo ra không bao giờ được bảo hộ",
+      "Chính phủ quy định việc phát sinh, xác lập quyền trong trường hợp này",
+      "Nhà cung cấp hệ thống AI luôn là chủ sở hữu"
+    ],
+    "answer": 2,
+    "explanation": "Luật Sở hữu trí tuệ sửa đổi năm 2025 giao Chính phủ quy định chi tiết việc phát sinh, xác lập quyền sở hữu trí tuệ đối với các đối tượng được tạo ra có sử dụng hệ thống trí tuệ nhân tạo."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Sáng chế được cấp bằng độc quyền sáng chế khi đáp ứng điều kiện nào?",
+    "options": [
+      "Có tính mới, trình độ sáng tạo và khả năng áp dụng công nghiệp",
+      "Có ích về mặt xã hội và được đăng ký nhãn hiệu",
+      "Được công bố rộng rãi trước ngày nộp đơn",
+      "Được ít nhất một doanh nghiệp đồng ý khai thác"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 1 Điều 58 Luật Sở hữu trí tuệ, sáng chế được bảo hộ dưới hình thức cấp Bằng độc quyền sáng chế nếu đáp ứng đủ ba điều kiện: có tính mới, có trình độ sáng tạo và có khả năng áp dụng công nghiệp."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Đối tượng nào sau đây không được bảo hộ với danh nghĩa sáng chế?",
+    "options": [
+      "Giải pháp kỹ thuật có tính mới",
+      "Quy trình sản xuất có khả năng áp dụng công nghiệp",
+      "Lý thuyết khoa học hoặc phương pháp toán học",
+      "Thiết bị kỹ thuật có trình độ sáng tạo"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 59 Luật Sở hữu trí tuệ, phát minh, lý thuyết khoa học và phương pháp toán học thuộc danh mục các đối tượng không được bảo hộ với danh nghĩa sáng chế."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Thông thường, quyền sở hữu công nghiệp đối với sáng chế được xác lập trên cơ sở nào?",
+    "options": [
+      "Việc tác giả nảy ra ý tưởng sáng chế",
+      "Quyết định cấp văn bằng bảo hộ theo thủ tục đăng ký hoặc công nhận đăng ký quốc tế theo điều ước áp dụng",
+      "Việc bán sản phẩm đầu tiên có chứa sáng chế",
+      "Việc công bố sáng chế trên báo chí"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm a khoản 3 Điều 6 Luật Sở hữu trí tuệ, quyền sở hữu công nghiệp đối với sáng chế được xác lập trên cơ sở quyết định cấp văn bằng bảo hộ của cơ quan nhà nước có thẩm quyền theo thủ tục đăng ký hoặc công nhận đăng ký quốc tế theo điều ước quốc tế."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Thời hạn hiệu lực của Bằng độc quyền sáng chế được tính như thế nào?",
+    "options": [
+      "10 năm kể từ ngày cấp và không được gia hạn",
+      "15 năm kể từ ngày công bố đơn",
+      "20 năm kể từ ngày nộp đơn",
+      "20 năm kể từ ngày sản phẩm được bán đầu tiên"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 2 Điều 93 Luật Sở hữu trí tuệ, Bằng độc quyền sáng chế có hiệu lực từ ngày cấp và kéo dài đến hết 20 năm kể từ ngày nộp đơn."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Theo quy định hiện hành, kiểu dáng công nghiệp là gì?",
+    "options": [
+      "Giải pháp kỹ thuật giải quyết một vấn đề bằng việc ứng dụng quy luật tự nhiên",
+      "Hình dáng bên ngoài của toàn bộ hoặc một phần sản phẩm vật lý hoặc phi vật lý, nhìn thấy được khi khai thác công dụng sản phẩm",
+      "Tên gọi của một tổ chức kinh doanh",
+      "Thông tin bí mật giúp doanh nghiệp có lợi thế cạnh tranh"
+    ],
+    "answer": 1,
+    "explanation": "Theo quy định hiện hành của Luật Sở hữu trí tuệ, kiểu dáng công nghiệp là hình dáng bên ngoài của sản phẩm (toàn bộ hoặc một phần, kể cả sản phẩm vật lý hoặc phi vật lý) nhìn thấy được trong quá trình khai thác công dụng."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Thời hạn bảo hộ kiểu dáng công nghiệp theo văn bằng được tính như thế nào?",
+    "options": [
+      "5 năm kể từ ngày nộp đơn, có thể gia hạn hai lần liên tiếp, mỗi lần 5 năm",
+      "10 năm kể từ ngày cấp, không được gia hạn",
+      "20 năm kể từ ngày nộp đơn",
+      "Vô thời hạn nếu sản phẩm còn lưu hành"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 4 Điều 93 Luật Sở hữu trí tuệ, Bằng độc quyền kiểu dáng công nghiệp có hiệu lực từ ngày cấp và kéo dài đến hết 5 năm kể từ ngày nộp đơn, có thể gia hạn hai lần liên tiếp, mỗi lần 5 năm."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Chức năng cơ bản của nhãn hiệu là gì?",
+    "options": [
+      "Bảo hộ mọi ý tưởng kinh doanh",
+      "Phân biệt hàng hóa, dịch vụ của các tổ chức, cá nhân khác nhau",
+      "Xác nhận quyền sở hữu đối với nhà xưởng",
+      "Bảo hộ kiểu dáng của mọi sản phẩm cùng ngành"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 16 Điều 4 Luật Sở hữu trí tuệ, nhãn hiệu là dấu hiệu dùng để phân biệt hàng hóa, dịch vụ của các tổ chức, cá nhân khác nhau."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Theo nguyên tắc chung, quyền sở hữu công nghiệp đối với nhãn hiệu thông thường được xác lập trên cơ sở nào?",
+    "options": [
+      "Việc sử dụng nhãn hiệu lần đầu trong nội bộ doanh nghiệp",
+      "Quyết định cấp văn bằng bảo hộ theo thủ tục đăng ký hoặc công nhận đăng ký quốc tế",
+      "Việc đăng ký tên miền có chứa nhãn hiệu",
+      "Việc quảng cáo nhãn hiệu trên mạng xã hội"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm a khoản 3 Điều 6 Luật Sở hữu trí tuệ, quyền sở hữu công nghiệp đối với nhãn hiệu thông thường được xác lập trên cơ sở quyết định cấp văn bằng bảo hộ theo thủ tục đăng ký hoặc công nhận đăng ký quốc tế."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền đối với nhãn hiệu nổi tiếng được xác lập chủ yếu trên cơ sở nào?",
+    "options": [
+      "Việc sử dụng nhãn hiệu và không phụ thuộc vào thủ tục đăng ký",
+      "Việc cấp Giấy chứng nhận đăng ký nhãn hiệu trong mọi trường hợp",
+      "Việc đăng ký tên doanh nghiệp",
+      "Việc có ít nhất một hợp đồng li-xăng"
+    ],
+    "answer": 0,
+    "explanation": "Theo điểm a khoản 3 Điều 6 Luật Sở hữu trí tuệ, quyền sở hữu công nghiệp đối với nhãn hiệu nổi tiếng được xác lập trên cơ sở sử dụng, không phụ thuộc vào thủ tục đăng ký."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Tên thương mại có chức năng chủ yếu nào?",
+    "options": [
+      "Phân biệt chủ thể kinh doanh mang tên đó với chủ thể khác trong cùng lĩnh vực và khu vực kinh doanh",
+      "Phân biệt mọi tác phẩm văn học",
+      "Bảo hộ giải pháp kỹ thuật",
+      "Chứng nhận chất lượng của mọi sản phẩm"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 21 Điều 4 Luật Sở hữu trí tuệ, tên thương mại là tên gọi của tổ chức, cá nhân dùng trong hoạt động kinh doanh để phân biệt chủ thể kinh doanh mang tên gọi đó với chủ thể kinh doanh khác trong cùng lĩnh vực và khu vực kinh doanh."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền đối với tên thương mại được xác lập chủ yếu trên cơ sở nào?",
+    "options": [
+      "Đăng ký tên thương mại tại cơ quan sở hữu trí tuệ",
+      "Sử dụng hợp pháp tên thương mại",
+      "Cấp bằng độc quyền sáng chế",
+      "Đăng ký quyền tác giả"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm b khoản 3 Điều 6 Luật Sở hữu trí tuệ, quyền sở hữu công nghiệp đối với tên thương mại được xác lập trên cơ sở sử dụng hợp pháp tên thương mại đó mà không cần đăng ký tại cơ quan sở hữu trí tuệ."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Thông tin nào có thể được bảo hộ là bí mật kinh doanh?",
+    "options": [
+      "Thông tin đã được công khai rộng rãi và ai cũng có thể tiếp cận",
+      "Thông tin có được hợp pháp, chưa phổ biến, có giá trị thương mại do chưa phổ biến và được bảo mật bằng các biện pháp cần thiết",
+      "Mọi thông tin cá nhân của người lao động",
+      "Một ý tưởng chưa được ghi nhận hoặc giữ bí mật"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 84 Luật Sở hữu trí tuệ, bí mật kinh doanh được bảo hộ khi đáp ứng các điều kiện: không phải là hiểu biết thông thường và không dễ dàng có được; tạo ra lợi thế thương mại khi sử dụng; và được chủ sở hữu bảo mật bằng các biện pháp cần thiết."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền đối với bí mật kinh doanh được xác lập như thế nào?",
+    "options": [
+      "Thông qua việc đăng ký bắt buộc và cấp văn bằng",
+      "Khi chủ thể có được bí mật kinh doanh một cách hợp pháp và thực hiện việc bảo mật",
+      "Khi thông tin được công bố trên website",
+      "Khi cơ quan nhà nước xác nhận giá trị thương mại"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm c khoản 3 Điều 6 Luật Sở hữu trí tuệ, quyền sở hữu công nghiệp đối với bí mật kinh doanh được xác lập trên cơ sở có được một cách hợp pháp bí mật kinh doanh và thực hiện việc bảo mật bí mật kinh doanh đó."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Khi nhiều đơn đăng ký cùng đáp ứng điều kiện bảo hộ đối với cùng một sáng chế, kiểu dáng công nghiệp hoặc nhãn hiệu, nguyên tắc nào thường được áp dụng?",
+    "options": [
+      "Ưu tiên người nộp đơn có ngày ưu tiên hoặc ngày nộp đơn sớm nhất theo luật định",
+      "Ưu tiên doanh nghiệp có quy mô lớn hơn",
+      "Ưu tiên người nộp đơn có doanh thu cao hơn",
+      "Ưu tiên đơn nộp sau vì có thông tin mới hơn"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 90 Luật Sở hữu trí tuệ (nguyên tắc nộp đơn đầu tiên), văn bằng bảo hộ chỉ được cấp cho đơn hợp lệ có ngày ưu tiên hoặc ngày nộp đơn sớm nhất trong số những đơn đáp ứng điều kiện bảo hộ."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Phát biểu nào phù hợp với nguyên tắc lãnh thổ của quyền sở hữu trí tuệ?",
+    "options": [
+      "Đăng ký tại Việt Nam luôn tạo quyền độc quyền trên toàn thế giới",
+      "Phạm vi bảo hộ thường gắn với lãnh thổ nơi quyền được xác lập, trừ trường hợp điều ước quốc tế quy định khác",
+      "Quyền sở hữu trí tuệ chỉ bảo hộ trong tỉnh nơi tác giả cư trú",
+      "Mọi quyền sở hữu trí tuệ có cùng một phạm vi lãnh thổ"
+    ],
+    "answer": 1,
+    "explanation": "Theo nguyên tắc lãnh thổ trong pháp luật sở hữu trí tuệ, quyền sở hữu trí tuệ chỉ có hiệu lực bảo hộ trong phạm vi quốc gia/lãnh thổ nơi quyền đó được xác lập, trừ khi có điều ước quốc tế mở rộng phạm vi bảo hộ."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Đối với quyền sở hữu công nghiệp, điểm khác nhau cơ bản giữa chuyển nhượng và chuyển quyền sử dụng là gì?",
+    "options": [
+      "Chuyển nhượng chuyển quyền sở hữu; chuyển quyền sử dụng cho phép khai thác trong phạm vi, thời hạn thỏa thuận nhưng bên chuyển quyền vẫn là chủ sở hữu",
+      "Cả hai đều làm bên nhận trở thành chủ sở hữu mới",
+      "Chuyển quyền sử dụng luôn có hiệu lực vô thời hạn",
+      "Chuyển nhượng chỉ áp dụng với quyền tác giả, không áp dụng với quyền sở hữu công nghiệp"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 138 và Điều 141 Luật Sở hữu trí tuệ, chuyển nhượng là việc chuyển giao hẳn quyền sở hữu đối tượng sở hữu công nghiệp, còn chuyển quyền sử dụng (li-xăng) chỉ cho phép tổ chức, cá nhân khác sử dụng trong phạm vi, thời hạn thỏa thuận."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Sinh viên đăng tải toàn bộ bản sao số của một giáo trình còn được bảo hộ lên trang công khai để mọi người tải xuống, không có sự cho phép và không thuộc trường hợp ngoại lệ. Hành vi này có thể bị coi là gì?",
+    "options": [
+      "Luôn hợp pháp vì mục đích học tập",
+      "Xâm phạm quyền tài sản của chủ sở hữu quyền tác giả",
+      "Chỉ vi phạm nếu thu tiền",
+      "Không liên quan đến quyền tác giả vì là bản số"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 20 và Điều 28 Luật Sở hữu trí tuệ, việc sao chép, truyền đạt toàn bộ tác phẩm đến công chúng qua mạng mà không được phép và không thuộc ngoại lệ là hành vi xâm phạm quyền tài sản của chủ sở hữu quyền tác giả, kể cả khi không thu tiền."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Tùy tính chất, mức độ và căn cứ luật định, hành vi xâm phạm quyền sở hữu trí tuệ có thể bị xử lý bằng cách nào?",
+    "options": [
+      "Chỉ bị nhắc nhở nội bộ",
+      "Chỉ bị xử phạt hành chính",
+      "Bằng biện pháp dân sự, hành chính hoặc hình sự khi đủ căn cứ",
+      "Chỉ bị xử lý hình sự"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 199 Luật Sở hữu trí tuệ, tổ chức, cá nhân có hành vi xâm phạm quyền sở hữu trí tuệ tùy theo tính chất, mức độ xâm phạm có thể bị xử lý bằng biện pháp dân sự, hành chính hoặc hình sự."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền sở hữu công nghiệp bao gồm quyền đối với đối tượng nào sau đây?",
+    "options": [
+      "Nhãn hiệu",
+      "Phát minh",
+      "Ý tưởng",
+      "Đất đai"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 2 Điều 3 Luật Sở hữu trí tuệ, nhãn hiệu là một trong các đối tượng của quyền sở hữu công nghiệp; phát minh, ý tưởng thuần túy và đất đai không thuộc nhóm này."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Trong một buổi học tại cơ sở giáo dục, giảng viên sử dụng hợp lý một hình ảnh đã công bố để minh họa bài giảng nhằm mục đích giảng dạy. Hình ảnh chỉ được tiếp cận trong phạm vi buổi học bởi người học và người dạy; việc sử dụng không gây thiệt hại bất hợp lý đến lợi ích hợp pháp của chủ thể quyền, đồng thời nêu tên tác giả và nguồn. Trường hợp này được xác định thế nào?",
+    "options": [
+      "Vi phạm quyền tác giả",
+      "Không phải xin phép và không phải trả tiền bản quyền nếu đáp ứng ngoại lệ luật định",
+      "Vi phạm quyền liên quan đến quyền tác giả",
+      "Vi phạm quyền sao chép tác phẩm trong mọi trường hợp"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 25 Luật Sở hữu trí tuệ, việc sử dụng hợp lý tác phẩm đã công bố để minh họa trong bài giảng nhằm mục đích giảng dạy, không nhằm mục đích thương mại, có nêu tên tác giả, nguồn gốc và không gây thiệt hại bất hợp lý thuộc trường hợp ngoại lệ không phải xin phép và không phải trả tiền bản quyền."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Công ty A sao chép toàn bộ phần mềm của công ty B để bán ra thị trường mà không được phép. Hành vi của công ty A là gì?",
+    "options": [
+      "Vi phạm luật cạnh tranh",
+      "Vi phạm quyền tác giả",
+      "Vi phạm quyền sở hữu công nghiệp",
+      "Không vi phạm vì phần mềm chưa đăng ký bảo hộ"
+    ],
+    "answer": 1,
+    "explanation": "Theo điểm m khoản 1 Điều 14 và Điều 22 Luật Sở hữu trí tuệ, chương trình máy tính (phần mềm) được bảo hộ như tác phẩm văn học dưới danh nghĩa quyền tác giả; việc sao chép, phân phối trái phép là hành vi xâm phạm quyền tác giả."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Công ty B có một bí mật kinh doanh đáp ứng điều kiện bảo hộ và đã áp dụng biện pháp bảo mật. Nhân viên cũ còn nghĩa vụ bảo mật nhưng cố ý tiết lộ trái phép bí mật đó cho đối thủ cạnh tranh. Hành vi này thuộc trường hợp nào?",
+    "options": [
+      "Không vi phạm vì người đó đã nghỉ việc",
+      "Vi phạm kỷ luật lao động",
+      "Xâm phạm quyền sở hữu công nghiệp đối với bí mật kinh doanh",
+      "Vi phạm quyền tác giả"
+    ],
+    "answer": 2,
+    "explanation": "Theo Điều 127 Luật Sở hữu trí tuệ, hành vi vi phạm hợp đồng bảo mật hoặc cố ý tiết lộ trái phép bí mật kinh doanh khi vẫn còn nghĩa vụ bảo mật là hành vi xâm phạm quyền sở hữu công nghiệp đối với bí mật kinh doanh."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Cá nhân X livestream bán hàng giả mạo một nhãn hiệu đang được bảo hộ tại Việt Nam, không được chủ sở hữu cho phép. Hành vi này là gì?",
+    "options": [
+      "Không vi phạm nếu giá rẻ, chất lượng hàng tốt",
+      "Chỉ vi phạm pháp luật về thương mại điện tử",
+      "Không vi phạm nếu cá nhân không đăng ký kinh doanh",
+      "Xâm phạm quyền sở hữu công nghiệp đối với nhãn hiệu"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 129 và Điều 213 Luật Sở hữu trí tuệ, việc bán, chào bán hàng hóa giả mạo nhãn hiệu đang được bảo hộ mà không được phép của chủ sở hữu là hành vi xâm phạm quyền sở hữu công nghiệp đối với nhãn hiệu."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Công ty A sử dụng sáng chế còn hiệu lực của công ty B để sản xuất sản phẩm tại Việt Nam, trong phạm vi quyền độc quyền của B và không thuộc trường hợp ngoại lệ, khi chưa được phép. Hành vi này là gì?",
+    "options": [
+      "Không vi phạm nếu A tự nghiên cứu",
+      "Xâm phạm quyền sở hữu công nghiệp đối với sáng chế",
+      "Vi phạm quyền tác giả",
+      "Chỉ vi phạm hợp đồng"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 1 Điều 126 Luật Sở hữu trí tuệ, việc sử dụng sáng chế đang trong thời hạn bảo hộ mà không được phép của chủ sở hữu và không thuộc các trường hợp ngoại lệ là hành vi xâm phạm quyền sở hữu công nghiệp đối với sáng chế."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Quyền sở hữu trí tuệ bao gồm những nhóm quyền nào sau đây?",
+    "options": [
+      "Quyền tác giả và quyền sở hữu công nghiệp",
+      "Quyền tác giả, quyền liên quan, quyền sở hữu công nghiệp và quyền đối với giống cây trồng",
+      "Quyền tác giả, quyền sở hữu công nghiệp và quyền đối với giống cây trồng",
+      "Quyền tác giả, quyền sáng chế và quyền đối với giống cây trồng"
+    ],
+    "answer": 1,
+    "explanation": "Theo khoản 1 Điều 4 Luật Sở hữu trí tuệ, quyền sở hữu trí tuệ bao gồm đầy đủ bốn bộ phận: quyền tác giả, quyền liên quan đến quyền tác giả, quyền sở hữu công nghiệp và quyền đối với giống cây trồng."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Đối tượng nào sau đây không được bảo hộ dưới danh nghĩa quyền tác giả nếu chỉ tồn tại dưới dạng ý tưởng?",
+    "options": [
+      "Tác phẩm văn học đã được thể hiện",
+      "Chương trình máy tính",
+      "Tác phẩm âm nhạc đã được thể hiện",
+      "Ý tưởng sáng tạo thuần túy"
+    ],
+    "answer": 3,
+    "explanation": "Theo khoản 1 Điều 6 Luật Sở hữu trí tuệ, quyền tác giả chỉ phát sinh khi tác phẩm được thể hiện dưới một hình thức vật chất nhất định, do đó ý tưởng sáng tạo thuần túy không được bảo hộ."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Đối tượng nào sau đây thuộc quyền tác giả nhưng không phải là đối tượng quyền liên quan?",
+    "options": [
+      "Bản ghi âm",
+      "Chương trình phát sóng",
+      "Cuộc biểu diễn trực tiếp tại liveshow",
+      "Tác phẩm điện ảnh"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 14 Luật Sở hữu trí tuệ, tác phẩm điện ảnh là đối tượng của quyền tác giả; còn bản ghi âm, chương trình phát sóng và cuộc biểu diễn là đối tượng của quyền liên quan theo Điều 17."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Hai cá nhân cùng tạo ra một sáng chế và không có thỏa thuận khác. Một người muốn thực hiện quyền đăng ký mà không có sự đồng ý của người còn lại. Quy định nào đúng?",
+    "options": [
+      "Quyền đăng ký chỉ được thực hiện khi tất cả người cùng tạo ra đồng ý",
+      "Mỗi người đều có thể đăng ký độc lập mà không cần sự đồng ý của người kia",
+      "Không ai trong số họ có quyền đăng ký",
+      "Việc đăng ký do cơ quan quản lý nhà nước quyết định"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 3 Điều 86 Luật Sở hữu trí tuệ, trường hợp nhiều tổ chức, cá nhân cùng tạo ra sáng chế thì họ có quyền đăng ký chung và quyền này chỉ được thực hiện nếu được tất cả các đồng tác giả/chủ thể đó đồng ý."
+  },
+  {
+    "chapter": "Chương 9: Luật sở hữu trí tuệ",
+    "question": "Công ty A sao chép toàn bộ phần mềm của công ty B để bán ra thị trường mà không được phép. Hành vi này là gì?",
+    "options": [
+      "Cạnh tranh hợp pháp",
+      "Vi phạm quyền tác giả",
+      "Vi phạm quyền sáng chế",
+      "Không vi phạm vì phần mềm chưa đăng ký bảo hộ"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 14 và Điều 22 Luật Sở hữu trí tuệ, chương trình máy tính được bảo hộ quyền tác giả ngay từ khi sáng tạo mà không cần đăng ký, nên hành vi sao chép và bán trái phép là vi phạm quyền tác giả."
+  }
+]
