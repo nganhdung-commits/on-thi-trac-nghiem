@@ -1,0 +1,482 @@
+[
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Theo Bộ luật Hình sự, phòng vệ chính đáng có tính chất pháp lý nào?",
+    "options": [
+      "Là tội phạm nếu gây ra bất kỳ thiệt hại nào cho người xâm phạm",
+      "Không phải là tội phạm",
+      "Luôn là tình tiết giảm nhẹ trách nhiệm hình sự",
+      "Chỉ là một vi phạm hành chính"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 22 Bộ luật Hình sự năm 2015, phòng vệ chính đáng không phải là tội phạm vì đây là hành vi chống trả cần thiết để bảo vệ quyền, lợi ích hợp pháp trước hành vi đang xâm phạm."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Một tội có mức cao nhất của khung hình phạt do Bộ luật Hình sự quy định là 07 năm tù. Tội đó thuộc loại nào?",
+    "options": [
+      "Tội phạm ít nghiêm trọng",
+      "Tội phạm rất nghiêm trọng",
+      "Tội phạm nghiêm trọng",
+      "Tội phạm đặc biệt nghiêm trọng"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 9 Bộ luật Hình sự, tội phạm có mức cao nhất của khung hình phạt từ trên 03 năm tù đến 07 năm tù thuộc loại tội phạm nghiêm trọng."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Hình phạt nào sau đây không áp dụng đối với pháp nhân thương mại phạm tội?",
+    "options": [
+      "Cảnh cáo",
+      "Phạt tiền",
+      "Đình chỉ hoạt động có thời hạn",
+      "Cấm kinh doanh hoặc cấm hoạt động trong một số lĩnh vực nhất định"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 33 Bộ luật Hình sự, cảnh cáo là hình phạt chỉ áp dụng đối với cá nhân phạm tội, không nằm trong hệ thống hình phạt áp dụng cho pháp nhân thương mại."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Trường hợp nào sau đây là căn cứ miễn trách nhiệm hình sự theo Bộ luật Hình sự?",
+    "options": [
+      "Thực hiện hành vi trong tình thế cấp thiết và không vượt quá yêu cầu",
+      "Gây hậu quả do sự kiện bất ngờ",
+      "Chống trả trong giới hạn phòng vệ chính đáng",
+      "Có quyết định đại xá"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 29 Bộ luật Hình sự, người phạm tội được miễn trách nhiệm hình sự khi có quyết định đại xá; các trường hợp còn lại là tình tiết loại trừ tính chất tội phạm (không phải là tội phạm)."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Nội dung nào mô tả đúng lỗi cố ý gián tiếp?",
+    "options": [
+      "Không thấy trước hậu quả mặc dù phải thấy trước và có thể thấy trước",
+      "Thấy trước hậu quả nhưng tin rằng hậu quả sẽ không xảy ra hoặc có thể ngăn ngừa",
+      "Nhận thức rõ hành vi nguy hiểm, thấy trước hậu quả có thể xảy ra, không mong muốn nhưng có ý thức để mặc hậu quả xảy ra",
+      "Thấy trước hậu quả và mong muốn hậu quả xảy ra"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 2 Điều 10 Bộ luật Hình sự, cố ý gián tiếp là trường hợp người phạm tội nhận thức rõ tính nguy hiểm của hành vi, thấy trước hậu quả có thể xảy ra, tuy không mong muốn nhưng vẫn có ý thức để mặc cho hậu quả xảy ra."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Cơ quan nào có thẩm quyền quyết định áp dụng hình phạt đối với người phạm tội?",
+    "options": [
+      "Cơ quan điều tra",
+      "Viện kiểm sát",
+      "Ủy ban nhân dân",
+      "Tòa án"
+    ],
+    "answer": 3,
+    "explanation": "Theo Hiến pháp và Điều 30 Bộ luật Hình sự, chỉ Tòa án mới có thẩm quyền xét xử và quyết định áp dụng hình phạt đối với người hoặc pháp nhân thương mại phạm tội."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Trong lúc đang bị A dùng dao tấn công, Q chống trả ở mức cần thiết để chấm dứt sự tấn công và làm A bị thương. Hành vi của Q thuộc trường hợp nào?",
+    "options": [
+      "Vượt quá giới hạn phòng vệ chính đáng",
+      "Phòng vệ chính đáng",
+      "Tình thế cấp thiết",
+      "Cố ý gây thương tích trong mọi trường hợp"
+    ],
+    "answer": 1,
+    "explanation": "Hành vi chống trả lại một cách cần thiết người đang có hành vi xâm phạm (dùng dao tấn công) để bảo vệ tính mạng, sức khỏe của mình là phòng vệ chính đáng theo Điều 22 Bộ luật Hình sự."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Theo nguyên tắc chung, người ở độ tuổi nào phải chịu trách nhiệm hình sự về mọi tội phạm, trừ trường hợp Bộ luật Hình sự có quy định khác?",
+    "options": [
+      "Từ đủ 16 tuổi trở lên",
+      "Từ đủ 14 tuổi trở lên",
+      "Từ đủ 15 tuổi trở lên",
+      "Từ đủ 18 tuổi trở lên"
+    ],
+    "answer": 0,
+    "explanation": "Theo khoản 1 Điều 12 Bộ luật Hình sự, người từ đủ 16 tuổi trở lên phải chịu trách nhiệm hình sự về mọi tội phạm, trừ những tội phạm mà Bộ luật có quy định khác."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Luật Hình sự được hiểu là ngành luật có nội dung chủ yếu nào?",
+    "options": [
+      "Xác định hành vi nguy hiểm cho xã hội nào là tội phạm và quy định hình phạt, biện pháp pháp lý hình sự đối với tội phạm",
+      "Quy định thủ tục giải quyết tranh chấp hợp đồng giữa các cá nhân",
+      "Quy định việc xử phạt mọi vi phạm hành chính",
+      "Chỉ quy định trình tự điều tra và xét xử vụ án hình sự"
+    ],
+    "answer": 0,
+    "explanation": "Luật Hình sự là ngành luật độc lập quy định những hành vi nguy hiểm nào cho xã hội bị coi là tội phạm, đồng thời quy định hình phạt và các biện pháp tư pháp đối với chủ thể phạm tội."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Đối tượng điều chỉnh đặc trưng của Luật Hình sự là quan hệ xã hội nào?",
+    "options": [
+      "Quan hệ tài sản và nhân thân giữa các chủ thể bình đẳng",
+      "Quan hệ quản lý hành chính giữa cơ quan nhà nước và cá nhân",
+      "Quan hệ phát sinh giữa Nhà nước với người hoặc pháp nhân thương mại thực hiện tội phạm",
+      "Quan hệ lao động giữa người lao động và người sử dụng lao động"
+    ],
+    "answer": 2,
+    "explanation": "Đối tượng điều chỉnh của Luật Hình sự là quan hệ pháp luật hình sự phát sinh giữa Nhà nước và người phạm tội hoặc pháp nhân thương mại phạm tội khi có hành vi phạm tội xảy ra."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Phương pháp điều chỉnh đặc trưng của Luật Hình sự là phương pháp nào?",
+    "options": [
+      "Bình đẳng và tự do thỏa thuận",
+      "Thương lượng tập thể",
+      "Khuyến nghị và tự nguyện thực hiện",
+      "Quyền uy, sử dụng quyền lực nhà nước"
+    ],
+    "answer": 3,
+    "explanation": "Do quan hệ pháp luật hình sự mang tính bất bình đẳng giữa Nhà nước và chủ thể phạm tội, phương pháp điều chỉnh đặc trưng là phương pháp quyền uy, sử dụng quyền lực nhà nước để áp dụng chế tài."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Nội dung nào sau đây không phải là dấu hiệu cơ bản của tội phạm?",
+    "options": [
+      "Tính nguy hiểm cho xã hội",
+      "Mọi tội phạm đều phải gây ra thiệt hại vật chất thực tế",
+      "Tính có lỗi",
+      "Tính trái pháp luật hình sự và tính phải chịu hình phạt"
+    ],
+    "answer": 1,
+    "explanation": "Tội phạm không nhất thiết phải gây ra thiệt hại vật chất thực tế (nhiều tội phạm cấu thành hình thức chỉ cần có hành vi nguy hiểm hoặc đe dọa gây thiệt hại cho xã hội đã cấu thành tội phạm)."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Dấu hiệu nào được xem là cơ bản và quan trọng nhất của tội phạm?",
+    "options": [
+      "Tính có tổ chức",
+      "Tính nguy hiểm cho xã hội",
+      "Việc người thực hiện đã bị bắt",
+      "Việc hành vi xảy ra tại nơi công cộng"
+    ],
+    "answer": 1,
+    "explanation": "Tính nguy hiểm cho xã hội là dấu hiệu vật chất, cơ bản và quan trọng nhất, quyết định các dấu hiệu khác và là căn cứ để phân biệt tội phạm với các vi phạm pháp luật khác."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Trường hợp nào thuộc loại tội phạm ít nghiêm trọng?",
+    "options": [
+      "Mức cao nhất của khung hình phạt là phạt tiền, cải tạo không giam giữ hoặc phạt tù đến 03 năm",
+      "Mức cao nhất của khung hình phạt là trên 03 năm đến 07 năm tù",
+      "Mức cao nhất của khung hình phạt là trên 07 năm đến 15 năm tù",
+      "Mức cao nhất của khung hình phạt là trên 15 năm tù, tù chung thân hoặc tử hình"
+    ],
+    "answer": 0,
+    "explanation": "Theo điểm a khoản 1 Điều 9 Bộ luật Hình sự, tội phạm ít nghiêm trọng là tội phạm có tính chất và mức độ nguy hiểm cho xã hội không lớn mà mức cao nhất của khung hình phạt là phạt tiền, cải tạo không giam giữ hoặc phạt tù đến 03 năm."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Tội phạm rất nghiêm trọng được xác định theo mức cao nhất của khung hình phạt nào?",
+    "options": [
+      "Đến 03 năm tù",
+      "Trên 03 năm đến 07 năm tù",
+      "Trên 07 năm đến 15 năm tù",
+      "Trên 15 năm tù, tù chung thân hoặc tử hình"
+    ],
+    "answer": 2,
+    "explanation": "Theo điểm c khoản 1 Điều 9 Bộ luật Hình sự, tội phạm rất nghiêm trọng có mức cao nhất của khung hình phạt do Bộ luật này quy định là từ trên 07 năm tù đến 15 năm tù."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Bốn yếu tố của cấu thành tội phạm gồm những yếu tố nào?",
+    "options": [
+      "Hành vi, hậu quả, thời gian và địa điểm",
+      "Lỗi, động cơ, mục đích và hình phạt",
+      "Chủ thể, người bị hại, cơ quan điều tra và Tòa án",
+      "Khách thể, mặt khách quan, chủ thể và mặt chủ quan"
+    ],
+    "answer": 3,
+    "explanation": "Theo khoa học Luật Hình sự, cấu thành tội phạm gồm 4 yếu tố bắt buộc: khách thể của tội phạm, mặt khách quan của tội phạm, chủ thể của tội phạm và mặt chủ quan của tội phạm."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Khách thể của tội phạm là gì?",
+    "options": [
+      "Công cụ, phương tiện được sử dụng để phạm tội",
+      "Người trực tiếp thực hiện hành vi phạm tội",
+      "Địa điểm nơi hành vi phạm tội xảy ra",
+      "Quan hệ xã hội được Luật Hình sự bảo vệ và bị tội phạm gây thiệt hại hoặc đe dọa gây thiệt hại"
+    ],
+    "answer": 3,
+    "explanation": "Khách thể của tội phạm là những quan hệ xã hội được Luật Hình sự bảo vệ và bị hành vi phạm tội xâm hại (gây thiệt hại hoặc đe dọa gây thiệt hại)."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Dấu hiệu nào thuộc mặt khách quan và bắt buộc phải có ở mọi tội phạm?",
+    "options": [
+      "Công cụ phạm tội",
+      "Hành vi nguy hiểm cho xã hội",
+      "Địa điểm phạm tội",
+      "Hậu quả vật chất"
+    ],
+    "answer": 1,
+    "explanation": "Trong mặt khách quan của tội phạm, hành vi nguy hiểm cho xã hội là dấu hiệu bắt buộc phải có trong mọi cấu thành tội phạm, còn công cụ, địa điểm hay hậu quả vật chất có thể là dấu hiệu tùy nghi."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Mặt chủ quan của tội phạm bao gồm những nội dung nào?",
+    "options": [
+      "Lỗi, động cơ và mục đích phạm tội",
+      "Hành vi, hậu quả và quan hệ nhân quả",
+      "Khách thể và đối tượng tác động",
+      "Công cụ, phương tiện, thời gian và địa điểm"
+    ],
+    "answer": 0,
+    "explanation": "Mặt chủ quan là hoạt động tâm lý bên trong của người phạm tội, bao gồm các yếu tố: lỗi (cố ý hoặc vô ý), động cơ phạm tội và mục đích phạm tội."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Trường hợp nào thể hiện lỗi cố ý trực tiếp?",
+    "options": [
+      "Không thấy trước hậu quả mặc dù phải và có thể thấy trước",
+      "Thấy trước hậu quả nhưng tin rằng hậu quả có thể ngăn ngừa",
+      "Nhận thức rõ hành vi nguy hiểm, thấy trước hậu quả và mong muốn hậu quả xảy ra",
+      "Không mong muốn hậu quả và đã thực hiện mọi biện pháp cần thiết để ngăn ngừa"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 10 Bộ luật Hình sự, lỗi cố ý trực tiếp là người phạm tội nhận thức rõ hành vi của mình là nguy hiểm cho xã hội, thấy trước hậu quả và mong muốn hậu quả đó xảy ra."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Lỗi vô ý vì quá tự tin được thể hiện như thế nào?",
+    "options": [
+      "Không thấy trước hậu quả và cũng không buộc phải thấy trước",
+      "Mong muốn hậu quả nguy hiểm xảy ra",
+      "Thấy trước hậu quả có thể xảy ra nhưng cho rằng hậu quả sẽ không xảy ra hoặc có thể ngăn ngừa được",
+      "Thấy trước hậu quả, không mong muốn nhưng để mặc hậu quả xảy ra"
+    ],
+    "answer": 2,
+    "explanation": "Theo khoản 1 Điều 11 Bộ luật Hình sự, vô ý vì quá tự tin là người phạm tội tuy thấy trước hành vi của mình có thể gây ra hậu quả nguy hại nhưng cho rằng hậu quả đó sẽ không xảy ra hoặc có thể ngăn ngừa được."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Pháp nhân thương mại phải chịu trách nhiệm hình sự khi hành vi phạm tội đáp ứng đầy đủ nhóm điều kiện nào?",
+    "options": [
+      "Do bất kỳ người lao động nào thực hiện, không cần vì lợi ích của pháp nhân",
+      "Chỉ cần gây thiệt hại cho một tổ chức khác",
+      "Chỉ cần người đại diện theo pháp luật biết về hành vi sau khi hành vi đã xảy ra",
+      "Được thực hiện nhân danh và vì lợi ích của pháp nhân, có sự chỉ đạo, điều hành hoặc chấp thuận của pháp nhân và chưa hết thời hiệu truy cứu"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 75 Bộ luật Hình sự, pháp nhân thương mại chỉ chịu trách nhiệm hình sự khi đáp ứng đủ 4 điều kiện: nhân danh pháp nhân, vì lợi ích pháp nhân, có sự chỉ đạo/điều hành/chấp thuận của pháp nhân và chưa hết thời hiệu truy cứu."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Một người thực hiện hành vi nguy hiểm cho xã hội trong khi mắc bệnh tâm thần làm mất khả năng nhận thức hoặc điều khiển hành vi. Nhận định nào đúng?",
+    "options": [
+      "Người đó luôn bị áp dụng hình phạt tù",
+      "Người đó không phải chịu trách nhiệm hình sự về hành vi thực hiện trong tình trạng này và bị áp dụng biện pháp bắt buộc chữa bệnh theo quy định",
+      "Người đó chỉ được giảm nhẹ hình phạt",
+      "Người đó đương nhiên được đại xá"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 21 Bộ luật Hình sự, người thực hiện hành vi nguy hiểm trong khi mắc bệnh tâm thần làm mất khả năng nhận thức hoặc điều khiển hành vi thì không phải chịu trách nhiệm hình sự mà bị áp dụng biện pháp bắt buộc chữa bệnh."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Cơ sở pháp lý của trách nhiệm hình sự là gì?",
+    "options": [
+      "Việc chủ thể thực hiện hành vi có đủ dấu hiệu cấu thành một tội phạm được Bộ luật Hình sự quy định",
+      "Chỉ cần có thiệt hại xảy ra trên thực tế",
+      "Chỉ cần cơ quan điều tra nghi ngờ một người",
+      "Việc người bị hại yêu cầu áp dụng hình phạt"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 2 Bộ luật Hình sự, chỉ người nào (hoặc pháp nhân thương mại nào) phạm một tội đã được Bộ luật Hình sự quy định mới phải chịu trách nhiệm hình sự."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Thời hiệu truy cứu trách nhiệm hình sự đối với tội phạm nghiêm trọng là bao lâu?",
+    "options": [
+      "10 năm",
+      "05 năm",
+      "15 năm",
+      "20 năm"
+    ],
+    "answer": 0,
+    "explanation": "Theo điểm b khoản 2 Điều 27 Bộ luật Hình sự, thời hiệu truy cứu trách nhiệm hình sự đối với tội phạm nghiêm trọng là 10 năm."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Sự kiện bất ngờ trong Luật Hình sự được hiểu là trường hợp nào?",
+    "options": [
+      "Người thực hiện thấy trước hậu quả và mong muốn hậu quả xảy ra",
+      "Người thực hiện không thể thấy trước hoặc không buộc phải thấy trước hậu quả nguy hại của hành vi",
+      "Người thực hiện thấy trước hậu quả nhưng để mặc hậu quả xảy ra",
+      "Người thực hiện tự đặt mình vào tình trạng say"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 20 Bộ luật Hình sự, người thực hiện hành vi gây hậu quả nguy hại trong trường hợp không thể thấy trước hoặc không buộc phải thấy trước hậu quả của hành vi đó thì không phải chịu trách nhiệm hình sự."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Điều kiện cốt lõi của tình thế cấp thiết là gì?",
+    "options": [
+      "Người gây thiệt hại luôn được phép gây thiệt hại lớn hơn nguy cơ cần ngăn ngừa",
+      "Chỉ được bảo vệ lợi ích của chính người thực hiện hành vi",
+      "Phải chờ cơ quan nhà nước cho phép trước khi hành động",
+      "Không còn cách nào khác và thiệt hại gây ra phải nhỏ hơn thiệt hại cần ngăn ngừa"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 23 Bộ luật Hình sự, hành vi trong tình thế cấp thiết chỉ được coi là hợp pháp (không phải tội phạm) khi không còn cách nào khác để tránh nguy cơ đang thực tế đe dọa và thiệt hại gây ra phải nhỏ hơn thiệt hại cần ngăn ngừa."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Người phạm tội mất khả năng nhận thức hoặc điều khiển hành vi do tự sử dụng rượu, bia hoặc chất kích thích mạnh khác thì được xử lý thế nào?",
+    "options": [
+      "Đương nhiên được miễn trách nhiệm hình sự",
+      "Không bị coi là có lỗi trong mọi trường hợp",
+      "Vẫn phải chịu trách nhiệm hình sự",
+      "Chỉ phải chịu trách nhiệm hành chính"
+    ],
+    "answer": 2,
+    "explanation": "Theo Điều 13 Bộ luật Hình sự, người phạm tội trong tình trạng mất khả năng nhận thức hoặc điều khiển hành vi do dùng rượu, bia hoặc chất kích thích mạnh khác thì vẫn phải chịu trách nhiệm hình sự."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Mục đích của hình phạt được thể hiện đầy đủ nhất ở phương án nào?",
+    "options": [
+      "Chỉ nhằm gây đau đớn về thể chất cho người bị kết án",
+      "Chỉ nhằm bồi thường thiệt hại cho người bị hại",
+      "Chủ yếu nhằm tăng nguồn thu cho ngân sách nhà nước",
+      "Trừng trị, giáo dục người hoặc pháp nhân thương mại phạm tội, ngăn ngừa tái phạm và phòng ngừa tội phạm trong xã hội"
+    ],
+    "answer": 3,
+    "explanation": "Theo Điều 31 Bộ luật Hình sự, hình phạt không chỉ nhằm trừng trị người, pháp nhân thương mại phạm tội mà còn giáo dục họ ý thức tuân theo pháp luật, ngăn ngừa phạm tội mới và phòng ngừa chung trong xã hội."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Nhận định nào đúng về biện pháp tư pháp trong Luật Hình sự?",
+    "options": [
+      "Không phải là hình phạt nhưng là biện pháp pháp lý hình sự có thể hỗ trợ hoặc trong trường hợp luật định thay thế hình phạt",
+      "Luôn được áp dụng thay cho mọi hình phạt",
+      "Chỉ cơ quan hành chính mới có quyền áp dụng",
+      "Chỉ bao gồm phạt tiền và cảnh cáo"
+    ],
+    "answer": 0,
+    "explanation": "Biện pháp tư pháp không phải là hình phạt mà là biện pháp cưỡng chế hình sự do cơ quan tiến hành tố tụng áp dụng nhằm hỗ trợ hoặc thay thế hình phạt trong những trường hợp luật định."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Luật Tố tụng hình sự điều chỉnh chủ yếu những quan hệ phát sinh trong quá trình nào?",
+    "options": [
+      "Giao kết và thực hiện hợp đồng dân sự",
+      "Cơ quan hành chính xử phạt vi phạm hành chính",
+      "Tiếp nhận, giải quyết nguồn tin về tội phạm; khởi tố, điều tra, truy tố, xét xử và một số thủ tục thi hành án hình sự",
+      "Đăng ký thành lập và tổ chức hoạt động doanh nghiệp"
+    ],
+    "answer": 2,
+    "explanation": "Theo Điều 1 Bộ luật Tố tụng hình sự, ngành luật này quy định trình tự, thủ tục tiếp nhận, giải quyết nguồn tin về tội phạm, khởi tố, điều tra, truy tố, xét xử và một số thủ tục thi hành án hình sự."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Trong tố tụng hình sự, trách nhiệm chứng minh tội phạm thuộc về ai?",
+    "options": [
+      "Người bị buộc tội",
+      "Cơ quan có thẩm quyền tiến hành tố tụng",
+      "Người làm chứng",
+      "Gia đình của người bị buộc tội"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 15 Bộ luật Tố tụng hình sự, trách nhiệm chứng minh tội phạm thuộc về cơ quan có thẩm quyền tiến hành tố tụng; người bị buộc tội có quyền nhưng không buộc phải chứng minh là mình vô tội."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Nguyên tắc suy đoán vô tội được hiểu như thế nào?",
+    "options": [
+      "Người bị bắt đương nhiên bị coi là có tội",
+      "Người bị buộc tội được coi là không có tội cho đến khi được chứng minh theo luật và có bản án kết tội đã có hiệu lực pháp luật",
+      "Người bị buộc tội phải tự chứng minh mình vô tội",
+      "Chỉ người chưa thành niên mới được suy đoán vô tội"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 13 Bộ luật Tố tụng hình sự, người bị buộc tội được coi là không có tội cho đến khi được chứng minh theo trình tự, thủ tục luật định và có bản án kết tội của Tòa án đã có hiệu lực pháp luật."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Nhóm nào sau đây được Bộ luật Tố tụng hình sự gọi chung là người bị buộc tội?",
+    "options": [
+      "Bị hại, nguyên đơn dân sự, bị đơn dân sự và người làm chứng",
+      "Điều tra viên, Kiểm sát viên, Thẩm phán và Hội thẩm",
+      "Người bị bắt, người bị tạm giữ, bị can và bị cáo",
+      "Người bào chữa, người giám định, người phiên dịch và người chứng kiến"
+    ],
+    "answer": 2,
+    "explanation": "Theo điểm đ khoản 1 Điều 4 Bộ luật Tố tụng hình sự, người bị buộc tội gồm người bị bắt, người bị tạm giữ, bị can, bị cáo."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Giai đoạn đầu của quá trình giải quyết vụ án hình sự là giai đoạn nào?",
+    "options": [
+      "Khởi tố vụ án hình sự",
+      "Xét xử phúc thẩm",
+      "Thi hành án hình sự",
+      "Tái thẩm"
+    ],
+    "answer": 0,
+    "explanation": "Khởi tố vụ án hình sự là giai đoạn mở đầu của tố tụng hình sự, nhằm xác định có hay không có dấu hiệu tội phạm để làm cơ sở tiến hành điều tra."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Nội dung nào phản ánh đúng nhiệm vụ cơ bản của giai đoạn điều tra?",
+    "options": [
+      "Ra bản án xác định bị cáo có tội hay không có tội",
+      "Xét lại bản án đã có hiệu lực do có tình tiết mới",
+      "Tổ chức thi hành hình phạt đã được Tòa án tuyên",
+      "Áp dụng các biện pháp hợp pháp để thu thập, kiểm tra chứng cứ, xác định tội phạm, người thực hiện và những tình tiết có ý nghĩa đối với vụ án"
+    ],
+    "answer": 3,
+    "explanation": "Giai đoạn điều tra có nhiệm vụ thu thập, kiểm tra và đánh giá chứng cứ bằng các biện pháp luật định để làm rõ sự thật khách quan, xác định tội phạm và người thực hiện tội phạm."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Cơ quan nào thực hành quyền công tố và quyết định truy tố bị can trước Tòa án?",
+    "options": [
+      "Tòa án",
+      "Cơ quan điều tra",
+      "Viện kiểm sát",
+      "Ủy ban nhân dân"
+    ],
+    "answer": 2,
+    "explanation": "Theo Hiến pháp và Bộ luật Tố tụng hình sự, Viện kiểm sát nhân dân là cơ quan thực hành quyền công tố, kiểm sát hoạt động tư pháp và quyết định việc truy tố bị can trước Tòa án."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Xét xử phúc thẩm vụ án hình sự là gì?",
+    "options": [
+      "Xét xử lại bản án hoặc quyết định sơ thẩm chưa có hiệu lực pháp luật bị kháng cáo hoặc kháng nghị",
+      "Xét xử lần đầu đối với mọi vụ án hình sự",
+      "Xem xét bản án đã có hiệu lực chỉ vì người bị kết án không đồng ý",
+      "Giai đoạn tổ chức thi hành hình phạt"
+    ],
+    "answer": 0,
+    "explanation": "Theo Điều 330 Bộ luật Tố tụng hình sự, xét xử phúc thẩm là việc Tòa án cấp trên trực tiếp xét xử lại vụ án hoặc xét lại quyết định sơ thẩm mà bản án, quyết định sơ thẩm chưa có hiệu lực pháp luật bị kháng cáo hoặc kháng nghị."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Cặp mô tả nào phân biệt đúng giám đốc thẩm và tái thẩm trong tố tụng hình sự?",
+    "options": [
+      "Giám đốc thẩm là xét xử sơ thẩm; tái thẩm là xét xử phúc thẩm",
+      "Giám đốc thẩm dựa vào kháng cáo; tái thẩm dựa vào đơn khởi kiện",
+      "Cả hai chỉ áp dụng đối với bản án chưa có hiệu lực pháp luật",
+      "Giám đốc thẩm xem xét vi phạm pháp luật nghiêm trọng trong bản án, quyết định đã có hiệu lực; tái thẩm dựa trên tình tiết mới có thể làm thay đổi cơ bản nội dung bản án, quyết định"
+    ],
+    "answer": 3,
+    "explanation": "Cả giám đốc thẩm và tái thẩm đều xét lại bản án, quyết định đã có hiệu lực pháp luật; điểm khác nhau là giám đốc thẩm dựa trên căn cứ phát hiện vi phạm pháp luật nghiêm trọng, còn tái thẩm dựa trên tình tiết mới được phát hiện."
+  },
+  {
+    "chapter": "Chương 7: Luật Hình sự & Tố tụng hình sự",
+    "question": "Nhận định nào đúng về việc thi hành bản án, quyết định hình sự của Tòa án?",
+    "options": [
+      "Mọi bản án sơ thẩm đều phải thi hành ngay dù đang bị kháng cáo",
+      "Về nguyên tắc, bản án, quyết định đã có hiệu lực pháp luật được thi hành; một số trường hợp được thi hành ngay theo quy định của pháp luật",
+      "Chỉ quyết định của cơ quan điều tra mới được đưa ra thi hành",
+      "Bản án đã có hiệu lực vẫn không được thi hành nếu người bị kết án không đồng ý"
+    ],
+    "answer": 1,
+    "explanation": "Theo Điều 363 Bộ luật Tố tụng hình sự, bản án, quyết định của Tòa án đã có hiệu lực pháp luật thì được đưa ra thi hành; một số trường hợp đặc biệt (như tuyên bị cáo không có tội, miễn trách nhiệm hình sự...) được thi hành ngay."
+  }
+]
