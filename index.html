@@ -954,8 +954,22 @@
           </button>
         </div>
 
+        <audio id="audio-quiz-player" playsinline class="hidden"></audio>
+
         <!-- Audio Settings Strip -->
         <div class="pt-4 border-t border-slate-200 dark:border-slate-700/70 space-y-3">
+          <!-- Voice Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-700/70">
+            <div class="flex items-center gap-2">
+              <i data-lucide="mic" class="w-4 h-4 text-cyan-500 shrink-0"></i>
+              <label for="select-audio-voice" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Giọng đọc</label>
+              <span id="audio-source-badge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Giọng máy</span>
+            </div>
+            <select id="select-audio-voice" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 max-w-[220px]">
+              <option value="device">Giọng mặc định của máy</option>
+            </select>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-700/70">
               <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tốc độ đọc</span>
@@ -1552,7 +1566,8 @@
               correctAttempts: Number(parsed.correctAttempts) || 0,
               subjectStats: parsed.subjectStats && typeof parsed.subjectStats === 'object' ? parsed.subjectStats : {},
               soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
-              theme: VALID_THEMES.includes(parsed.theme) ? parsed.theme : 'dark'
+              theme: VALID_THEMES.includes(parsed.theme) ? parsed.theme : 'dark',
+              selectedAudioVoice: typeof parsed.selectedAudioVoice === 'string' ? parsed.selectedAudioVoice : 'auto' 
             };
           }
         } catch (e) {}
@@ -1570,7 +1585,8 @@
           correctAttempts: 0,
           subjectStats: {},
           soundEnabled: true,
-          theme: 'dark'
+          theme: 'dark',
+          selectedAudioVoice: 'auto'
         };
       }
 
@@ -1658,6 +1674,9 @@
         audioPlayLabel: document.getElementById('audio-play-label'),
         btnAudioReplay: document.getElementById('btn-audio-replay'),
         btnAudioNext: document.getElementById('btn-audio-next'),
+        audioQuizPlayer: document.getElementById('audio-quiz-player'),
+        selectAudioVoice: document.getElementById('select-audio-voice'),
+        audioSourceBadge: document.getElementById('audio-source-badge'),
         audioRateBtns: document.querySelectorAll('.audio-rate-btn'),
         audioDelayBtns: document.querySelectorAll('.audio-delay-btn'),
         toggleAudioReadOptions: document.getElementById('toggle-audio-read-options'),
@@ -4898,15 +4917,124 @@
         });
       }
 
+      let availableAiVoices = [];
+      let audioBaseUrl = 'audio';
+      let isPlayingMp3Audio = false;
+
+      function resolveAudioBaseUrl() {
+        try {
+          const detected = detectGithubConfig();
+          if (window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
+            return 'audio';
+          }
+          if (detected && detected.repo && detected.repo.includes('/')) {
+            return `https://raw.githubusercontent.com/${detected.repo}/HEAD/audio`;
+          }
+        } catch (e) {}
+        return 'audio';
+      }
+
+      function renderAudioVoiceOptions() {
+        if (!el.selectAudioVoice) return;
+        el.selectAudioVoice.innerHTML = '';
+        availableAiVoices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.id;
+          opt.textContent = `✨ ${v.name || v.id} (AI)`;
+          el.selectAudioVoice.appendChild(opt);
+        });
+        const devOpt = document.createElement('option');
+        devOpt.value = 'device';
+        devOpt.textContent = 'Giọng mặc định của máy';
+        el.selectAudioVoice.appendChild(devOpt);
+
+        let wanted = state.selectedAudioVoice || 'auto';
+        if (wanted === 'auto') {
+          wanted = availableAiVoices.length > 0 ? availableAiVoices[0].id : 'device';
+        } else if (wanted !== 'device' && !availableAiVoices.some(v => v.id === wanted)) {
+          wanted = availableAiVoices.length > 0 ? availableAiVoices[0].id : 'device';
+        }
+        el.selectAudioVoice.value = wanted;
+        updateAudioSourceBadge(wanted !== 'device');
+      }
+
+      function updateAudioSourceBadge(isAi) {
+        if (!el.audioSourceBadge) return;
+        if (isAi) {
+          el.audioSourceBadge.textContent = 'AI MP3';
+          el.audioSourceBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400';
+        } else {
+          el.audioSourceBadge.textContent = 'Giọng máy';
+          el.audioSourceBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
+        }
+      }
+
+      async function loadAvailableAiVoices() {
+        audioBaseUrl = resolveAudioBaseUrl();
+        try {
+          const res = await fetch(`${audioBaseUrl}/voices.json?t=${Date.now()}`);
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              availableAiVoices = data.filter(v => v && v.id);
+            }
+          }
+        } catch (e) {}
+        renderAudioVoiceOptions();
+      }
+
+      function playMp3UrlAsync(url, token) {
+        return new Promise((resolve) => {
+          const audioEl = el.audioQuizPlayer;
+          if (!audioEl || !url || token !== audioSettings.runToken) {
+            resolve('fallback');
+            return;
+          }
+          let settled = false;
+          const cleanup = () => {
+            audioEl.onended = null;
+            audioEl.onerror = null;
+            isPlayingMp3Audio = false;
+            audioSettings.abortCurrentChunk = null;
+          };
+          const finish = (status) => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            resolve(status);
+          };
+          audioSettings.abortCurrentChunk = (reason) => {
+            try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+            finish(reason || 'stopped');
+          };
+
+          isPlayingMp3Audio = true;
+          audioEl.onended = () => finish(token === audioSettings.runToken ? 'done' : 'stopped');
+          audioEl.onerror = () => finish('fallback');
+          audioEl.src = url;
+          audioEl.playbackRate = audioSettings.rate || 1.0;
+          const p = audioEl.play();
+          if (p && typeof p.then === 'function') {
+            p.then(() => {
+              audioEl.playbackRate = audioSettings.rate || 1.0;
+            }).catch(() => finish('fallback'));
+          }
+        });
+      }
+
       function stopAudioPlayback() {
         audioSettings.runToken += 1;
         audioSettings.isPlaying = false;
         audioSettings.isSpeakingChunk = false;
         audioSettings.restartChunk = false;
+        isPlayingMp3Audio = false;
         if (typeof audioSettings.abortCurrentChunk === 'function') {
           const fn = audioSettings.abortCurrentChunk;
           audioSettings.abortCurrentChunk = null;
           fn('stopped');
+        }
+        if (el.audioQuizPlayer) {
+          try { el.audioQuizPlayer.pause(); el.audioQuizPlayer.currentTime = 0; } catch (e) {}
         }
         audioSettings.activeUtterance = null;
         clearAudioTimers();
@@ -5262,15 +5390,30 @@
         el.audioPhaseBadge.textContent = readOpts ? 'Đang đọc câu hỏi & lựa chọn...' : 'Đang đọc câu hỏi...';
         setAudioWave(true);
 
-        const qChunks = splitLongSpeechChunk(`Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`, null);
-        if (readOpts) {
-          const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-          q.options.forEach((o, i) => {
-            qChunks.push(...splitLongSpeechChunk(`Phương án ${letters[i] || i + 1}: ${cleanSpeechText(o)}`, i));
-          });
+        const activeVoice = el.selectAudioVoice ? el.selectAudioVoice.value : 'device';
+        const qHash = hashText(String(q.question || '').trim());
+        let usedAiQ = false;
+
+        if (activeVoice && activeVoice !== 'device') {
+          updateAudioSourceBadge(true);
+          const qMp3Url = `${audioBaseUrl}/${encodeURIComponent(activeVoice)}/${qHash}_q.mp3`;
+          const mp3Res = await playMp3UrlAsync(qMp3Url, token);
+          if (token !== audioSettings.runToken) return;
+          if (mp3Res === 'done') usedAiQ = true;
         }
-        const okQ = await speakChunksAsync(qChunks, token, true);
-        if (!okQ || token !== audioSettings.runToken) return;
+
+        if (!usedAiQ) {
+          updateAudioSourceBadge(false);
+          const qChunks = splitLongSpeechChunk(`Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`, null);
+          if (readOpts) {
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+            q.options.forEach((o, i) => {
+              qChunks.push(...splitLongSpeechChunk(`Phương án ${letters[i] || i + 1}: ${cleanSpeechText(o)}`, i));
+            });
+          }
+          const okQ = await speakChunksAsync(qChunks, token, true);
+          if (!okQ || token !== audioSettings.runToken) return;
+        }
 
         // Think countdown
         setAudioWave(false);
@@ -5336,9 +5479,22 @@
             ansChunks.push(...splitLongSpeechChunk('Mẹo nhớ: ' + cleanSpeechText(state.notes[q.id]), null));
           }
         }
-        const okA = await speakChunksAsync(ansChunks, token, false);
+        let usedAiA = false;
+        if (activeVoice && activeVoice !== 'device') {
+          const aMp3Url = `${audioBaseUrl}/${encodeURIComponent(activeVoice)}/${qHash}_a.mp3`;
+          const mp3ResA = await playMp3UrlAsync(aMp3Url, token);
+          if (token !== audioSettings.runToken) return;
+          if (mp3ResA === 'done') usedAiA = true;
+        }
+        if (!usedAiA) {
+          updateAudioSourceBadge(false);
+          const okA = await speakChunksAsync(ansChunks, token, false);
+          if (!okA || token !== audioSettings.runToken) {
+            setAudioWave(false);
+            return;
+          }
+        }
         setAudioWave(false);
-        if (!okA || token !== audioSettings.runToken) return;
 
         if (el.toggleAudioAutoNext.checked && s.index < s.questions.length - 1) {
           el.audioPhaseBadge.textContent = 'Chuẩn bị câu tiếp theo...';
@@ -5407,7 +5563,9 @@
           if (nextRate === audioSettings.rate) return;
           audioSettings.rate = nextRate;
           updateAudioSettingsUI();
-          if (audioSettings.isPlaying && audioSettings.isSpeakingChunk) {
+          if (isPlayingMp3Audio && el.audioQuizPlayer) {
+            el.audioQuizPlayer.playbackRate = nextRate;
+          } else if (audioSettings.isPlaying && audioSettings.isSpeakingChunk) {
             audioSettings.restartChunk = true;
             try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
             if (typeof audioSettings.abortCurrentChunk === 'function') {
@@ -5427,6 +5585,17 @@
       el.toggleAudioReadOptions.addEventListener('change', () => {
         if (currentSession && currentSession.mode === 'audio') renderAudioQuestion();
       });
+      if (el.selectAudioVoice) {
+        el.selectAudioVoice.addEventListener('change', () => {
+          state.selectedAudioVoice = el.selectAudioVoice.value;
+          saveState();
+          updateAudioSourceBadge(state.selectedAudioVoice !== 'device');
+          if (currentSession && currentSession.mode === 'audio' && audioSettings.isPlaying) {
+            stopAudioPlayback();
+            playCurrentAudioQuestion();
+          }
+        });
+      }
 
       // Quick Speak buttons in Quiz & Flashcard
       if (el.btnQuizSpeak) {
@@ -5704,6 +5873,7 @@
       syncMusicAudioSettings();
       lucide.createIcons();
       syncFromGithub({ silent: true });
+      loadAvailableAiVoices();
     })();
   </script>
 </body>
