@@ -25,6 +25,7 @@ TEST_DIR = ROOT / "test_output"
 
 AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac"}
 LETTERS = ["A", "B", "C", "D", "E", "F"]
+SPOKEN_LETTERS = ["A", "Bê", "Xê", "Đê", "E", "Ép"]
 
 
 def hash_text(text: str) -> str:
@@ -92,10 +93,10 @@ def build_speech_texts(q: dict) -> tuple[str, str]:
     question = clean_speech_text(q.get("question", ""))
     options = [clean_speech_text(o) for o in (q.get("options") or [])]
     correct_idxs = resolve_answer_indices(q)
-    correct_letters = [LETTERS[i] if i < len(LETTERS) else str(i + 1) for i in correct_idxs]
+    correct_letters = [SPOKEN_LETTERS[i] if i < len(SPOKEN_LETTERS) else str(i + 1) for i in correct_idxs]
     correct_texts = [options[i] for i in correct_idxs if i < len(options)]
 
-    opt_parts = [f"Phương án {LETTERS[i] if i < len(LETTERS) else i + 1}: {o}" for i, o in enumerate(options)]
+    opt_parts = [f"Phương án {SPOKEN_LETTERS[i] if i < len(SPOKEN_LETTERS) else i + 1}: {o}" for i, o in enumerate(options)]
     q_text = f"{question}. " + ". ".join(opt_parts)
 
     is_neg = bool(re.search(
