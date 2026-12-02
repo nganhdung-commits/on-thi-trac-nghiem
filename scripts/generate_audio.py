@@ -25,7 +25,7 @@ TEST_DIR = ROOT / "test_output"
 
 AUDIO_EXTS = {".wav", ".mp3", ".m4a", ".ogg", ".flac", ".aac"}
 LETTERS = ["A", "B", "C", "D", "E", "F"]
-SPOKEN_LETTERS = ["A", "Bê", "Xê", "Đê", "E", "Ép"]
+SPOKEN_LETTERS = ["1", "2", "3", "4", "5", "6"]
 
 
 def hash_text(text: str) -> str:
