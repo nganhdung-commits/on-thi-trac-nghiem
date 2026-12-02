@@ -5406,9 +5406,9 @@
           updateAudioSourceBadge(false);
           const qChunks = splitLongSpeechChunk(`Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`, null);
           if (readOpts) {
-            const letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+            const spokenLetters = ['A', 'Bê', 'Xê', 'Đê', 'E', 'Ép'];
             q.options.forEach((o, i) => {
-              qChunks.push(...splitLongSpeechChunk(`Phương án ${letters[i] || i + 1}: ${cleanSpeechText(o)}`, i));
+              qChunks.push(...splitLongSpeechChunk(`Phương án ${spokenLetters[i] || i + 1}: ${cleanSpeechText(o)}`, i));
             });
           }
           const okQ = await speakChunksAsync(qChunks, token, true);
@@ -5442,7 +5442,8 @@
         el.audioPhaseBadge.textContent = info.isNegQuestion ? 'Đang đọc ý sai cần chọn...' : 'Đang đọc đáp án đúng...';
         setAudioWave(true);
 
-        const letterStr = info.correctLetters.join(' và ');
+        const spokenMap = { A: 'A', B: 'Bê', C: 'Xê', D: 'Đê', E: 'E', F: 'Ép' };
+        const letterStr = info.correctLetters.map(ch => spokenMap[ch] || ch).join(' và ');
         const ansChunks = [];
         if (info.isNegQuestion) {
           ansChunks.push(...splitLongSpeechChunk(`Ý sai cần chọn là phương án ${letterStr}: ${info.rawCorrectTexts.map(cleanSpeechText).join('. ')}`, null));
