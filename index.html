@@ -219,9 +219,100 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+    /* Custom Background + Glassmorphism */
+    #custom-bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: scale(1.06);
+      transition: filter 0.2s ease, opacity 0.25s ease;
+    }
+    #custom-bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      transition: background-color 0.2s ease;
+    }
+    html.has-custom-bg body {
+      background-color: transparent !important;
+    }
+    html.has-custom-bg header {
+      background-color: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    html.has-custom-bg.dark header {
+      background-color: rgba(11, 17, 32, 0.70) !important;
+    }
+    html.has-custom-bg[data-theme="warm"] header {
+      background-color: rgba(246, 241, 229, 0.78) !important;
+    }
+    html.has-custom-bg[data-theme="midnight"] header {
+      background-color: rgba(14, 10, 26, 0.72) !important;
+    }
+    html.has-custom-bg[data-theme="matcha"] header {
+      background-color: rgba(11, 22, 19, 0.72) !important;
+    }
+    html.has-custom-bg main .bg-white,
+    html.has-custom-bg #mini-music-bar {
+      background-color: rgba(255, 255, 255, 0.78) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html.has-custom-bg[data-theme="warm"] main .bg-white,
+    html.has-custom-bg[data-theme="warm"] #mini-music-bar {
+      background-color: rgba(253, 250, 242, 0.82) !important;
+    }
+    html.has-custom-bg.dark main .dark\:bg-navy-800,
+    html.has-custom-bg.dark #mini-music-bar {
+      background-color: rgba(22, 32, 51, 0.74) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html.has-custom-bg[data-theme="midnight"] main .dark\:bg-navy-800,
+    html.has-custom-bg[data-theme="midnight"] #mini-music-bar {
+      background-color: rgba(25, 19, 44, 0.76) !important;
+    }
+    html.has-custom-bg[data-theme="matcha"] main .dark\:bg-navy-800,
+    html.has-custom-bg[data-theme="matcha"] #mini-music-bar {
+      background-color: rgba(19, 36, 31, 0.76) !important;
+    }
+    html.has-custom-bg main .bg-slate-50 {
+      background-color: rgba(248, 250, 252, 0.76) !important;
+    }
+    html.has-custom-bg[data-theme="warm"] main .bg-slate-50 {
+      background-color: rgba(243, 236, 220, 0.80) !important;
+    }
+    html.has-custom-bg.dark main .dark\:bg-navy-900,
+    html.has-custom-bg.dark main .dark\:bg-navy-900\/70,
+    html.has-custom-bg.dark main .dark\:bg-navy-900\/60,
+    html.has-custom-bg.dark main .dark\:bg-navy-900\/50 {
+      background-color: rgba(11, 17, 32, 0.62) !important;
+    }
+    html.has-custom-bg[data-theme="midnight"] main .dark\:bg-navy-900,
+    html.has-custom-bg[data-theme="midnight"] main .dark\:bg-navy-900\/70 {
+      background-color: rgba(18, 13, 33, 0.65) !important;
+    }
+    html.has-custom-bg[data-theme="matcha"] main .dark\:bg-navy-900,
+    html.has-custom-bg[data-theme="matcha"] main .dark\:bg-navy-900\/70 {
+      background-color: rgba(13, 27, 23, 0.65) !important;
+    }
+    html.has-custom-bg main .glass-card,
+    html.has-custom-bg main > section > div {
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+    }
   </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-navy-900 dark:text-slate-100 transition-colors duration-200">
+
+  <!-- Custom Background Layers -->
+  <div id="custom-bg-layer" class="hidden" aria-hidden="true"></div>
+  <div id="custom-bg-overlay" class="hidden" aria-hidden="true"></div>
 
   <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
@@ -282,28 +373,84 @@
           <button id="btn-toggle-theme" type="button" title="Đổi bảng màu giao diện" aria-label="Đổi bảng màu giao diện" class="p-2 sm:p-2.5 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-navy-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
             <i id="icon-theme" data-lucide="palette" class="w-4 h-4"></i>
           </button>
-          <div id="theme-menu" class="hidden absolute right-0 mt-2 w-48 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 shadow-2xl p-1.5 z-50 animate-fade-up">
-            <div class="px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">Bảng màu giao diện</div>
-            <button type="button" data-theme-choice="dark" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
-              <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#0b1120] border border-slate-500"></span>Tối (Navy)</span>
-              <span class="theme-check hidden text-indigo-500">✓</span>
-            </button>
-            <button type="button" data-theme-choice="light" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
-              <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-slate-100 border border-slate-300"></span>Sáng (Clean)</span>
-              <span class="theme-check hidden text-indigo-500">✓</span>
-            </button>
-            <button type="button" data-theme-choice="warm" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
-              <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#f6f1e5] border border-amber-400"></span>Giấy ấm (Warm)</span>
-              <span class="theme-check hidden text-indigo-500">✓</span>
-            </button>
-            <button type="button" data-theme-choice="midnight" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
-              <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#19132c] border border-violet-400"></span>Tím đêm (Midnight)</span>
-              <span class="theme-check hidden text-indigo-500">✓</span>
-            </button>
-            <button type="button" data-theme-choice="matcha" class="theme-option w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
-              <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#13241f] border border-emerald-400"></span>Xanh rêu (Matcha)</span>
-              <span class="theme-check hidden text-indigo-500">✓</span>
-            </button>
+          <div id="theme-menu" class="hidden absolute right-0 mt-2 w-72 max-w-[calc(100vw-1.5rem)] max-h-[82vh] overflow-y-auto rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 shadow-2xl p-2 z-50 animate-fade-up space-y-2">
+            <div>
+              <div class="px-2 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Bảng màu giao diện</div>
+              <button type="button" data-theme-choice="dark" class="theme-option w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
+                <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#0b1120] border border-slate-500"></span>Tối (Navy)</span>
+                <span class="theme-check hidden text-indigo-500">✓</span>
+              </button>
+              <button type="button" data-theme-choice="light" class="theme-option w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
+                <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-slate-100 border border-slate-300"></span>Sáng (Clean)</span>
+                <span class="theme-check hidden text-indigo-500">✓</span>
+              </button>
+              <button type="button" data-theme-choice="warm" class="theme-option w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
+                <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#f6f1e5] border border-amber-400"></span>Giấy ấm (Warm)</span>
+                <span class="theme-check hidden text-indigo-500">✓</span>
+              </button>
+              <button type="button" data-theme-choice="midnight" class="theme-option w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
+                <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#19132c] border border-violet-400"></span>Tím đêm (Midnight)</span>
+                <span class="theme-check hidden text-indigo-500">✓</span>
+              </button>
+              <button type="button" data-theme-choice="matcha" class="theme-option w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
+                <span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#13241f] border border-emerald-400"></span>Xanh rêu (Matcha)</span>
+                <span class="theme-check hidden text-indigo-500">✓</span>
+              </button>
+            </div>
+
+            <!-- Custom Background Section -->
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-700/80 px-1.5 pb-1 space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                  <i data-lucide="image" class="w-3.5 h-3.5 text-indigo-500"></i>
+                  <span>Ảnh nền tùy chỉnh</span>
+                </span>
+                <div class="flex items-center gap-2">
+                  <button id="btn-bg-edit" type="button" class="hidden text-[11px] font-semibold text-indigo-500 hover:underline">Cắt / Xoay</button>
+                  <button id="btn-bg-remove" type="button" class="hidden text-[11px] font-semibold text-rose-500 hover:underline">Gỡ ảnh</button>
+                </div>
+              </div>
+
+              <!-- Preview Thumbnail -->
+              <div id="bg-preview-wrap" class="hidden relative h-20 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900">
+                <img id="bg-preview-img" src="" alt="Xem trước ảnh nền" class="w-full h-full object-cover" />
+                <span id="bg-source-badge" class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-950/75 text-white backdrop-blur-sm">Lưu trên máy</span>
+              </div>
+
+              <!-- Low-Res Auto-Blur Notice -->
+              <div id="bg-lowres-badge" class="hidden px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-[11px] font-medium text-amber-700 dark:text-amber-300 leading-snug"></div>
+
+              <!-- Upload Local Image -->
+              <label for="input-bg-file" class="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-navy-900/70 hover:border-indigo-400 text-xs font-semibold text-slate-700 dark:text-slate-200 cursor-pointer transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-500"></i>
+                <span>Chọn ảnh từ máy</span>
+                <input id="input-bg-file" type="file" accept="image/*" class="hidden" />
+              </label>
+
+              <!-- Paste Image URL -->
+              <div class="flex gap-1.5">
+                <input id="input-bg-url" type="url" placeholder="Hoặc dán link ảnh (https://...)" class="flex-1 min-w-0 rounded-xl px-2.5 py-1.5 text-[11px] bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <button id="btn-bg-apply-url" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition shrink-0">Dùng</button>
+              </div>
+
+              <!-- Blur & Overlay Sliders -->
+              <div id="bg-sliders-wrap" class="hidden space-y-2 pt-1">
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-medium text-slate-600 dark:text-slate-300">Độ mờ nền</span>
+                    <span id="bg-blur-label" class="font-bold text-indigo-500 tabular-nums">4px</span>
+                  </div>
+                  <input id="input-bg-blur" type="range" min="0" max="20" step="1" value="4" class="w-full accent-indigo-500 cursor-pointer h-1.5" />
+                </div>
+                <div class="space-y-1">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-medium text-slate-600 dark:text-slate-300">Độ phủ dịu</span>
+                    <span id="bg-overlay-label" class="font-bold text-indigo-500 tabular-nums">45%</span>
+                  </div>
+                  <input id="input-bg-overlay" type="range" min="0" max="85" step="5" value="45" class="w-full accent-indigo-500 cursor-pointer h-1.5" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -311,7 +458,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="max-w-4xl mx-auto px-4 py-6 sm:py-8 pb-24">
+  <main class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-8 pb-24">
 
     <!-- VIEW 1: DASHBOARD -->
     <section id="view-dashboard" class="space-y-6 animate-fade-up">
@@ -954,22 +1101,8 @@
           </button>
         </div>
 
-        <audio id="audio-quiz-player" playsinline class="hidden"></audio>
-
         <!-- Audio Settings Strip -->
         <div class="pt-4 border-t border-slate-200 dark:border-slate-700/70 space-y-3">
-          <!-- Voice Selector -->
-          <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-700/70">
-            <div class="flex items-center gap-2">
-              <i data-lucide="mic" class="w-4 h-4 text-cyan-500 shrink-0"></i>
-              <label for="select-audio-voice" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Giọng đọc</label>
-              <span id="audio-source-badge" class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Giọng máy</span>
-            </div>
-            <select id="select-audio-voice" class="rounded-lg px-2.5 py-1.5 text-xs font-semibold bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500 max-w-[220px]">
-              <option value="device">Giọng mặc định của máy</option>
-            </select>
-          </div>
-
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/60 border border-slate-200 dark:border-slate-700/70">
               <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tốc độ đọc</span>
@@ -1257,7 +1390,13 @@
     "question": "Câu hỏi 1 đáp án đúng?",
     "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
     "answer": 0,
-    "explanation": "Giải thích đáp án đúng."
+    "optionExplanations": [
+      "Đúng: Giải thích vì sao ý 1 đúng.",
+      "Sai: Giải thích vì sao ý 2 sai.",
+      "Sai: Giải thích vì sao ý 3 sai.",
+      "Sai: Giải thích vì sao ý 4 sai."
+    ],
+    "explanation": "Tóm tắt chung (tùy chọn)."
   },
   {
     "chapter": "Chương 2: Câu hỏi nhiều lựa chọn",
@@ -1268,7 +1407,7 @@
   }
 ]</pre>
         <div class="px-3.5 py-2 bg-slate-800/50 border-t border-slate-700/80 text-[11px] text-slate-400">
-          Lưu ý: <code class="text-amber-300">answer</code> hỗ trợ 1 đáp án (<code class="text-amber-300">0</code> hoặc <code class="text-amber-300">"A"</code>) hoặc nhiều đáp án (<code class="text-amber-300">[0, 2, 3]</code> hoặc <code class="text-amber-300">["A", "C", "D"]</code>).
+          Lưu ý: <code class="text-amber-300">answer</code> hỗ trợ 1 đáp án (<code class="text-amber-300">0</code> hoặc <code class="text-amber-300">"A"</code>) hoặc nhiều đáp án (<code class="text-amber-300">[0, 2, 3]</code>). Thêm <code class="text-amber-300">optionExplanations</code> (mảng song song <code class="text-amber-300">options</code>) để hiện giải thích ngay dưới từng lựa chọn khi đảo đáp án.
         </div>
       </div>
 
@@ -1489,6 +1628,80 @@
     </div>
   </div>
 
+  <!-- MODAL: BACKGROUND IMAGE EDITOR (Rotate / Crop / Flip for Desktop & Mobile) -->
+  <div id="modal-bg-editor" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 shadow-2xl p-4 sm:p-5 space-y-4 animate-fade-up">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
+            <i data-lucide="crop" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Chỉnh sửa ảnh nền</h3>
+            <p id="bg-editor-hint" class="text-[11px] text-slate-500 dark:text-slate-400">Kéo ảnh để căn vùng hiển thị • Xoay 90° nếu ảnh bị lệch chiều</p>
+          </div>
+        </div>
+        <button id="btn-close-bg-editor" type="button" class="p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Aspect Ratio Presets -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-bg-ratio="auto" class="bg-ratio-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition">Theo màn hình</button>
+          <button type="button" data-bg-ratio="16:9" class="bg-ratio-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition">Máy tính (16:9)</button>
+          <button type="button" data-bg-ratio="9:16" class="bg-ratio-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition">Điện thoại (9:16)</button>
+        </div>
+        <span id="bg-editor-dim-label" class="text-[11px] font-semibold text-slate-400 tabular-nums"></span>
+      </div>
+
+      <!-- Interactive Crop Canvas -->
+      <div class="flex items-center justify-center rounded-2xl bg-slate-950/90 border border-slate-700/80 p-3 min-h-[240px] max-h-[46vh] overflow-hidden">
+        <canvas id="bg-editor-canvas" class="max-w-full max-h-[42vh] rounded-xl shadow-lg cursor-grab active:cursor-grabbing touch-none border border-indigo-400/50"></canvas>
+      </div>
+
+      <!-- Transform Toolbar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button id="btn-bg-rot-left" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-indigo-500"></i>
+          <span>Xoay trái 90°</span>
+        </button>
+        <button id="btn-bg-rot-right" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <i data-lucide="rotate-cw" class="w-3.5 h-3.5 text-indigo-500"></i>
+          <span>Xoay phải 90°</span>
+        </button>
+        <button id="btn-bg-flip-h" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <i data-lucide="flip-horizontal-2" class="w-3.5 h-3.5 text-indigo-500"></i>
+          <span>Lật ngang</span>
+        </button>
+        <button id="btn-bg-reset-edit" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-navy-900 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <i data-lucide="refresh-ccw" class="w-3.5 h-3.5 text-slate-400"></i>
+          <span>Đặt lại</span>
+        </button>
+      </div>
+
+      <!-- Zoom Slider -->
+      <div class="space-y-1">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-600 dark:text-slate-300">Thu phóng vùng cắt</span>
+          <span id="bg-editor-zoom-label" class="font-bold text-indigo-500 tabular-nums">1.0x</span>
+        </div>
+        <input id="input-bg-zoom" type="range" min="1" max="3" step="0.05" value="1" class="w-full accent-indigo-500 cursor-pointer h-1.5" />
+      </div>
+
+      <!-- Save / Cancel -->
+      <div class="flex items-center justify-end gap-2.5 pt-1">
+        <button id="btn-cancel-bg-editor" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-navy-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+          Hủy
+        </button>
+        <button id="btn-save-bg-editor" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition">
+          Áp dụng ảnh nền
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
@@ -1509,6 +1722,12 @@
             'Chủ nghĩa xã hội không tưởng Pháp'
           ],
           answer: 0,
+          optionExplanations: [
+            'Đúng: Chủ nghĩa Mác - Lênin gồm 3 bộ phận cấu thành: Triết học, Kinh tế chính trị và CNXHKH.',
+            'Sai: Triết học cổ điển Đức là nguồn gốc lý luận của Triết học Mác.',
+            'Sai: Kinh tế chính trị cổ điển Anh là nguồn gốc lý luận của Kinh tế chính trị Mác.',
+            'Sai: Chủ nghĩa xã hội không tưởng Pháp là tiền đề tư tưởng trực tiếp, không phải hệ thống bao trùm CNXHKH.'
+          ],
           explanation: 'Chủ nghĩa Mác - Lênin bao gồm 3 bộ phận cấu thành: Triết học Mác - Lênin, Kinh tế chính trị Mác - Lênin và Chủ nghĩa xã hội khoa học.'
         },
         {
@@ -1523,6 +1742,12 @@
             'Tình cảnh giai cấp lao động Anh'
           ],
           answer: 1,
+          optionExplanations: [
+            'Sai: "Hệ tư tưởng Đức" (1845–1846) chủ yếu đặt nền móng cho chủ nghĩa duy vật lịch sử.',
+            'Đúng: "Tuyên ngôn của Đảng Cộng sản" công bố tháng 2/1848 đánh dấu sự ra đời chính thức của CNXHKH.',
+            'Sai: "Phê phán Cương lĩnh Gôta" (1875) bàn về hai giai đoạn của HTKT-XH cộng sản chủ nghĩa.',
+            'Sai: "Tình cảnh giai cấp lao động Anh" (1845) là tác phẩm điều tra xã hội của Ph.Ăngghen.'
+          ],
           explanation: 'Tác phẩm "Tuyên ngôn của Đảng Cộng sản" do C.Mác và Ph.Ăngghen soạn thảo, công bố tháng 2/1848 đánh dấu sự ra đời của Chủ nghĩa xã hội khoa học.'
         },
         {
@@ -1537,6 +1762,12 @@
             'Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp công nhân'
           ],
           answer: [0, 1, 3],
+          optionExplanations: [
+            'Đúng: Phát kiến vĩ đại thứ nhất trong lĩnh vực Triết học.',
+            'Đúng: Phát kiến vĩ đại thứ hai trong lĩnh vực Kinh tế chính trị học.',
+            'Sai: Thuyết tiến hóa là phát minh của Ch.Đácuyn, thuộc tiền đề khoa học tự nhiên.',
+            'Đúng: Phát kiến vĩ đại thứ ba trong lĩnh vực Chủ nghĩa xã hội khoa học.'
+          ],
           explanation: 'Ba phát kiến vĩ đại của C.Mác và Ph.Ăngghen gồm: Chủ nghĩa duy vật lịch sử, Học thuyết giá trị thặng dư và Học thuyết về sứ mệnh lịch sử toàn thế giới của giai cấp công nhân.'
         }
       ];
@@ -1566,8 +1797,7 @@
               correctAttempts: Number(parsed.correctAttempts) || 0,
               subjectStats: parsed.subjectStats && typeof parsed.subjectStats === 'object' ? parsed.subjectStats : {},
               soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : true,
-              theme: VALID_THEMES.includes(parsed.theme) ? parsed.theme : 'dark',
-              selectedAudioVoice: typeof parsed.selectedAudioVoice === 'string' ? parsed.selectedAudioVoice : 'auto' 
+              theme: VALID_THEMES.includes(parsed.theme) ? parsed.theme : 'dark'
             };
           }
         } catch (e) {}
@@ -1585,8 +1815,7 @@
           correctAttempts: 0,
           subjectStats: {},
           soundEnabled: true,
-          theme: 'dark',
-          selectedAudioVoice: 'auto'
+          theme: 'dark'
         };
       }
 
@@ -1674,9 +1903,6 @@
         audioPlayLabel: document.getElementById('audio-play-label'),
         btnAudioReplay: document.getElementById('btn-audio-replay'),
         btnAudioNext: document.getElementById('btn-audio-next'),
-        audioQuizPlayer: document.getElementById('audio-quiz-player'),
-        selectAudioVoice: document.getElementById('select-audio-voice'),
-        audioSourceBadge: document.getElementById('audio-source-badge'),
         audioRateBtns: document.querySelectorAll('.audio-rate-btn'),
         audioDelayBtns: document.querySelectorAll('.audio-delay-btn'),
         toggleAudioReadOptions: document.getElementById('toggle-audio-read-options'),
@@ -1732,6 +1958,36 @@
         btnToggleTheme: document.getElementById('btn-toggle-theme'),
         themeMenu: document.getElementById('theme-menu'),
         themeOptions: document.querySelectorAll('.theme-option'),
+        customBgLayer: document.getElementById('custom-bg-layer'),
+        customBgOverlay: document.getElementById('custom-bg-overlay'),
+        bgPreviewWrap: document.getElementById('bg-preview-wrap'),
+        bgPreviewImg: document.getElementById('bg-preview-img'),
+        bgSourceBadge: document.getElementById('bg-source-badge'),
+        bgLowresBadge: document.getElementById('bg-lowres-badge'),
+        btnBgEdit: document.getElementById('btn-bg-edit'),
+        btnBgRemove: document.getElementById('btn-bg-remove'),
+        modalBgEditor: document.getElementById('modal-bg-editor'),
+        btnCloseBgEditor: document.getElementById('btn-close-bg-editor'),
+        btnCancelBgEditor: document.getElementById('btn-cancel-bg-editor'),
+        btnSaveBgEditor: document.getElementById('btn-save-bg-editor'),
+        bgEditorHint: document.getElementById('bg-editor-hint'),
+        bgEditorDimLabel: document.getElementById('bg-editor-dim-label'),
+        bgEditorCanvas: document.getElementById('bg-editor-canvas'),
+        bgRatioBtns: document.querySelectorAll('.bg-ratio-btn'),
+        btnBgRotLeft: document.getElementById('btn-bg-rot-left'),
+        btnBgRotRight: document.getElementById('btn-bg-rot-right'),
+        btnBgFlipH: document.getElementById('btn-bg-flip-h'),
+        btnBgResetEdit: document.getElementById('btn-bg-reset-edit'),
+        inputBgZoom: document.getElementById('input-bg-zoom'),
+        bgEditorZoomLabel: document.getElementById('bg-editor-zoom-label'),
+        inputBgFile: document.getElementById('input-bg-file'),
+        inputBgUrl: document.getElementById('input-bg-url'),
+        btnBgApplyUrl: document.getElementById('btn-bg-apply-url'),
+        bgSlidersWrap: document.getElementById('bg-sliders-wrap'),
+        inputBgBlur: document.getElementById('input-bg-blur'),
+        bgBlurLabel: document.getElementById('bg-blur-label'),
+        inputBgOverlay: document.getElementById('input-bg-overlay'),
+        bgOverlayLabel: document.getElementById('bg-overlay-label'),
         btnHomeLogo: document.getElementById('btn-home-logo'),
         // Quiz
         btnExitQuiz: document.getElementById('btn-exit-quiz'),
@@ -2014,6 +2270,9 @@
           if (check) check.classList.toggle('hidden', !active);
           btn.classList.toggle('bg-indigo-500/10', active);
         });
+        if (typeof updateCustomBgOverlayColor === 'function') {
+          updateCustomBgOverlayColor();
+        }
         lucide.createIcons();
       }
 
@@ -2439,9 +2698,11 @@
         const shuffleOpts = el.toggleShuffleOptions.checked;
         const prepared = pool.map(q => {
           const correctSet = new Set(getAnswerIndices(q));
+          const optExps = Array.isArray(q.optionExplanations) ? q.optionExplanations : [];
           const indexedOpts = q.options.map((text, idx) => ({
             text,
-            isCorrect: correctSet.has(idx)
+            isCorrect: correctSet.has(idx),
+            explanation: optExps[idx] ? String(optExps[idx]).trim() : ''
           }));
           const finalOpts = (mode !== 'flashcard' && mode !== 'audio' && shuffleOpts) ? shuffleArray(indexedOpts) : indexedOpts;
           return {
@@ -2577,10 +2838,13 @@
 
           btn.innerHTML = `
             <span class="option-letter shrink-0 w-7 h-7 rounded-lg bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300 group-hover:border-indigo-400 group-hover:text-indigo-500 transition-colors">${letters[idx] || idx + 1}</span>
-            <span class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-snug pt-0.5 flex-1"></span>
+            <div class="flex-1 min-w-0">
+              <div class="option-text text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100 leading-snug pt-0.5"></div>
+              <div class="option-exp hidden mt-2 pt-2 border-t text-xs leading-relaxed"></div>
+            </div>
             ${rightIcon}
           `;
-          btn.querySelector('span:nth-child(2)').textContent = opt.text;
+          btn.querySelector('.option-text').textContent = opt.text;
           btn.addEventListener('click', () => handleOptionClick(idx));
           el.quizOptions.appendChild(btn);
         });
@@ -2685,6 +2949,7 @@
         updateSurvivalLivesUI(!isExactMatch);
 
         el.quizSubmitWrap.classList.add('hidden');
+        const hasOptionExplanations = q.renderedOptions.some(o => o.explanation && o.explanation.trim());
         const buttons = el.quizOptions.querySelectorAll('button');
         buttons.forEach((btn, idx) => {
           btn.disabled = true;
@@ -2692,6 +2957,7 @@
           const isChosen = selectedSet.has(idx);
           const letterBadge = btn.querySelector('.option-letter');
           const statusEl = btn.querySelector('.option-status') || btn.querySelector('.option-check');
+          const expEl = btn.querySelector('.option-exp');
 
           if (opt.isCorrect) {
             btn.className = 'option-btn w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-500/10 dark:bg-emerald-500/15 flex items-start gap-3.5';
@@ -2708,7 +2974,21 @@
               statusEl.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-500"></i>';
             }
           } else {
-            btn.className = 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-slate-50/50 dark:bg-navy-900/40 opacity-55 flex items-start gap-3.5';
+            btn.className = hasOptionExplanations
+              ? 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700/70 bg-slate-50/70 dark:bg-navy-900/55 opacity-90 flex items-start gap-3.5'
+              : 'option-btn w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-slate-50/50 dark:bg-navy-900/40 opacity-55 flex items-start gap-3.5';
+          }
+
+          if (expEl && opt.explanation && opt.explanation.trim()) {
+            expEl.textContent = opt.explanation;
+            expEl.classList.remove('hidden');
+            if (opt.isCorrect) {
+              expEl.className = 'option-exp mt-2 pt-2 border-t border-emerald-500/30 text-xs leading-relaxed text-emerald-700 dark:text-emerald-300 font-medium';
+            } else if (isChosen) {
+              expEl.className = 'option-exp mt-2 pt-2 border-t border-rose-500/30 text-xs leading-relaxed text-rose-700 dark:text-rose-300 font-medium';
+            } else {
+              expEl.className = 'option-exp mt-2 pt-2 border-t border-slate-200 dark:border-slate-700/80 text-xs leading-relaxed text-slate-600 dark:text-slate-300';
+            }
           }
         });
 
@@ -2729,9 +3009,16 @@
             : 'Chưa chính xác! Đã lưu vào kho câu sai.';
         }
 
-        el.explanationBody.textContent = q.explanation && q.explanation.trim()
-          ? q.explanation
-          : 'Không có giải thích chi tiết cho câu hỏi này.';
+        if (q.explanation && q.explanation.trim()) {
+          el.explanationBody.textContent = q.explanation;
+          el.explanationBody.classList.remove('hidden');
+        } else if (hasOptionExplanations) {
+          el.explanationBody.textContent = '';
+          el.explanationBody.classList.add('hidden');
+        } else {
+          el.explanationBody.textContent = 'Không có giải thích chi tiết cho câu hỏi này.';
+          el.explanationBody.classList.remove('hidden');
+        }
 
         el.quizProgressBar.style.width = `${Math.round(((s.index + 1) / s.questions.length) * 100)}%`;
         if (s.mode === 'survival' && s.lives === 0) {
@@ -2852,14 +3139,17 @@
         el.fcToggleOptionsLabel.textContent = `Xem ${q.options.length} lựa chọn gốc`;
         el.fcOriginalOptions.classList.add('hidden');
         el.fcOriginalOptions.innerHTML = '';
+        const optExps = Array.isArray(q.optionExplanations) ? q.optionExplanations : [];
         q.options.forEach((optText, idx) => {
           const isCorr = correctSet.has(idx);
+          const optExp = optExps[idx] ? String(optExps[idx]).trim() : '';
           const row = document.createElement('div');
           row.className = isCorr
-            ? 'px-3 py-2 rounded-lg text-xs border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold flex items-start gap-2'
+            ? 'px-3 py-2 rounded-lg text-xs border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-start gap-2'
             : 'px-3 py-2 rounded-lg text-xs border border-slate-200 dark:border-slate-700/70 bg-slate-50 dark:bg-navy-900/60 text-slate-600 dark:text-slate-400 flex items-start gap-2';
-          row.innerHTML = `<span class="font-bold shrink-0">${letters[idx] || idx + 1}.</span><span class="flex-1"></span>`;
-          row.querySelector('span:nth-child(2)').textContent = optText;
+          row.innerHTML = `<span class="font-bold shrink-0">${letters[idx] || idx + 1}.</span><div class="flex-1 min-w-0 space-y-1"><div class="${isCorr ? 'font-semibold' : ''} fc-opt-text"></div>${optExp ? `<div class="fc-opt-exp text-[11px] opacity-90 pt-1 border-t ${isCorr ? 'border-emerald-500/25' : 'border-slate-200 dark:border-slate-700/70'} leading-relaxed"></div>` : ''}</div>`;
+          row.querySelector('.fc-opt-text').textContent = optText;
+          if (optExp) row.querySelector('.fc-opt-exp').textContent = optExp;
           el.fcOriginalOptions.appendChild(row);
         });
 
@@ -3188,6 +3478,18 @@
               <div class="text-rose-500 text-xs font-medium">${isFc ? escapeHtml(m.chosenText) : 'Bạn chọn: ' + escapeHtml(m.chosenText)}</div>
               <div class="text-emerald-500 text-xs font-semibold">Đáp án đúng: ${escapeHtml(m.correctText)}</div>
               ${m.questionObj.explanation ? `<div class="text-slate-500 dark:text-slate-400 text-xs pt-1">${escapeHtml(m.questionObj.explanation)}</div>` : ''}
+              ${Array.isArray(m.questionObj.optionExplanations) && m.questionObj.optionExplanations.some(Boolean) ? `
+                <details class="pt-1">
+                  <summary class="text-xs font-semibold text-indigo-500 cursor-pointer select-none hover:underline">Xem giải thích từng phương án</summary>
+                  <div class="mt-2 space-y-1.5">
+                    ${m.questionObj.options.map((optTxt, oIdx) => {
+                      const isCorr = getAnswerIndices(m.questionObj).includes(oIdx);
+                      const oExp = m.questionObj.optionExplanations[oIdx] || '';
+                      return `<div class="px-2.5 py-1.5 rounded-lg text-xs border ${isCorr ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-700/70 bg-white/60 dark:bg-navy-800/60 text-slate-600 dark:text-slate-300'}"><div class="font-semibold">${escapeHtml(optTxt)}</div>${oExp ? `<div class="mt-0.5 opacity-90">${escapeHtml(oExp)}</div>` : ''}</div>`;
+                    }).join('')}
+                  </div>
+                </details>
+              ` : ''}
               ${note ? `<div class="text-amber-600 dark:text-amber-400 text-xs pt-1 font-medium">📝 Mẹo nhớ: ${escapeHtml(note)}</div>` : ''}
             `;
             const bmBtn = item.querySelector('.res-bm-btn');
@@ -3426,7 +3728,17 @@
             finalAnswer = resolved;
           }
 
-          normalized.push({
+          let normalizedOptExps = null;
+          if (Array.isArray(item.optionExplanations)) {
+            const cleaned = item.options.map((_, i) =>
+              item.optionExplanations[i] !== undefined && item.optionExplanations[i] !== null
+                ? String(item.optionExplanations[i]).trim()
+                : ''
+            );
+            if (cleaned.some(Boolean)) normalizedOptExps = cleaned;
+          }
+
+          const record = {
             id: item.id ? String(item.id) : `q_${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${idx}`,
             subject: item.subject ? String(item.subject).trim() : 'Chung',
             chapter: (item.chapter || 'Chưa phân chương').toString().trim(),
@@ -3434,7 +3746,9 @@
             options: item.options.map(o => String(o).trim()),
             answer: finalAnswer,
             explanation: item.explanation ? String(item.explanation).trim() : ''
-          });
+          };
+          if (normalizedOptExps) record.optionExplanations = normalizedOptExps;
+          normalized.push(record);
         });
 
         return normalized;
@@ -4645,6 +4959,7 @@
           const haystack = normalizeVi([
             q.question,
             ...(q.options || []),
+            ...(Array.isArray(q.optionExplanations) ? q.optionExplanations : []),
             q.explanation || '',
             q.chapter || '',
             getQuestionSubject(q),
@@ -4694,6 +5009,18 @@
               ✓ ${correctTexts.map(t => highlightTextHtml(t, rawQ)).join(' • ')}
             </div>
             ${q.explanation ? `<div class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">${highlightTextHtml(q.explanation, rawQ)}</div>` : ''}
+            ${Array.isArray(q.optionExplanations) && q.optionExplanations.some(Boolean) ? `
+              <details class="pt-1">
+                <summary class="text-[11px] font-semibold text-indigo-500 cursor-pointer select-none hover:underline">Xem giải thích từng lựa chọn</summary>
+                <div class="mt-2 space-y-1.5">
+                  ${q.options.map((optTxt, oIdx) => {
+                    const isCorr = correctIdxs.includes(oIdx);
+                    const oExp = q.optionExplanations[oIdx] || '';
+                    return `<div class="px-2.5 py-1.5 rounded-lg text-[11px] border ${isCorr ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-slate-200 dark:border-slate-700/70 bg-white/60 dark:bg-navy-800/70 text-slate-600 dark:text-slate-300'}"><div class="font-semibold">${highlightTextHtml(optTxt, rawQ)}</div>${oExp ? `<div class="mt-0.5 opacity-90">${highlightTextHtml(oExp, rawQ)}</div>` : ''}</div>`;
+                  }).join('')}
+                </div>
+              </details>
+            ` : ''}
             ${note ? `<div class="text-xs text-amber-600 dark:text-amber-400 font-medium">📝 ${highlightTextHtml(note, rawQ)}</div>` : ''}
           `;
           card.querySelector('.s-speak-btn').addEventListener('click', () => speakSingleQuestion(q, true));
@@ -4917,124 +5244,15 @@
         });
       }
 
-      let availableAiVoices = [];
-      let audioBaseUrl = 'audio';
-      let isPlayingMp3Audio = false;
-
-      function resolveAudioBaseUrl() {
-        try {
-          const detected = detectGithubConfig();
-          if (window.location && window.location.protocol && window.location.protocol.startsWith('http')) {
-            return 'audio';
-          }
-          if (detected && detected.repo && detected.repo.includes('/')) {
-            return `https://raw.githubusercontent.com/${detected.repo}/HEAD/audio`;
-          }
-        } catch (e) {}
-        return 'audio';
-      }
-
-      function renderAudioVoiceOptions() {
-        if (!el.selectAudioVoice) return;
-        el.selectAudioVoice.innerHTML = '';
-        availableAiVoices.forEach(v => {
-          const opt = document.createElement('option');
-          opt.value = v.id;
-          opt.textContent = `✨ ${v.name || v.id} (AI)`;
-          el.selectAudioVoice.appendChild(opt);
-        });
-        const devOpt = document.createElement('option');
-        devOpt.value = 'device';
-        devOpt.textContent = 'Giọng mặc định của máy';
-        el.selectAudioVoice.appendChild(devOpt);
-
-        let wanted = state.selectedAudioVoice || 'auto';
-        if (wanted === 'auto') {
-          wanted = availableAiVoices.length > 0 ? availableAiVoices[0].id : 'device';
-        } else if (wanted !== 'device' && !availableAiVoices.some(v => v.id === wanted)) {
-          wanted = availableAiVoices.length > 0 ? availableAiVoices[0].id : 'device';
-        }
-        el.selectAudioVoice.value = wanted;
-        updateAudioSourceBadge(wanted !== 'device');
-      }
-
-      function updateAudioSourceBadge(isAi) {
-        if (!el.audioSourceBadge) return;
-        if (isAi) {
-          el.audioSourceBadge.textContent = 'AI MP3';
-          el.audioSourceBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-cyan-500/15 text-cyan-600 dark:text-cyan-400';
-        } else {
-          el.audioSourceBadge.textContent = 'Giọng máy';
-          el.audioSourceBadge.className = 'px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300';
-        }
-      }
-
-      async function loadAvailableAiVoices() {
-        audioBaseUrl = resolveAudioBaseUrl();
-        try {
-          const res = await fetch(`${audioBaseUrl}/voices.json?t=${Date.now()}`);
-          if (res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data)) {
-              availableAiVoices = data.filter(v => v && v.id);
-            }
-          }
-        } catch (e) {}
-        renderAudioVoiceOptions();
-      }
-
-      function playMp3UrlAsync(url, token) {
-        return new Promise((resolve) => {
-          const audioEl = el.audioQuizPlayer;
-          if (!audioEl || !url || token !== audioSettings.runToken) {
-            resolve('fallback');
-            return;
-          }
-          let settled = false;
-          const cleanup = () => {
-            audioEl.onended = null;
-            audioEl.onerror = null;
-            isPlayingMp3Audio = false;
-            audioSettings.abortCurrentChunk = null;
-          };
-          const finish = (status) => {
-            if (settled) return;
-            settled = true;
-            cleanup();
-            resolve(status);
-          };
-          audioSettings.abortCurrentChunk = (reason) => {
-            try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
-            finish(reason || 'stopped');
-          };
-
-          isPlayingMp3Audio = true;
-          audioEl.onended = () => finish(token === audioSettings.runToken ? 'done' : 'stopped');
-          audioEl.onerror = () => finish('fallback');
-          audioEl.src = url;
-          audioEl.playbackRate = audioSettings.rate || 1.0;
-          const p = audioEl.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => {
-              audioEl.playbackRate = audioSettings.rate || 1.0;
-            }).catch(() => finish('fallback'));
-          }
-        });
-      }
-
       function stopAudioPlayback() {
         audioSettings.runToken += 1;
         audioSettings.isPlaying = false;
         audioSettings.isSpeakingChunk = false;
         audioSettings.restartChunk = false;
-        isPlayingMp3Audio = false;
         if (typeof audioSettings.abortCurrentChunk === 'function') {
           const fn = audioSettings.abortCurrentChunk;
           audioSettings.abortCurrentChunk = null;
           fn('stopped');
-        }
-        if (el.audioQuizPlayer) {
-          try { el.audioQuizPlayer.pause(); el.audioQuizPlayer.currentTime = 0; } catch (e) {}
         }
         audioSettings.activeUtterance = null;
         clearAudioTimers();
@@ -5390,30 +5608,15 @@
         el.audioPhaseBadge.textContent = readOpts ? 'Đang đọc câu hỏi & lựa chọn...' : 'Đang đọc câu hỏi...';
         setAudioWave(true);
 
-        const activeVoice = el.selectAudioVoice ? el.selectAudioVoice.value : 'device';
-        const qHash = hashText(String(q.question || '').trim());
-        let usedAiQ = false;
-
-        if (activeVoice && activeVoice !== 'device') {
-          updateAudioSourceBadge(true);
-          const qMp3Url = `${audioBaseUrl}/${encodeURIComponent(activeVoice)}/${qHash}_q.mp3`;
-          const mp3Res = await playMp3UrlAsync(qMp3Url, token);
-          if (token !== audioSettings.runToken) return;
-          if (mp3Res === 'done') usedAiQ = true;
+        const qChunks = splitLongSpeechChunk(`Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`, null);
+        if (readOpts) {
+          const spokenLetters = ['1', '2', '3', '4', '5', '6'];
+          q.options.forEach((o, i) => {
+            qChunks.push(...splitLongSpeechChunk(`Phương án ${spokenLetters[i] || i + 1}: ${cleanSpeechText(o)}`, i));
+          });
         }
-
-        if (!usedAiQ) {
-          updateAudioSourceBadge(false);
-          const qChunks = splitLongSpeechChunk(`Câu ${s.index + 1}. ${cleanSpeechText(q.question)}`, null);
-          if (readOpts) {
-            const spokenLetters = ['1', '2', '3', '4', '5', '6'];
-            q.options.forEach((o, i) => {
-              qChunks.push(...splitLongSpeechChunk(`Phương án ${spokenLetters[i] || i + 1}: ${cleanSpeechText(o)}`, i));
-            });
-          }
-          const okQ = await speakChunksAsync(qChunks, token, true);
-          if (!okQ || token !== audioSettings.runToken) return;
-        }
+        const okQ = await speakChunksAsync(qChunks, token, true);
+        if (!okQ || token !== audioSettings.runToken) return;
 
         // Think countdown
         setAudioWave(false);
@@ -5480,22 +5683,9 @@
             ansChunks.push(...splitLongSpeechChunk('Mẹo nhớ: ' + cleanSpeechText(state.notes[q.id]), null));
           }
         }
-        let usedAiA = false;
-        if (activeVoice && activeVoice !== 'device') {
-          const aMp3Url = `${audioBaseUrl}/${encodeURIComponent(activeVoice)}/${qHash}_a.mp3`;
-          const mp3ResA = await playMp3UrlAsync(aMp3Url, token);
-          if (token !== audioSettings.runToken) return;
-          if (mp3ResA === 'done') usedAiA = true;
-        }
-        if (!usedAiA) {
-          updateAudioSourceBadge(false);
-          const okA = await speakChunksAsync(ansChunks, token, false);
-          if (!okA || token !== audioSettings.runToken) {
-            setAudioWave(false);
-            return;
-          }
-        }
+        const okA = await speakChunksAsync(ansChunks, token, false);
         setAudioWave(false);
+        if (!okA || token !== audioSettings.runToken) return;
 
         if (el.toggleAudioAutoNext.checked && s.index < s.questions.length - 1) {
           el.audioPhaseBadge.textContent = 'Chuẩn bị câu tiếp theo...';
@@ -5564,9 +5754,7 @@
           if (nextRate === audioSettings.rate) return;
           audioSettings.rate = nextRate;
           updateAudioSettingsUI();
-          if (isPlayingMp3Audio && el.audioQuizPlayer) {
-            el.audioQuizPlayer.playbackRate = nextRate;
-          } else if (audioSettings.isPlaying && audioSettings.isSpeakingChunk) {
+          if (audioSettings.isPlaying && audioSettings.isSpeakingChunk) {
             audioSettings.restartChunk = true;
             try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
             if (typeof audioSettings.abortCurrentChunk === 'function') {
@@ -5586,17 +5774,7 @@
       el.toggleAudioReadOptions.addEventListener('change', () => {
         if (currentSession && currentSession.mode === 'audio') renderAudioQuestion();
       });
-      if (el.selectAudioVoice) {
-        el.selectAudioVoice.addEventListener('change', () => {
-          state.selectedAudioVoice = el.selectAudioVoice.value;
-          saveState();
-          updateAudioSourceBadge(state.selectedAudioVoice !== 'device');
-          if (currentSession && currentSession.mode === 'audio' && audioSettings.isPlaying) {
-            stopAudioPlayback();
-            playCurrentAudioQuestion();
-          }
-        });
-      }
+
 
       // Quick Speak buttons in Quiz & Flashcard
       if (el.btnQuizSpeak) {
@@ -5862,9 +6040,594 @@
         });
       }
 
+      // ========================
+      // 6. CUSTOM BACKGROUND (IndexedDB + URL + Glassmorphism)
+      // ========================
+      const BG_PREFS_KEY = 'autri_bg_prefs_v1';
+      const BG_IDB_NAME = 'autri_quiz_media_v1';
+      const BG_IDB_STORE = 'backgrounds';
+      const BG_IDB_KEY = 'active_bg';
+
+      let bgPrefs = (function () {
+        try {
+          const raw = localStorage.getItem(BG_PREFS_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              type: ['none', 'idb', 'url'].includes(p.type) ? p.type : 'none',
+              url: typeof p.url === 'string' ? p.url : '',
+              blur: typeof p.blur === 'number' ? Math.max(0, Math.min(20, p.blur)) : 4,
+              overlay: typeof p.overlay === 'number' ? Math.max(0, Math.min(85, p.overlay)) : 45
+            };
+          }
+        } catch (e) {}
+        return { type: 'none', url: '', blur: 4, overlay: 45 };
+      })();
+
+      let activeBgObjectUrl = null;
+      let activeBgDisplayUrl = '';
+      let activeBgLowResMsg = '';
+
+      function inspectImageResolution(imgUrl, autoAdjust = false) {
+        if (!imgUrl) {
+          activeBgLowResMsg = '';
+          if (el.bgLowresBadge) el.bgLowresBadge.classList.add('hidden');
+          return;
+        }
+        const probe = new Image();
+        probe.onload = () => {
+          const w = probe.naturalWidth || 0;
+          const h = probe.naturalHeight || 0;
+          const screenW = window.innerWidth || 1280;
+          const screenH = window.innerHeight || 800;
+          const isScreenLandscape = screenW >= screenH;
+          const isImgLandscape = w >= h;
+          const minW = isScreenLandscape ? 1200 : 600;
+          const minH = isScreenLandscape ? 680 : 900;
+          const isLowRes = w > 0 && h > 0 && (w < minW || h < minH);
+          const isOrientationMismatch = w > 0 && h > 0 && (isScreenLandscape !== isImgLandscape);
+
+          if (isLowRes) {
+            const targetBlur = w < 700 ? 12 : 8;
+            if (autoAdjust) {
+              let changed = false;
+              if (bgPrefs.blur < targetBlur) { bgPrefs.blur = targetBlur; changed = true; }
+              if (bgPrefs.overlay < 50) { bgPrefs.overlay = 50; changed = true; }
+              if (changed) saveBgPrefs();
+            }
+            activeBgLowResMsg = `⚠ Ảnh gốc nhỏ (${w}×${h}) • Đã tự tăng độ mờ lên ${bgPrefs.blur}px để tránh vỡ hạt`;
+          } else if (isOrientationMismatch) {
+            activeBgLowResMsg = isScreenLandscape
+              ? `↻ Ảnh dọc (${w}×${h}) trên màn hình ngang • Bấm "Cắt / Xoay" để xoay 90° vừa khung`
+              : `↻ Ảnh ngang (${w}×${h}) trên màn hình dọc • Bấm "Cắt / Xoay" để căn khung điện thoại`;
+          } else {
+            activeBgLowResMsg = '';
+          }
+          renderCustomBgUI();
+        };
+        probe.src = imgUrl;
+      }
+
+      function saveBgPrefs() {
+        try {
+          localStorage.setItem(BG_PREFS_KEY, JSON.stringify(bgPrefs));
+        } catch (e) {}
+      }
+
+      function openBgDb() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) {
+            reject(new Error('IndexedDB unavailable'));
+            return;
+          }
+          try {
+            const req = window.indexedDB.open(BG_IDB_NAME, 1);
+            req.onupgradeneeded = (ev) => {
+              const db = ev.target.result;
+              if (!db.objectStoreNames.contains(BG_IDB_STORE)) {
+                db.createObjectStore(BG_IDB_STORE);
+              }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('IndexedDB open failed'));
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function saveBgBlobToIdb(blob) {
+        const db = await openBgDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(BG_IDB_STORE, 'readwrite');
+          tx.objectStore(BG_IDB_STORE).put(blob, BG_IDB_KEY);
+          tx.oncomplete = () => { db.close(); resolve(); };
+          tx.onerror = () => { db.close(); reject(tx.error); };
+        });
+      }
+
+      async function loadBgBlobFromIdb() {
+        const db = await openBgDb();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(BG_IDB_STORE, 'readonly');
+          const req = tx.objectStore(BG_IDB_STORE).get(BG_IDB_KEY);
+          req.onsuccess = () => { db.close(); resolve(req.result || null); };
+          req.onerror = () => { db.close(); reject(req.error); };
+        });
+      }
+
+      async function deleteBgBlobFromIdb() {
+        try {
+          const db = await openBgDb();
+          await new Promise((resolve) => {
+            const tx = db.transaction(BG_IDB_STORE, 'readwrite');
+            tx.objectStore(BG_IDB_STORE).delete(BG_IDB_KEY);
+            tx.oncomplete = () => { db.close(); resolve(); };
+            tx.onerror = () => { db.close(); resolve(); };
+          });
+        } catch (e) {}
+      }
+
+      function updateCustomBgOverlayColor() {
+        if (!el.customBgOverlay) return;
+        const alpha = (Math.max(0, Math.min(85, bgPrefs.overlay)) / 100).toFixed(2);
+        const t = state.theme || 'dark';
+        if (t === 'light') {
+          el.customBgOverlay.style.backgroundColor = `rgba(248, 250, 252, ${alpha})`;
+        } else if (t === 'warm') {
+          el.customBgOverlay.style.backgroundColor = `rgba(246, 241, 229, ${alpha})`;
+        } else if (t === 'midnight') {
+          el.customBgOverlay.style.backgroundColor = `rgba(14, 10, 26, ${alpha})`;
+        } else if (t === 'matcha') {
+          el.customBgOverlay.style.backgroundColor = `rgba(11, 22, 19, ${alpha})`;
+        } else {
+          el.customBgOverlay.style.backgroundColor = `rgba(7, 11, 20, ${alpha})`;
+        }
+      }
+
+      function renderCustomBgUI() {
+        const hasBg = Boolean(activeBgDisplayUrl);
+        el.html.classList.toggle('has-custom-bg', hasBg);
+
+        if (el.inputBgBlur) el.inputBgBlur.value = String(bgPrefs.blur);
+        if (el.bgBlurLabel) el.bgBlurLabel.textContent = `${bgPrefs.blur}px`;
+        if (el.inputBgOverlay) el.inputBgOverlay.value = String(bgPrefs.overlay);
+        if (el.bgOverlayLabel) el.bgOverlayLabel.textContent = `${bgPrefs.overlay}%`;
+
+        if (hasBg) {
+          el.customBgLayer.style.backgroundImage = `url("${activeBgDisplayUrl.replace(/"/g, '%22')}")`;
+          el.customBgLayer.style.filter = bgPrefs.blur > 0 ? `blur(${bgPrefs.blur}px)` : 'none';
+          el.customBgLayer.classList.remove('hidden');
+          el.customBgOverlay.classList.remove('hidden');
+          updateCustomBgOverlayColor();
+
+          el.bgPreviewImg.src = activeBgDisplayUrl;
+          el.bgPreviewWrap.classList.remove('hidden');
+          el.bgSlidersWrap.classList.remove('hidden');
+          if (el.btnBgEdit) el.btnBgEdit.classList.remove('hidden');
+          el.btnBgRemove.classList.remove('hidden');
+          el.bgSourceBadge.textContent = bgPrefs.type === 'url' ? 'Ảnh từ liên kết' : 'Lưu trên máy (IndexedDB)';
+          if (bgPrefs.type === 'url' && el.inputBgUrl) el.inputBgUrl.value = bgPrefs.url;
+          if (el.bgLowresBadge) {
+            if (activeBgLowResMsg) {
+              el.bgLowresBadge.textContent = activeBgLowResMsg;
+              el.bgLowresBadge.classList.remove('hidden');
+            } else {
+              el.bgLowresBadge.classList.add('hidden');
+            }
+          }
+        } else {
+          el.customBgLayer.style.backgroundImage = '';
+          el.customBgLayer.classList.add('hidden');
+          el.customBgOverlay.classList.add('hidden');
+          el.bgPreviewImg.src = '';
+          el.bgPreviewWrap.classList.add('hidden');
+          el.bgSlidersWrap.classList.add('hidden');
+          if (el.btnBgEdit) el.btnBgEdit.classList.add('hidden');
+          el.btnBgRemove.classList.add('hidden');
+          if (el.bgLowresBadge) el.bgLowresBadge.classList.add('hidden');
+        }
+      }
+
+      async function initCustomBackground() {
+        if (bgPrefs.type === 'url' && bgPrefs.url) {
+          activeBgDisplayUrl = bgPrefs.url;
+          renderCustomBgUI();
+          return;
+        }
+        if (bgPrefs.type === 'idb') {
+          try {
+            const blob = await loadBgBlobFromIdb();
+            if (blob) {
+              if (activeBgObjectUrl) URL.revokeObjectURL(activeBgObjectUrl);
+              activeBgObjectUrl = URL.createObjectURL(blob);
+              activeBgDisplayUrl = activeBgObjectUrl;
+              renderCustomBgUI();
+              return;
+            }
+          } catch (e) {}
+          bgPrefs.type = 'none';
+          saveBgPrefs();
+        }
+        activeBgDisplayUrl = '';
+        renderCustomBgUI();
+      }
+
+      if (el.inputBgFile) {
+        el.inputBgFile.addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file) return;
+          if (!file.type || !file.type.startsWith('image/')) {
+            showToast('Vui lòng chọn file hình ảnh hợp lệ (JPG, PNG, WebP...).', 'error');
+            return;
+          }
+          if (activeBgObjectUrl) URL.revokeObjectURL(activeBgObjectUrl);
+          activeBgObjectUrl = URL.createObjectURL(file);
+          activeBgDisplayUrl = activeBgObjectUrl;
+          bgPrefs.type = 'idb';
+          bgPrefs.url = '';
+          if (el.inputBgUrl) el.inputBgUrl.value = '';
+          saveBgPrefs();
+          renderCustomBgUI();
+          inspectImageResolution(activeBgDisplayUrl, true);
+
+          try {
+            await saveBgBlobToIdb(file);
+            showToast('Đã đặt ảnh nền! Bạn có thể bấm "Cắt / Xoay" để căn chỉnh thêm.', 'success');
+          } catch (err) {
+            showToast('Đã đặt ảnh nền cho phiên này (trình duyệt chặn lưu IndexedDB).', 'info');
+          }
+
+          // If orientation mismatches current viewport (e.g. 9:16 on 16:9), offer immediate Rotate/Crop editor
+          const checkOri = new Image();
+          checkOri.onload = () => {
+            const screenLandscape = (window.innerWidth || 1280) >= (window.innerHeight || 800);
+            const imgLandscape = (checkOri.naturalWidth || 1) >= (checkOri.naturalHeight || 1);
+            if (screenLandscape !== imgLandscape) {
+              openBgEditorWithUrl(activeBgDisplayUrl, true);
+            }
+          };
+          checkOri.src = activeBgDisplayUrl;
+        });
+      }
+
+      function applyBgFromUrlInput() {
+        const raw = (el.inputBgUrl && el.inputBgUrl.value ? el.inputBgUrl.value : '').trim();
+        if (!raw) return;
+        if (!/^https?:\/\/.+/i.test(raw)) {
+          showToast('Link ảnh cần bắt đầu bằng https:// hoặc http://', 'error');
+          return;
+        }
+        if (activeBgObjectUrl) {
+          URL.revokeObjectURL(activeBgObjectUrl);
+          activeBgObjectUrl = null;
+        }
+        activeBgDisplayUrl = raw;
+        bgPrefs.type = 'url';
+        bgPrefs.url = raw;
+        saveBgPrefs();
+        deleteBgBlobFromIdb();
+        renderCustomBgUI();
+        inspectImageResolution(activeBgDisplayUrl, true);
+        showToast('Đã áp dụng ảnh nền từ liên kết!', 'success');
+      }
+
+      if (el.btnBgApplyUrl) {
+        el.btnBgApplyUrl.addEventListener('click', applyBgFromUrlInput);
+      }
+      if (el.inputBgUrl) {
+        el.inputBgUrl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            applyBgFromUrlInput();
+          }
+        });
+      }
+
+      if (el.inputBgBlur) {
+        el.inputBgBlur.addEventListener('input', () => {
+          bgPrefs.blur = parseInt(el.inputBgBlur.value, 10) || 0;
+          saveBgPrefs();
+          if (el.bgBlurLabel) el.bgBlurLabel.textContent = `${bgPrefs.blur}px`;
+          if (el.customBgLayer) {
+            el.customBgLayer.style.filter = bgPrefs.blur > 0 ? `blur(${bgPrefs.blur}px)` : 'none';
+          }
+        });
+      }
+
+      if (el.inputBgOverlay) {
+        el.inputBgOverlay.addEventListener('input', () => {
+          bgPrefs.overlay = parseInt(el.inputBgOverlay.value, 10) || 0;
+          saveBgPrefs();
+          if (el.bgOverlayLabel) el.bgOverlayLabel.textContent = `${bgPrefs.overlay}%`;
+          updateCustomBgOverlayColor();
+        });
+      }
+
+      if (el.btnBgRemove) {
+        el.btnBgRemove.addEventListener('click', async () => {
+          if (activeBgObjectUrl) {
+            URL.revokeObjectURL(activeBgObjectUrl);
+            activeBgObjectUrl = null;
+          }
+          activeBgDisplayUrl = '';
+          activeBgLowResMsg = '';
+          bgPrefs.type = 'none';
+          bgPrefs.url = '';
+          if (el.inputBgUrl) el.inputBgUrl.value = '';
+          saveBgPrefs();
+          await deleteBgBlobFromIdb();
+          renderCustomBgUI();
+          showToast('Đã gỡ ảnh nền tùy chỉnh.', 'info');
+        });
+      }
+
+      // ========================
+      // 6B. BACKGROUND IMAGE EDITOR (Rotate 90°, Flip, Pan & Zoom Crop)
+      // ========================
+      const bgEditor = {
+        img: null,
+        ratioMode: 'auto', // 'auto' | '16:9' | '9:16'
+        rotation: 0,       // 0 | 90 | 180 | 270
+        flipH: false,
+        zoom: 1,
+        panX: 0,           // normalized offset in canvas pixels
+        panY: 0,
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      };
+
+      function getEditorTargetAspect() {
+        if (bgEditor.ratioMode === '16:9') return 16 / 9;
+        if (bgEditor.ratioMode === '9:16') return 9 / 16;
+        const w = window.innerWidth || 1280;
+        const h = window.innerHeight || 800;
+        return Math.max(0.45, Math.min(2.2, w / h));
+      }
+
+      function updateEditorRatioUI() {
+        el.bgRatioBtns.forEach(btn => {
+          const active = btn.dataset.bgRatio === bgEditor.ratioMode;
+          btn.className = active
+            ? 'bg-ratio-btn px-2.5 py-1.5 rounded-xl text-xs font-bold border transition bg-indigo-600 text-white border-indigo-600'
+            : 'bg-ratio-btn px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-50 dark:bg-navy-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+        });
+      }
+
+      function drawBgEditorCanvas(targetCanvas, exportLongEdge = null) {
+        if (!bgEditor.img || !targetCanvas) return;
+        const aspect = getEditorTargetAspect();
+        let cw, ch;
+        if (exportLongEdge) {
+          if (aspect >= 1) {
+            cw = exportLongEdge;
+            ch = Math.round(exportLongEdge / aspect);
+          } else {
+            ch = exportLongEdge;
+            cw = Math.round(exportLongEdge * aspect);
+          }
+        } else {
+          if (aspect >= 1) {
+            cw = 480;
+            ch = Math.round(480 / aspect);
+          } else {
+            ch = 340;
+            cw = Math.round(340 * aspect);
+          }
+        }
+        targetCanvas.width = cw;
+        targetCanvas.height = ch;
+
+        const ctx = targetCanvas.getContext('2d');
+        if (!ctx) return;
+        ctx.fillStyle = '#070b14';
+        ctx.fillRect(0, 0, cw, ch);
+
+        const imgW = bgEditor.img.naturalWidth || bgEditor.img.width;
+        const imgH = bgEditor.img.naturalHeight || bgEditor.img.height;
+        const isRotOdd = (bgEditor.rotation % 180) !== 0;
+        const effW = isRotOdd ? imgH : imgW;
+        const effH = isRotOdd ? imgW : imgH;
+
+        const baseScale = Math.max(cw / effW, ch / effH);
+        const scale = baseScale * bgEditor.zoom;
+        const drawW = effW * scale;
+        const drawH = effH * scale;
+
+        const maxPanX = Math.max(0, (drawW - cw) / 2);
+        const maxPanY = Math.max(0, (drawH - ch) / 2);
+        const scaleFactor = exportLongEdge && el.bgEditorCanvas.width > 0 ? (cw / el.bgEditorCanvas.width) : 1;
+        let px = bgEditor.panX * scaleFactor;
+        let py = bgEditor.panY * scaleFactor;
+        px = Math.max(-maxPanX, Math.min(maxPanX, px));
+        py = Math.max(-maxPanY, Math.min(maxPanY, py));
+        if (!exportLongEdge) {
+          bgEditor.panX = px;
+          bgEditor.panY = py;
+        }
+
+        ctx.save();
+        ctx.translate(cw / 2 + px, ch / 2 + py);
+        ctx.rotate((bgEditor.rotation * Math.PI) / 180);
+        ctx.scale(bgEditor.flipH ? -scale : scale, scale);
+        ctx.drawImage(bgEditor.img, -imgW / 2, -imgH / 2, imgW, imgH);
+        ctx.restore();
+
+        // Subtle rule-of-thirds grid on preview canvas only
+        if (!exportLongEdge) {
+          ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(cw / 3, 0); ctx.lineTo(cw / 3, ch);
+          ctx.moveTo((cw * 2) / 3, 0); ctx.lineTo((cw * 2) / 3, ch);
+          ctx.moveTo(0, ch / 3); ctx.lineTo(cw, ch / 3);
+          ctx.moveTo(0, (ch * 2) / 3); ctx.lineTo(cw, (ch * 2) / 3);
+          ctx.stroke();
+
+          if (el.bgEditorDimLabel) {
+            el.bgEditorDimLabel.textContent = `${effW}×${effH} • ${bgEditor.rotation}°`;
+          }
+          if (el.bgEditorZoomLabel) {
+            el.bgEditorZoomLabel.textContent = `${bgEditor.zoom.toFixed(2).replace(/\.00$/, '.0')}x`;
+          }
+          if (el.inputBgZoom) el.inputBgZoom.value = String(bgEditor.zoom);
+        }
+      }
+
+      function openBgEditorWithUrl(imgUrl, autoSuggestRotate = false) {
+        if (!imgUrl) return;
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          bgEditor.img = img;
+          bgEditor.ratioMode = 'auto';
+          bgEditor.flipH = false;
+          bgEditor.zoom = 1;
+          bgEditor.panX = 0;
+          bgEditor.panY = 0;
+
+          const screenLandscape = (window.innerWidth || 1280) >= (window.innerHeight || 800);
+          const imgLandscape = (img.naturalWidth || 1) >= (img.naturalHeight || 1);
+          bgEditor.rotation = (autoSuggestRotate && screenLandscape !== imgLandscape) ? 270 : 0;
+
+          if (el.themeMenu) el.themeMenu.classList.add('hidden');
+          updateEditorRatioUI();
+          el.modalBgEditor.classList.remove('hidden');
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+          lucide.createIcons();
+        };
+        img.onerror = () => {
+          showToast('Không thể mở trình chỉnh sửa với liên kết ảnh này (bị chặn CORS). Hãy tải ảnh về máy rồi chọn từ máy.', 'error');
+        };
+        img.src = imgUrl;
+      }
+
+      if (el.btnBgEdit) {
+        el.btnBgEdit.addEventListener('click', () => {
+          if (activeBgDisplayUrl) openBgEditorWithUrl(activeBgDisplayUrl, false);
+        });
+      }
+      if (el.btnCloseBgEditor) el.btnCloseBgEditor.addEventListener('click', () => el.modalBgEditor.classList.add('hidden'));
+      if (el.btnCancelBgEditor) el.btnCancelBgEditor.addEventListener('click', () => el.modalBgEditor.classList.add('hidden'));
+      if (el.modalBgEditor) {
+        el.modalBgEditor.addEventListener('click', (e) => {
+          if (e.target === el.modalBgEditor) el.modalBgEditor.classList.add('hidden');
+        });
+      }
+      el.bgRatioBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          bgEditor.ratioMode = btn.dataset.bgRatio;
+          bgEditor.panX = 0;
+          bgEditor.panY = 0;
+          updateEditorRatioUI();
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+        });
+      });
+      if (el.btnBgRotLeft) {
+        el.btnBgRotLeft.addEventListener('click', () => {
+          bgEditor.rotation = (bgEditor.rotation + 270) % 360;
+          bgEditor.panX = 0; bgEditor.panY = 0;
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+        });
+      }
+      if (el.btnBgRotRight) {
+        el.btnBgRotRight.addEventListener('click', () => {
+          bgEditor.rotation = (bgEditor.rotation + 90) % 360;
+          bgEditor.panX = 0; bgEditor.panY = 0;
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+        });
+      }
+      if (el.btnBgFlipH) {
+        el.btnBgFlipH.addEventListener('click', () => {
+          bgEditor.flipH = !bgEditor.flipH;
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+        });
+      }
+      if (el.btnBgResetEdit) {
+        el.btnBgResetEdit.addEventListener('click', () => {
+          bgEditor.rotation = 0;
+          bgEditor.flipH = false;
+          bgEditor.zoom = 1;
+          bgEditor.panX = 0;
+          bgEditor.panY = 0;
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+        });
+      }
+      if (el.inputBgZoom) {
+        el.inputBgZoom.addEventListener('input', () => {
+          bgEditor.zoom = parseFloat(el.inputBgZoom.value) || 1;
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+        });
+      }
+
+      // Mouse & Touch Drag to Pan Crop Area
+      if (el.bgEditorCanvas) {
+        const startDrag = (x, y) => { bgEditor.dragging = true; bgEditor.lastX = x; bgEditor.lastY = y; };
+        const moveDrag = (x, y) => {
+          if (!bgEditor.dragging) return;
+          bgEditor.panX += (x - bgEditor.lastX);
+          bgEditor.panY += (y - bgEditor.lastY);
+          bgEditor.lastX = x;
+          bgEditor.lastY = y;
+          drawBgEditorCanvas(el.bgEditorCanvas, null);
+        };
+        const endDrag = () => { bgEditor.dragging = false; };
+
+        el.bgEditorCanvas.addEventListener('mousedown', (e) => startDrag(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+        window.addEventListener('mouseup', endDrag);
+
+        el.bgEditorCanvas.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }, { passive: true });
+        el.bgEditorCanvas.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 1 && bgEditor.dragging) {
+            e.preventDefault();
+            moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+          }
+        }, { passive: false });
+        el.bgEditorCanvas.addEventListener('touchend', endDrag);
+      }
+
+      if (el.btnSaveBgEditor) {
+        el.btnSaveBgEditor.addEventListener('click', () => {
+          if (!bgEditor.img) return;
+          try {
+            const outCanvas = document.createElement('canvas');
+            drawBgEditorCanvas(outCanvas, 1920);
+            outCanvas.toBlob(async (blob) => {
+              if (!blob) {
+                showToast('Không thể xuất ảnh đã chỉnh sửa.', 'error');
+                return;
+              }
+              if (activeBgObjectUrl) URL.revokeObjectURL(activeBgObjectUrl);
+              activeBgObjectUrl = URL.createObjectURL(blob);
+              activeBgDisplayUrl = activeBgObjectUrl;
+              bgPrefs.type = 'idb';
+              bgPrefs.url = '';
+              saveBgPrefs();
+              renderCustomBgUI();
+              inspectImageResolution(activeBgDisplayUrl, false);
+              el.modalBgEditor.classList.add('hidden');
+              try {
+                await saveBgBlobToIdb(blob);
+                showToast('Đã lưu ảnh nền sau khi cắt & xoay!', 'success');
+              } catch (err) {
+                showToast('Đã áp dụng ảnh nền cho phiên này.', 'info');
+              }
+            }, 'image/jpeg', 0.90);
+          } catch (err) {
+            showToast('Trình duyệt chặn xuất ảnh từ nguồn ngoài (CORS). Hãy tải ảnh về máy trước nhé.', 'error');
+          }
+        });
+      }
+
       // Init
       initPwa();
       applyTheme();
+      initCustomBackground();
       applySoundUI();
       updatePomodoroUI();
       renderDashboard();
@@ -5874,7 +6637,6 @@
       syncMusicAudioSettings();
       lucide.createIcons();
       syncFromGithub({ silent: true });
-      loadAvailableAiVoices();
     })();
   </script>
 </body>
