@@ -394,9 +394,12 @@
       border-radius: 6px;
     }
     .trr-matrix td {
-      padding: 0.25rem 0.65rem;
+      padding: 0.24rem 0.5rem;
       text-align: center;
-      min-width: 2rem;
+      min-width: 2.6ch;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      border: none;
     }
     .trr-code-block {
       margin: 0;
@@ -425,7 +428,7 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- Header -->
-  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-navy-900/85 border-b border-slate-200 dark:border-slate-800">
+  <header class="relative z-30 backdrop-blur-md bg-white/85 dark:bg-navy-900/85 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-4xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-1.5 sm:gap-2">
       <!-- Brand -->
       <button id="btn-home-logo" type="button" class="flex items-center gap-2.5 text-left group focus:outline-none shrink-0">
@@ -812,7 +815,7 @@
     </section>
 
     <!-- VIEW 2: QUIZ (Single, Multi-select & Survival) -->
-    <section id="view-quiz" class="hidden space-y-5 animate-fade-up">
+    <section id="view-quiz" class="hidden space-y-5 pb-24 animate-fade-up">
       <!-- Top Bar -->
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <button id="btn-exit-quiz" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700/70 transition">
@@ -1309,6 +1312,17 @@
     </section>
 
   </main>
+  <!-- Floating Bottom Quiz Action Bar (Status + Next Question — always reachable without scrolling) -->
+  <div id="quiz-top-next-wrap" class="hidden fixed bottom-3 left-3 right-3 z-50 max-w-3xl mx-auto pointer-events-none animate-fade-up" style="padding-bottom: env(safe-area-inset-bottom);">
+    <div class="pointer-events-auto flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white/95 dark:bg-navy-800/95 border border-slate-200 dark:border-slate-700/90 shadow-2xl backdrop-blur-md">
+      <span id="quiz-top-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border"></span>
+      <button id="btn-next-question-top" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow-md shadow-indigo-600/25 transition active:scale-95">
+        <span id="btn-next-top-label">Câu tiếp theo</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </div>
+
 
   <!-- MODAL: POMODORO TIMER -->
   <div id="modal-pomodoro" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
@@ -2129,6 +2143,10 @@
         quizNoteSaved: document.getElementById('quiz-note-saved'),
         quizNextWrap: document.getElementById('quiz-next-wrap'),
         btnNextQuestion: document.getElementById('btn-next-question'),
+        quizTopNextWrap: document.getElementById('quiz-top-next-wrap'),
+        quizTopStatusBadge: document.getElementById('quiz-top-status-badge'),
+        btnNextQuestionTop: document.getElementById('btn-next-question-top'),
+        btnNextTopLabel: document.getElementById('btn-next-top-label'),
         btnNextLabel: document.getElementById('btn-next-label'),
         // Flashcard
         btnExitFc: document.getElementById('btn-exit-fc'),
@@ -2405,6 +2423,7 @@
       }
 
       function showView(name) {
+        if (name !== 'quiz' && el.quizTopNextWrap) el.quizTopNextWrap.classList.add('hidden');
         if (name !== 'exam') stopExamTimer();
         if (name !== 'audio') stopAudioPlayback();
         el.viewDashboard.classList.add('hidden');
@@ -2993,6 +3012,7 @@
 
         el.quizExplanation.classList.add('hidden');
         el.quizNextWrap.classList.add('hidden');
+        if (el.quizTopNextWrap) el.quizTopNextWrap.classList.add('hidden');
         el.quizSubmitWrap.classList.toggle('hidden', !q.isMulti);
         el.btnSubmitMulti.disabled = true;
         el.btnNextLabel.textContent = s.index === total - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
@@ -3198,6 +3218,19 @@
           el.btnNextLabel.textContent = 'Xem kết quả sinh tồn';
         }
         el.quizNextWrap.classList.remove('hidden');
+        if (el.quizTopNextWrap && el.quizTopStatusBadge && el.btnNextTopLabel) {
+          if (isExactMatch) {
+            el.quizTopStatusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35';
+            el.quizTopStatusBadge.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Chính xác</span>';
+          } else {
+            el.quizTopStatusBadge.className = 'inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/35';
+            el.quizTopStatusBadge.innerHTML = '<i data-lucide="x-circle" class="w-4 h-4"></i><span>Chưa đúng</span>';
+          }
+          el.btnNextTopLabel.textContent = (s.mode === 'survival' && s.lives === 0)
+            ? 'Xem kết quả'
+            : (s.index < s.questions.length - 1 ? 'Câu tiếp theo' : 'Xem kết quả');
+          el.quizTopNextWrap.classList.remove('hidden');
+        }
         lucide.createIcons();
       }
 
@@ -3211,6 +3244,7 @@
         if (s.index < s.questions.length - 1) {
           s.index += 1;
           renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           finishSession();
         }
@@ -4044,6 +4078,7 @@
       });
 
       el.btnNextQuestion.addEventListener('click', nextQuestion);
+      if (el.btnNextQuestionTop) el.btnNextQuestionTop.addEventListener('click', nextQuestion);
 
       // Flashcard Listeners
       el.btnExitFc.addEventListener('click', () => {
