@@ -373,8 +373,7 @@
       background: rgba(99, 102, 241, 0.16);
     }
     .trr-matrix-wrap {
-      display: flex;
-      justify-content: center;
+      display: block;
       overflow-x: auto;
       padding: 0.65rem 0.75rem;
       border-radius: 0.75rem;
@@ -385,6 +384,7 @@
       background: rgba(15, 23, 42, 0.55);
     }
     .trr-matrix {
+      margin: 0 auto;
       border-collapse: collapse;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 0.85rem;
@@ -693,13 +693,23 @@
           </div>
         </div>
 
-        <!-- Subject Multi-Select Pills -->
+        <!-- Single Subject Selector Trigger -->
         <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chọn Môn học (chọn 1 hoặc nhiều)</span>
-            <span id="selected-subjects-hint" class="text-[11px] font-semibold text-indigo-500 dark:text-indigo-400">Tất cả các môn</span>
-          </div>
-          <div id="subject-pills" class="flex flex-wrap gap-2"></div>
+          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Môn học</span>
+          <button id="btn-open-subject-picker" type="button" class="w-full flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition text-left group">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="current-subject-thumb" class="w-14 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-200/80 dark:border-slate-700/80 bg-indigo-950"></div>
+              <div class="min-w-0">
+                <div id="current-subject-name" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Chưa có môn học</div>
+                <div id="selected-subjects-hint" class="text-xs text-slate-500 dark:text-slate-400 truncate">Nhấn để đổi môn học</div>
+              </div>
+            </div>
+            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 group-hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
+              <span>Chọn môn</span>
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </span>
+          </button>
+          <div id="subject-pills" class="hidden"></div>
         </div>
 
         <!-- Smart Question Filter Pills -->
@@ -1312,6 +1322,24 @@
     </section>
 
   </main>
+  <!-- Subject Picker Modal -->
+  <div id="modal-subject-picker" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
+            <i data-lucide="book-open" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Chọn môn học</h3>
+        </div>
+        <button id="btn-close-subject-picker" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="subject-picker-grid" class="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4 content-start auto-rows-max"></div>
+    </div>
+  </div>
+
   <!-- Floating Bottom Quiz Action Bar (Status + Next Question — always reachable without scrolling) -->
   <div id="quiz-top-next-wrap" class="hidden fixed bottom-3 left-3 right-3 z-50 max-w-3xl mx-auto pointer-events-none animate-fade-up" style="padding-bottom: env(safe-area-inset-bottom);">
     <div class="pointer-events-auto flex items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-white/95 dark:bg-navy-800/95 border border-slate-200 dark:border-slate-700/90 shadow-2xl backdrop-blur-md">
@@ -2058,6 +2086,12 @@
         statWrongCount: document.getElementById('stat-wrong-count'),
         subjectPills: document.getElementById('subject-pills'),
         selectedSubjectsHint: document.getElementById('selected-subjects-hint'),
+        btnOpenSubjectPicker: document.getElementById('btn-open-subject-picker'),
+        currentSubjectThumb: document.getElementById('current-subject-thumb'),
+        currentSubjectName: document.getElementById('current-subject-name'),
+        modalSubjectPicker: document.getElementById('modal-subject-picker'),
+        btnCloseSubjectPicker: document.getElementById('btn-close-subject-picker'),
+        subjectPickerGrid: document.getElementById('subject-picker-grid'),
         survivalRecordHint: document.getElementById('survival-record-hint'),
         filterPills: document.querySelectorAll('.filter-pill'),
         filterUnseenLabel: document.getElementById('filter-unseen-label'),
@@ -2446,10 +2480,24 @@
         } else if (name === 'result') {
           el.viewResult.classList.remove('hidden');
         }
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        requestAnimationFrame(() => window.scrollTo(0, 0));
+      }
+
+      function extractSubjectFromChapter1(items) {
+        if (!Array.isArray(items) || items.length === 0) return 'Chung';
+        const ch1 = items.find(it => it && typeof it.chapter === 'string' && /chương\s*1\b/i.test(it.chapter.trim()));
+        const rawCh = (ch1 && ch1.chapter) || (items.find(it => it && typeof it.chapter === 'string' && it.chapter.trim()) || {}).chapter || '';
+        const cleaned = String(rawCh).trim().replace(/^chương\s*\d+\s*[:\-–.]?\s*/i, '').trim();
+        return cleaned || String(rawCh).trim() || 'Chung';
       }
 
       function getQuestionSubject(q) {
-        return (q.subject && String(q.subject).trim()) ? String(q.subject).trim() : 'Chung';
+        const s = (q && q.subject) ? String(q.subject).trim() : '';
+        if (s && s !== 'Chung') return s;
+        const ch = (q && q.chapter) ? String(q.chapter).trim() : '';
+        const stripped = ch.replace(/^chương\s*\d+\s*[:\-–.]?\s*/i, '').trim();
+        return stripped || ch || 'Chung';
       }
 
       function getFilteredBySubjects() {
@@ -2585,6 +2633,190 @@
         });
       }
 
+
+      const SUBJECT_STORAGE_KEY = 'autri_selected_subject_v1';
+
+      function getSubjectArtworkSVG(subjectName) {
+        const s = String(subjectName || '').toLowerCase();
+        // 1. Toán rời rạc / Đồ thị / TRR
+        if (s.includes('rời rạc') || s.includes('trr') || s.includes('đồ thị')) {
+          return `<svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg-trr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e1b4b"/><stop offset="55%" stop-color="#312e81"/><stop offset="100%" stop-color="#0f766e"/></linearGradient>
+              <radialGradient id="glow-trr" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="360" height="160" fill="url(#bg-trr)"/>
+            <rect width="360" height="160" fill="url(#glow-trr)"/>
+            <g stroke="#94a3b8" stroke-opacity="0.16" stroke-width="1">
+              <line x1="0" y1="40" x2="360" y2="40"/><line x1="0" y1="80" x2="360" y2="80"/><line x1="0" y1="120" x2="360" y2="120"/>
+              <line x1="60" y1="0" x2="60" y2="160"/><line x1="120" y1="0" x2="120" y2="160"/><line x1="180" y1="0" x2="180" y2="160"/><line x1="240" y1="0" x2="240" y2="160"/><line x1="300" y1="0" x2="300" y2="160"/>
+            </g>
+            <g stroke="#818cf8" stroke-width="2.2" stroke-opacity="0.7" fill="none">
+              <line x1="78" y1="46" x2="168" y2="38"/><line x1="78" y1="46" x2="112" y2="116"/><line x1="168" y1="38" x2="206" y2="114"/><line x1="112" y1="116" x2="206" y2="114"/><line x1="168" y1="38" x2="278" y2="56"/><line x1="206" y1="114" x2="278" y2="56"/><line x1="206" y1="114" x2="294" y2="120"/>
+            </g>
+            <g stroke="#38bdf8" stroke-width="3.2" fill="none">
+              <polyline points="78,46 168,38 206,114 278,56"/>
+            </g>
+            <g font-family="ui-monospace,monospace" font-size="11" font-weight="700" fill="#e0f2fe" text-anchor="middle">
+              <circle cx="78" cy="46" r="15" fill="#4f46e5" stroke="#c7d2fe" stroke-width="2.2"/><text x="78" y="50">1</text>
+              <circle cx="168" cy="38" r="15" fill="#0284c7" stroke="#bae6fd" stroke-width="2.2"/><text x="168" y="42">2</text>
+              <circle cx="112" cy="116" r="14" fill="#3730a3" stroke="#a5b4fc" stroke-width="2"/><text x="112" y="120">3</text>
+              <circle cx="206" cy="114" r="15" fill="#0d9488" stroke="#99f6e4" stroke-width="2.2"/><text x="206" y="118">4</text>
+              <circle cx="278" cy="56" r="15" fill="#6366f1" stroke="#e0e7ff" stroke-width="2.2"/><text x="278" y="60">5</text>
+              <circle cx="294" cy="120" r="13" fill="#312e81" stroke="#a5b4fc" stroke-width="2"/><text x="294" y="124">6</text>
+            </g>
+          </svg>`;
+        }
+        // 2. Pháp luật / Sở hữu trí tuệ / PLVSHTT
+        if (s.includes('pháp luật') || s.includes('sở hữu') || s.includes('plvshtt') || s.includes('luật')) {
+          return `<svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg-law" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e293b"/><stop offset="55%" stop-color="#334155"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+            </defs>
+            <rect width="360" height="160" fill="url(#bg-law)"/>
+            <circle cx="290" cy="35" r="70" fill="#f59e0b" fill-opacity="0.12"/>
+            <circle cx="70" cy="135" r="60" fill="#38bdf8" fill-opacity="0.1"/>
+            <g stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="180" y1="30" x2="180" y2="124"/>
+              <line x1="146" y1="124" x2="214" y2="124"/>
+              <line x1="122" y1="50" x2="238" y2="50"/>
+              <circle cx="180" cy="30" r="5" fill="#fbbf24"/>
+              <path d="M122 50 L102 88 L142 88 Z" fill="#f59e0b" fill-opacity="0.22"/>
+              <path d="M102 88 Q122 104 142 88" fill="#fbbf24" fill-opacity="0.35"/>
+              <path d="M238 50 L218 88 L258 88 Z" fill="#f59e0b" fill-opacity="0.22"/>
+              <path d="M218 88 Q238 104 258 88" fill="#fbbf24" fill-opacity="0.35"/>
+            </g>
+            <g transform="translate(268,94)" opacity="0.85">
+              <circle cx="20" cy="20" r="18" fill="#0f172a" fill-opacity="0.55" stroke="#fcd34d" stroke-width="2"/>
+              <text x="20" y="26" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#fde68a">©</text>
+            </g>
+          </svg>`;
+        }
+        // 3. CNXHKH / Lịch sử Đảng / Triết học / Tư tưởng HCM / KTCT
+        if (s.includes('xã hội') || s.includes('cnxh') || s.includes('triết') || s.includes('lịch sử') || s.includes('tư tưởng') || s.includes('kinh tế chính trị')) {
+          return `<svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg-pol" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#450a0a"/><stop offset="55%" stop-color="#991b1b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+            </defs>
+            <rect width="360" height="160" fill="url(#bg-pol)"/>
+            <circle cx="180" cy="80" r="68" fill="#fbbf24" fill-opacity="0.14"/>
+            <g stroke="#fde68a" stroke-opacity="0.25" stroke-width="1.5">
+              <line x1="180" y1="12" x2="180" y2="148"/><line x1="80" y1="80" x2="280" y2="80"/>
+            </g>
+            <polygon points="180,32 193,68 231,68 200,90 212,126 180,104 148,126 160,90 129,68 167,68" fill="#fbbf24" stroke="#fef3c7" stroke-width="2"/>
+            <g fill="none" stroke="#fef08a" stroke-opacity="0.45" stroke-width="2">
+              <circle cx="180" cy="80" r="54" stroke-dasharray="6 6"/>
+            </g>
+          </svg>`;
+        }
+        // 4. Lập trình / Thuật toán / CTDL / Code / Mạng / CSDL
+        if (s.includes('lập trình') || s.includes('cấu trúc') || s.includes('thuật toán') || s.includes('mạng') || s.includes('cơ sở dữ liệu') || s.includes('hệ điều hành') || s.includes('c++') || s.includes('java') || s.includes('python')) {
+          return `<svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="bg-cs" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#064e3b"/><stop offset="55%" stop-color="#0f766e"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+            </defs>
+            <rect width="360" height="160" fill="url(#bg-cs)"/>
+            <rect x="64" y="24" width="232" height="112" rx="14" fill="#0f172a" fill-opacity="0.72" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5"/>
+            <circle cx="82" cy="40" r="4" fill="#f87171"/><circle cx="96" cy="40" r="4" fill="#fbbf24"/><circle cx="110" cy="40" r="4" fill="#34d399"/>
+            <text x="180" y="96" text-anchor="middle" font-family="ui-monospace,monospace" font-size="34" font-weight="800" fill="#6ee7b7">&lt;/&gt;</text>
+            <rect x="92" y="110" width="90" height="6" rx="3" fill="#38bdf8" fill-opacity="0.6"/>
+            <rect x="192" y="110" width="54" height="6" rx="3" fill="#a78bfa" fill-opacity="0.6"/>
+          </svg>`;
+        }
+        // 5. Deterministic unique gradient + monogram cover for any new/unknown subject
+        const palettes = [
+          ['#0f172a', '#0e7490', '#06b6d4', '#a5f3fc'],
+          ['#2e1065', '#6d28d9', '#ec4899', '#fbcfe8'],
+          ['#1e293b', '#b45309', '#f59e0b', '#fde68a'],
+          ['#052e16', '#047857', '#10b981', '#a7f3d0'],
+          ['#172554', '#1d4ed8', '#38bdf8', '#bae6fd'],
+          ['#3b0764', '#9333ea', '#f43f5e', '#fecdd3'],
+          ['#1e1b4b', '#4338ca', '#818cf8', '#e0e7ff'],
+          ['#431407', '#c2410c', '#fb923c', '#fed7aa']
+        ];
+        let hash = 0;
+        for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash + s.charCodeAt(i)) | 0;
+        const idx = Math.abs(hash) % palettes.length;
+        const [c1, c2, c3, accent] = palettes[idx];
+        const words = String(subjectName || 'MH').trim().split(/\s+/).filter(Boolean);
+        const monogram = (words.length >= 2
+          ? (words[0][0] + words[1][0])
+          : String(subjectName || 'MH').slice(0, 2)
+        ).toUpperCase();
+        const gid = 'bg-auto-' + idx + '-' + Math.abs(hash % 997);
+        return `<svg viewBox="0 0 360 160" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="58%" stop-color="${c2}"/><stop offset="100%" stop-color="${c3}"/></linearGradient>
+          </defs>
+          <rect width="360" height="160" fill="url(#${gid})"/>
+          <circle cx="305" cy="24" r="76" fill="${accent}" fill-opacity="0.16"/>
+          <circle cx="52" cy="142" r="64" fill="#ffffff" fill-opacity="0.1"/>
+          <g stroke="#ffffff" stroke-opacity="0.12" stroke-width="1.2" fill="none">
+            <circle cx="180" cy="80" r="52"/><circle cx="180" cy="80" r="68" stroke-dasharray="5 6"/>
+          </g>
+          <rect x="142" y="42" width="76" height="76" rx="22" fill="#0f172a" fill-opacity="0.42" stroke="${accent}" stroke-opacity="0.7" stroke-width="2.2"/>
+          <text x="180" y="91" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="30" font-weight="800" letter-spacing="1" fill="#ffffff">${escapeHtml(monogram)}</text>
+        </svg>`;
+      }
+
+      function openSubjectPicker() {
+        if (!el.modalSubjectPicker) return;
+        renderSubjectPickerCards();
+        el.modalSubjectPicker.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        lucide.createIcons();
+      }
+
+      function closeSubjectPicker() {
+        if (!el.modalSubjectPicker) return;
+        el.modalSubjectPicker.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function renderSubjectPickerCards() {
+        if (!el.subjectPickerGrid) return;
+        const subjectsMap = new Map();
+        state.questions.forEach(q => {
+          const subj = getQuestionSubject(q);
+          subjectsMap.set(subj, (subjectsMap.get(subj) || 0) + 1);
+        });
+        const sortedSubjects = Array.from(subjectsMap.keys()).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+        const currentSubj = Array.from(selectedSubjects)[0] || sortedSubjects[0] || '';
+        el.subjectPickerGrid.innerHTML = '';
+
+        sortedSubjects.forEach(subj => {
+          const isCurrent = subj === currentSubj;
+          const card = document.createElement('div');
+          card.className = isCurrent
+            ? 'rounded-2xl overflow-hidden bg-slate-50 dark:bg-navy-800 border-2 border-indigo-500 shadow-lg shadow-indigo-500/15 flex flex-col transition'
+            : 'rounded-2xl overflow-hidden bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 shadow-sm flex flex-col transition';
+          card.innerHTML = `
+            <div class="relative shrink-0 h-36 w-full overflow-hidden bg-navy-900">
+              ${getSubjectArtworkSVG(subj)}
+              ${isCurrent ? '<span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow">Đang chọn</span>' : ''}
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(subj)}</h4>
+              <button type="button" class="btn-pick-subject w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm transition active:scale-[0.98] ${
+                isCurrent
+                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm'
+                  : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-600/20'
+              }">
+                <span>${isCurrent ? 'Đang chọn ✓' : 'Chọn môn'}</span>
+              </button>
+            </div>
+          `;
+          card.querySelector('.btn-pick-subject').addEventListener('click', () => {
+            selectedSubjects.clear();
+            selectedSubjects.add(subj);
+            try { localStorage.setItem(SUBJECT_STORAGE_KEY, subj); } catch {}
+            closeSubjectPicker();
+            renderDashboard();
+          });
+          el.subjectPickerGrid.appendChild(card);
+        });
+      }
+
       function renderDashboard() {
         const validIds = new Set(state.questions.map(q => q.id));
         state.correctIds = state.correctIds.filter(id => validIds.has(id));
@@ -2600,49 +2832,27 @@
           if (!subjectsMap.has(sName)) selectedSubjects.delete(sName);
         });
 
-        // Render subject pills
-        if (el.subjectPills) {
-          el.subjectPills.innerHTML = '';
-          const allActive = selectedSubjects.size === 0;
-          const allBtn = document.createElement('button');
-          allBtn.type = 'button';
-          allBtn.className = allActive
-            ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20'
-            : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-50 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
-          allBtn.textContent = `Tất cả (${state.questions.length})`;
-          allBtn.addEventListener('click', () => {
-            selectedSubjects.clear();
-            renderDashboard();
-          });
-          el.subjectPills.appendChild(allBtn);
+        // Always enforce single active subject (no multi-select, no 'Tất cả')
+        const sortedSubjectNames = Array.from(subjectsMap.keys()).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+        if (sortedSubjectNames.length > 0 && selectedSubjects.size !== 1) {
+          let savedSubj = '';
+          try { savedSubj = localStorage.getItem(SUBJECT_STORAGE_KEY) || ''; } catch {}
+          const pick = subjectsMap.has(savedSubj) ? savedSubj : sortedSubjectNames[0];
+          selectedSubjects.clear();
+          selectedSubjects.add(pick);
+        }
 
-          Array.from(subjectsMap.entries()).forEach(([subj, count]) => {
-            const isSel = selectedSubjects.has(subj);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = isSel
-              ? 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20'
-              : 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition bg-slate-50 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
-            btn.textContent = `${subj} (${count})`;
-            btn.addEventListener('click', () => {
-              if (selectedSubjects.has(subj)) {
-                selectedSubjects.delete(subj);
-              } else {
-                selectedSubjects.add(subj);
-                if (selectedSubjects.size === subjectsMap.size && subjectsMap.size > 1) {
-                  selectedSubjects.clear();
-                }
-              }
-              renderDashboard();
-            });
-            el.subjectPills.appendChild(btn);
-          });
-
-          if (el.selectedSubjectsHint) {
-            el.selectedSubjectsHint.textContent = selectedSubjects.size === 0
-              ? `Tất cả (${subjectsMap.size} môn)`
-              : `Đã chọn ${selectedSubjects.size} môn`;
-          }
+        const activeSubjName = Array.from(selectedSubjects)[0] || '';
+        if (el.currentSubjectName) {
+          el.currentSubjectName.textContent = activeSubjName || 'Chưa có môn học';
+        }
+        if (el.currentSubjectThumb) {
+          el.currentSubjectThumb.innerHTML = activeSubjName ? getSubjectArtworkSVG(activeSubjName) : '';
+        }
+        if (el.selectedSubjectsHint) {
+          el.selectedSubjectsHint.textContent = sortedSubjectNames.length > 1
+            ? `Có ${sortedSubjectNames.length} môn — nhấn để đổi môn`
+            : '1 môn đang sẵn sàng';
         }
 
         const scopedQuestions = getFilteredBySubjects();
@@ -2708,7 +2918,7 @@
 
         const currentVal = el.selectChapter.value || 'ALL';
         el.selectChapter.innerHTML = `<option value="ALL">Tất cả các chương (${filteredScoped.length} câu)</option>`;
-        Array.from(chaptersMap.entries()).forEach(([ch, count]) => {
+        Array.from(chaptersMap.entries()).sort(([a], [b]) => a.localeCompare(b, 'vi', { numeric: true })).forEach(([ch, count]) => {
           const opt = document.createElement('option');
           opt.value = ch;
           opt.textContent = `${ch} (${count} câu)`;
@@ -3904,6 +4114,7 @@
           throw new Error('Danh sách câu hỏi trống.');
         }
 
+        const fallbackSubjectFromCh1 = extractSubjectFromChapter1(parsed);
         const normalized = [];
 
         data.forEach((item, idx) => {
@@ -3949,7 +4160,7 @@
 
           const record = {
             id: item.id ? String(item.id) : `q_${Date.now()}_${Math.random().toString(36).slice(2, 8)}_${idx}`,
-            subject: item.subject ? String(item.subject).trim() : 'Chung',
+            subject: (item.subject && String(item.subject).trim()) ? String(item.subject).trim() : fallbackSubjectFromCh1,
             chapter: (item.chapter || 'Chưa phân chương').toString().trim(),
             question: item.question.trim(),
             options: item.options.map(o => String(o).trim()),
@@ -4079,6 +4290,13 @@
 
       el.btnNextQuestion.addEventListener('click', nextQuestion);
       if (el.btnNextQuestionTop) el.btnNextQuestionTop.addEventListener('click', nextQuestion);
+      if (el.btnOpenSubjectPicker) el.btnOpenSubjectPicker.addEventListener('click', openSubjectPicker);
+      if (el.btnCloseSubjectPicker) el.btnCloseSubjectPicker.addEventListener('click', closeSubjectPicker);
+      if (el.modalSubjectPicker) {
+        el.modalSubjectPicker.addEventListener('click', (e) => {
+          if (e.target === el.modalSubjectPicker) closeSubjectPicker();
+        });
+      }
 
       // Flashcard Listeners
       el.btnExitFc.addEventListener('click', () => {
