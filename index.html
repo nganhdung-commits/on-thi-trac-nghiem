@@ -5216,12 +5216,19 @@
         });
       }
 
+      const SAMPLE_IDS = new Set(SAMPLE_QUESTIONS.map(q => q.id));
+
       function mergeSyncedQuestions(incoming) {
         if (!incoming || incoming.length === 0) return 0;
         const prevById = new Set(state.questions.map(q => q.id));
         const added = incoming.filter(q => !prevById.has(q.id)).length;
-        const changed = added > 0 || incoming.length !== state.questions.length;
-        state.questions = incoming;
+        const incomingIds = new Set(incoming.map(q => q.id));
+        const localUploaded = state.questions.filter(q =>
+          q && q.id && !String(q.id).startsWith('gh_') && !SAMPLE_IDS.has(q.id) && !incomingIds.has(q.id)
+        );
+        const merged = [...incoming, ...localUploaded];
+        const changed = added > 0 || merged.length !== state.questions.length;
+        state.questions = merged;
         if (changed) saveState();
         return added;
       }
@@ -5246,46 +5253,136 @@
           saveGithubConfig(repo, folder);
         }
 
-        el.ghSyncStatus.textContent = 'Đang kiểm tra thư mục GitHub...';
+        el.ghSyncStatus.textContent = 'Đang kiểm tra dữ liệu...';
         try {
-          const apiUrl = `https://api.github.com/repos/${repo}/contents/${folder}`;
-          const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
-          if (!res.ok) {
-            throw new Error(res.status === 404 ? `Không thấy thư mục "${folder}" trên ${repo}` : `Lỗi GitHub API (${res.status})`);
+          const isSameOriginPages = (() => {
+            const host = window.location.hostname || '';
+            if (!host.endsWith('.github.io')) return false;
+            const owner = host.split('.')[0];
+            const parts = (window.location.pathname || '').split('/').filter(Boolean);
+            const repoName = parts.length > 0 ? parts[0] : host;
+            return repo.toLowerCase() === `${owner}/${repoName}`.toLowerCase();
+          })();
+
+          let fileEntries = [];
+          const cacheBust = `t=${Date.now()}`;
+
+          // 1) Try manifest.json first (0 GitHub API calls -> never hits 403 rate limit)
+          const manifestCandidates = [];
+          if (isSameOriginPages) {
+            manifestCandidates.push({
+              manifestUrl: `./${folder}/manifest.json?${cacheBust}`,
+              toDownloadUrl: (relPath) => `./${folder}/${relPath.split('/').map(encodeURIComponent).join('/')}?${cacheBust}`
+            });
+          } else if (window.location.protocol.startsWith('http') && !window.location.hostname.endsWith('.github.io')) {
+            manifestCandidates.push({
+              manifestUrl: `./${folder}/manifest.json?${cacheBust}`,
+              toDownloadUrl: (relPath) => `./${folder}/${relPath.split('/').map(encodeURIComponent).join('/')}?${cacheBust}`
+            });
           }
-          const entries = await res.json();
-          if (!Array.isArray(entries)) {
-            throw new Error(`"${folder}" không phải thư mục.`);
-          }
-          const fileEntries = [];
-          entries.forEach(item => {
-            if (item && item.type === 'file' &&
-                item.name.toLowerCase().endsWith('.json') &&
-                item.name.toLowerCase() !== 'manifest.json' &&
-                item.download_url) {
-              fileEntries.push({ subject: 'Chung', file: item });
-            }
+          ['main', 'master'].forEach((branch) => {
+            manifestCandidates.push({
+              manifestUrl: `https://raw.githubusercontent.com/${repo}/${branch}/${folder}/manifest.json?${cacheBust}`,
+              toDownloadUrl: (relPath) => `https://raw.githubusercontent.com/${repo}/${branch}/${folder}/${relPath.split('/').map(encodeURIComponent).join('/')}?${cacheBust}`
+            });
           });
 
-          const subDirs = entries.filter(item => item && item.type === 'dir');
-          await Promise.all(subDirs.map(async (dir) => {
+          for (const cand of manifestCandidates) {
             try {
-              const subRes = await fetch(`https://api.github.com/repos/${repo}/contents/${folder}/${encodeURIComponent(dir.name)}`, {
-                headers: { Accept: 'application/vnd.github.v3+json' }
-              });
-              if (!subRes.ok) return;
-              const subItems = await subRes.json();
-              if (!Array.isArray(subItems)) return;
-              subItems.forEach(subFile => {
-                if (subFile && subFile.type === 'file' &&
-                    subFile.name.toLowerCase().endsWith('.json') &&
-                    subFile.name.toLowerCase() !== 'manifest.json' &&
-                    subFile.download_url) {
-                  fileEntries.push({ subject: dir.name, file: subFile });
+              const mRes = await fetch(cand.manifestUrl);
+              if (!mRes.ok) continue;
+              const mData = await mRes.json();
+              const rawList = Array.isArray(mData) ? mData : (Array.isArray(mData?.files) ? mData.files : []);
+              const validPaths = rawList
+                .map((x) => (typeof x === 'string' ? x : (x && x.path ? x.path : '')))
+                .map((p) => p.trim().replace(/^\/+/, ''))
+                .filter((p) => p.toLowerCase().endsWith('.json') && !p.toLowerCase().endsWith('manifest.json'));
+              if (validPaths.length > 0) {
+                fileEntries = validPaths.map((relPath) => {
+                  const parts = relPath.split('/').filter(Boolean);
+                  const fileName = parts[parts.length - 1];
+                  const subject = parts.length > 1 ? parts[0] : 'Chung';
+                  return {
+                    subject,
+                    file: { name: fileName, download_url: cand.toDownloadUrl(relPath) }
+                  };
+                });
+                break;
+              }
+            } catch (e) {}
+          }
+
+          // 2) Fallback: single-call GitHub Git Trees API (1 API request total instead of 1 + N)
+          if (fileEntries.length === 0) {
+            const treeRes = await fetch(`https://api.github.com/repos/${repo}/git/trees/HEAD?recursive=1`, {
+              headers: { Accept: 'application/vnd.github.v3+json' }
+            });
+            if (treeRes.ok) {
+              const treeData = await treeRes.json();
+              const prefix = `${folder}/`;
+              const treeItems = Array.isArray(treeData?.tree) ? treeData.tree : [];
+              treeItems.forEach((item) => {
+                if (item && item.type === 'blob' && item.path && item.path.startsWith(prefix)) {
+                  const relPath = item.path.slice(prefix.length);
+                  const parts = relPath.split('/').filter(Boolean);
+                  const fileName = parts[parts.length - 1] || '';
+                  if (fileName.toLowerCase().endsWith('.json') && fileName.toLowerCase() !== 'manifest.json') {
+                    const subject = parts.length > 1 ? parts[0] : 'Chung';
+                    const dlUrl = isSameOriginPages
+                      ? `./${folder}/${relPath.split('/').map(encodeURIComponent).join('/')}?${cacheBust}`
+                      : `https://raw.githubusercontent.com/${repo}/HEAD/${item.path.split('/').map(encodeURIComponent).join('/')}?${cacheBust}`;
+                    fileEntries.push({ subject, file: { name: fileName, download_url: dlUrl } });
+                  }
                 }
               });
-            } catch (e) {}
-          }));
+            } else if (treeRes.status === 403 || treeRes.status === 429) {
+              throw new Error('GitHub API bị giới hạn (403). Hãy thêm file data/manifest.json hoặc thử lại sau.');
+            } else {
+              // 3) Legacy contents API fallback
+              const apiUrl = `https://api.github.com/repos/${repo}/contents/${folder}`;
+              const res = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github.v3+json' } });
+              if (!res.ok) {
+                throw new Error(
+                  res.status === 404
+                    ? `Không thấy thư mục "${folder}" trên ${repo}`
+                    : (res.status === 403 || res.status === 429
+                        ? 'GitHub API bị giới hạn (403). Hãy thêm file data/manifest.json hoặc thử lại sau.'
+                        : `Lỗi GitHub API (${res.status})`)
+                );
+              }
+              const entries = await res.json();
+              if (!Array.isArray(entries)) {
+                throw new Error(`"${folder}" không phải thư mục.`);
+              }
+              entries.forEach(item => {
+                if (item && item.type === 'file' &&
+                    item.name.toLowerCase().endsWith('.json') &&
+                    item.name.toLowerCase() !== 'manifest.json' &&
+                    item.download_url) {
+                  fileEntries.push({ subject: 'Chung', file: item });
+                }
+              });
+              const subDirs = entries.filter(item => item && item.type === 'dir');
+              await Promise.all(subDirs.map(async (dir) => {
+                try {
+                  const subRes = await fetch(`https://api.github.com/repos/${repo}/contents/${folder}/${encodeURIComponent(dir.name)}`, {
+                    headers: { Accept: 'application/vnd.github.v3+json' }
+                  });
+                  if (!subRes.ok) return;
+                  const subItems = await subRes.json();
+                  if (!Array.isArray(subItems)) return;
+                  subItems.forEach(subFile => {
+                    if (subFile && subFile.type === 'file' &&
+                        subFile.name.toLowerCase().endsWith('.json') &&
+                        subFile.name.toLowerCase() !== 'manifest.json' &&
+                        subFile.download_url) {
+                      fileEntries.push({ subject: dir.name, file: subFile });
+                    }
+                  });
+                } catch (e) {}
+              }));
+            }
+          }
 
           if (fileEntries.length === 0) {
             el.ghSyncStatus.textContent = `Chưa có file .json trong ${folder}/`;
