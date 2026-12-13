@@ -1505,7 +1505,7 @@
       "G liên thông yếu và mọi đỉnh của nó đều có các bán bậc lẻ.",
       "G liên thông yếu và có m = n-1 cạnh.",
       "Tồn tại một thành phần liên thông mạnh của G là đồ thị Hamilton.",
-      "Không có điều kiện cần và đủ để xác định sự tồn tại của đường đi Hamilton. (Đ)",
+      "Không có điều kiện cần và đủ để xác định sự tồn tại của đường đi Hamilton.",
       "Các phương án khác đều sai."
     ],
     "answer": 3,

@@ -197,7 +197,7 @@
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2010] Trường hợp đồ thị được biểu diễn dưới dạng ma trận kề, độ phức tạp của thuật toán Breadth First Search có giá trị là bao nhiêu?",
     "options": [
-      "O(n2) (Đ)",
+      "O(n2)",
       "O(n)",
       "O(n2.m)",
       "O(n.m)",
@@ -216,7 +216,7 @@
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2011] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán DFS?\n0 1 1 1 1\n1 0 0 0 1\n1 0 0 1 0\n1 0 1 0 1\n1 1 0 1 0",
+    "question": "[TRR2011] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán DFS?",
     "options": [
       "{1, 2, 5, 4, 3}",
       "{5, 4, 3, 2, 1}",
@@ -232,12 +232,54 @@
       "Sai: Từ đỉnh 1 có đỉnh kề nhỏ nhất là 2 chứ không đi thẳng tới 5 trước.",
       "Sai: Đỉnh xuất phát mặc định là 1, hơn nữa giữa 2 và 3 không hề có cạnh nối trực tiếp (a[2][3] = 0).",
       "Sai: Thứ tự DFS đúng {1, 2, 5, 4, 3} đã có trong các lựa chọn."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2012] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán BFS?\n0 0 1 1 1\n0 0 0 1 1\n1 0 0 0 0\n1 1 0 0 1\n1 1 0 1 0",
+    "question": "[TRR2012] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán BFS?",
     "options": [
       "{1, 2, 3, 4, 5}",
       "{1, 3, 4, 5, 2}",
@@ -253,6 +295,48 @@
       "Sai: Đây là thứ tự duyệt DFS (1 → 3, quay lui 1 → 4 → 2 → 5), không phải BFS vì 5 kề trực tiếp với 1 nên phải được thăm trước 2.",
       "Sai: Khi duyệt các đỉnh kề của 1 theo thứ tự tăng dần, đỉnh 3 và 4 phải được đưa vào hàng đợi trước đỉnh 5.",
       "Sai: Thứ tự BFS đúng {1, 3, 4, 5, 2} đã có trong các lựa chọn."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -461,7 +545,7 @@
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2018] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng ma trận kề như bên dưới.\nSử dụng thuật toán BFS để tìm kiếm đường đi từ đỉnh 1 đến đỉnh 8?\n0 1 1 1 0 0 0 0\n1 0 1 1 0 1 0 0\n1 1 0 1 1 0 0 0\n1 1 1 0 0 0 1 0\n0 0 1 0 0 1 1 1\n0 1 0 0 1 0 1 0\n0 0 0 1 1 1 0 1\n0 0 0 0 1 0 1 0",
+    "question": "[TRR2018] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng ma trận kề như bên dưới.\nSử dụng thuật toán BFS để tìm kiếm đường đi từ đỉnh 1 đến đỉnh 8?",
     "options": [
       "1 → 2 → 3 → 4 → 7 → 5 → 8",
       "1 → 4 → 7 → 8",
@@ -477,6 +561,93 @@
       "Đúng: BFS từ 1 đưa {2, 3, 4} vào hàng đợi, tiếp theo mở rộng 2→6, 3→5, 4→7; vì 5 đứng trước 7 trong hàng đợi nên 8 được thăm từ 5, truy vết mảng truoc cho đường đi 1 → 3 → 5 → 8.",
       "Sai: Đường đi này dài 4 cạnh, không phải đường đi ngắn nhất mà BFS tìm được (chỉ 3 cạnh).",
       "Sai: Đường đi đúng theo BFS là 1 → 3 → 5 → 8 đã có trong các lựa chọn."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -551,7 +722,7 @@
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2020] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng ma trận kề như bên dưới.\nSử dụng thuật toán DFS để tìm kiếm đường đi từ đỉnh 1 đến đỉnh 8?\n0 1 1 1 0 0 0 0\n1 0 1 1 0 1 0 0\n1 1 0 1 1 0 0 0\n1 1 1 0 0 0 1 0\n0 0 1 0 0 1 1 1\n0 1 0 0 1 0 1 0\n0 0 0 1 1 1 0 1\n0 0 0 0 1 0 1 0",
+    "question": "[TRR2020] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng ma trận kề như bên dưới.\nSử dụng thuật toán DFS để tìm kiếm đường đi từ đỉnh 1 đến đỉnh 8?",
     "options": [
       "1 → 2 → 3 → 5 → 6 → 7 → 8",
       "1 → 4 → 7 → 8",
@@ -567,6 +738,93 @@
       "Sai: 1 → 3 → 5 → 8 là đường đi của BFS, không phải đường đi DFS từ đỉnh 1.",
       "Sai: Từ 2 có đỉnh kề chưa thăm nhỏ nhất là 3 nên DFS đi sang 3 thay vì sang 6.",
       "Đúng: Theo DFS ưu tiên đỉnh nhỏ nhất, đường đi tìm được là 1 → 2 → 3 → 4 → 7 → 5 → 8 (3→4→7→5→8), không trùng với bất kỳ phương án liệt kê nào."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -630,7 +888,7 @@
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2023] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 0 0\n1 0 0 0 0 0\n0 0 1 0 0 0",
+    "question": "[TRR2023] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "0",
       "1",
@@ -646,12 +904,67 @@
       "Sai: Ngoài hai thành phần {1, 5} và {2, 3, 6}, đỉnh 4 có hàng và cột toàn số 0 tạo thành thành phần liên thông thứ 3.",
       "Đúng: Đồ thị có 3 thành phần liên thông rời nhau là {1, 5}, {2, 3, 6} và đỉnh cô lập {4}.",
       "Sai: Số thành phần liên thông đúng bằng 3 đã có trong các lựa chọn."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2024] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 1 1\n1 0 0 1 0 0\n0 0 1 1 0 0",
+    "question": "[TRR2024] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "0",
       "1",
@@ -667,12 +980,67 @@
       "Sai: Cạnh (4, 5) và (4, 6) đã nối cụm {1, 5} với cụm {2, 3, 6} thành một khối liên thông duy nhất.",
       "Sai: Tất cả 6 đỉnh đều nối thông với nhau, không tách thành 3 thành phần rời nhau.",
       "Sai: Giá trị đúng bằng 1 đã có trong các lựa chọn."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2025] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 0 1\n1 0 0 0 0 0\n0 0 1 1 0 0",
+    "question": "[TRR2025] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "0",
       "1",
@@ -688,6 +1056,61 @@
       "Đúng: Đồ thị phân hoạch thành đúng 2 thành phần liên thông là {1, 5} (cạnh (1, 5)) và {2, 3, 4, 6} (đường đi 2 – 3 – 6 – 4).",
       "Sai: Đỉnh 4 nối với đỉnh 6 nên gộp chung vào thành phần {2, 3, 4, 6}, không phải đỉnh cô lập.",
       "Sai: Số thành phần liên thông đúng bằng 2 đã có trong các lựa chọn."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -1894,7 +2317,7 @@
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2052] Cho đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng ma trận kề dưới đây. Cần bổ sung cạnh nào trong các cạnh dưới đây để đồ thị G có thể định chiều được?\n0 1 1 0 0\n1 0 1 1 0\n1 1 0 0 0\n0 1 0 0 1\n0 0 0 1 0",
+    "question": "[TRR2052] Cho đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng ma trận kề dưới đây. Cần bổ sung cạnh nào trong các cạnh dưới đây để đồ thị G có thể định chiều được?",
     "options": [
       "Không cần bổ sung cạnh, G có thể định chiều được",
       "Cạnh (3, 4)",
@@ -1910,6 +2333,48 @@
       "Sai: Bổ sung cạnh (1, 4) chỉ khử được cạnh cầu (2, 4), còn cạnh (4, 5) vẫn là cạnh cầu.",
       "Đúng: Bổ sung cạnh (3, 5) đưa cả hai cạnh cầu (2, 4) và (4, 5) vào chu trình 2 – 3 – 5 – 4 – 2, làm đồ thị không còn cạnh cầu nào nên định chiều được.",
       "Sai: Cạnh cần bổ sung là (3, 5) đã có trong các lựa chọn."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
     ]
   }
 ]

@@ -1507,7 +1507,7 @@
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→3→1→2 với độ dài d[3] = 3.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→3→1→2 với độ dài d[3] = 2.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→3→2 với độ dài d[3] = 3.",
-      "Không tìm được đường đi ngắn nhất từ đỉnh 4 dến đỉnh 2. (Đ)",
+      "Không tìm được đường đi ngắn nhất từ đỉnh 4 dến đỉnh 2.",
       "Các phương án khác đều sai."
     ],
     "answer": 0,

@@ -668,7 +668,7 @@
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1032] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây. Vậy deg⁻(2) + deg⁻(3) bằng bao nhiêu?\n0 1 1 0 0\n1 0 0 1 1\n0 0 0 1 1\n1 1 0 0 1\n1 0 1 0 0",
+    "question": "[TRR1032] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây. Vậy deg⁻(2) + deg⁻(3) bằng bao nhiêu?",
     "options": [
       "4",
       "5",
@@ -684,12 +684,54 @@
       "Sai: Tổng hai cột 2 và 3 bằng 4, không phải 6.",
       "Sai: Tổng hai cột 2 và 3 bằng 4, không phải 7.",
       "Sai: Giá trị 4 đã chính xác nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1033] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n0 0 0 1 1 0\n1 1 0 0 1 1\n1 0 1 0 0 0\n0 0 0 1 1 0\nBán bậc ra của đỉnh 6 lớn hơn bán bậc ra của đỉnh nào?",
+    "question": "[TRR1033] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\nBán bậc ra của đỉnh 6 lớn hơn bán bậc ra của đỉnh nào?",
     "options": [
       "1",
       "2",
@@ -705,12 +747,67 @@
       "Sai: Đỉnh 3 có deg⁺(3) = 2 = deg⁺(6), không nhỏ hơn deg⁺(6).",
       "Sai: Đỉnh 4 có deg⁺(4) = 4 > deg⁺(6) = 2.",
       "Đúng: Tổng các hàng lần lượt là deg⁺(1)=3, deg⁺(2)=4, deg⁺(3)=2, deg⁺(4)=4, deg⁺(5)=2 và deg⁺(6)=2; deg⁺(6) = 2 không lớn hơn bất kỳ đỉnh nào nên các phương án khác đều sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1034] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n0 0 0 1 1 0\n1 1 0 0 1 1\n1 0 1 0 0 0\n0 0 0 1 1 0\nTổng tất cả bán bậc vào của đồ thị bằng bao nhiêu?",
+    "question": "[TRR1034] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận kề dưới đây.\nTổng tất cả bán bậc vào của đồ thị bằng bao nhiêu?",
     "options": [
       "16",
       "17",
@@ -726,12 +823,67 @@
       "Sai: 32 không bằng tổng số phần tử 1 trong ma trận là 17.",
       "Sai: 34 là 2 × 17 (tổng của cả bán bậc ra và bán bậc vào), không phải chỉ tổng bán bậc vào.",
       "Sai: Kết quả 17 đã chính xác nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1035] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n1 0 0 1 1 0\n0 1 1 0 1 1\n0 1 1 1 0 0\n1 1 0 1 0 0\nĐồ thị này có bao nhiêu cạnh?",
+    "question": "[TRR1035] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\nĐồ thị này có bao nhiêu cạnh?",
     "options": [
       "9",
       "10",
@@ -747,12 +899,67 @@
       "Sai: 18 không phải số cạnh (và cũng không bằng tổng phần tử 20).",
       "Sai: 20 là tổng bậc các đỉnh (tổng các phần tử trong ma trận kề), cần chia 2 để ra số cạnh là 10.",
       "Sai: Giá trị 10 đã chính xác nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1036] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n1 0 0 1 1 0\n0 1 1 0 1 1\n0 1 1 1 0 0\n1 1 0 1 0 0\nMô tả nào dưới đây là đúng?",
+    "question": "[TRR1036] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\nMô tả nào dưới đây là đúng?",
     "options": [
       "deg(1) = deg(3); deg(4) < deg(6)",
       "deg(1) < deg(2); deg(4) = deg(5)",
@@ -768,12 +975,67 @@
       "Sai: Tuy deg(5) = deg(6) = 3 đúng, nhưng deg(1) = 3 < deg(2) = 4 nên vế deg(1) > deg(2) sai.",
       "Sai: Tuy deg(3) = 3 < deg(2) = 4 đúng, nhưng deg(4) = 4 ≠ deg(5) = 3 nên vế deg(4) = deg(5) sai.",
       "Đúng: Vì bậc các đỉnh lần lượt là (3, 4, 3, 4, 3, 3), cả bốn mô tả còn lại đều chứa ít nhất một bất đẳng thức hoặc đẳng thức sai nên các phương án khác đều sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1037] Đồ thị G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 0\n1 0 0 1 1 0\n1 0 0 1 1 0\n0 1 1 0 1 0\n0 1 1 1 0 0\n0 0 0 0 0 0\nĐỉnh nào là đỉnh cô lập của G?",
+    "question": "[TRR1037] Đồ thị G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\nĐỉnh nào là đỉnh cô lập của G?",
     "options": [
       "Đỉnh 1",
       "Đỉnh 2",
@@ -789,14 +1051,69 @@
       "Sai: Hàng 4 có tổng bằng 3 nên deg(4) = 3 > 0, không phải đỉnh cô lập.",
       "Sai: Hàng 5 có tổng bằng 3 nên deg(5) = 3 > 0, không phải đỉnh cô lập.",
       "Đúng: Đỉnh cô lập duy nhất của G là đỉnh 6 (hàng 6 và cột 6 toàn số 0 nên deg(6) = 0); vì đỉnh 6 không được liệt kê nên các phương án khác đều sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1038] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Mô tả nào dưới đây là chính xác?\n∞ 3 ∞ ∞ ∞ 5\n2 ∞ ∞ ∞ 1 ∞\n∞ ∞ ∞ 2 6 1\n1 ∞ 3 ∞ 2 ∞\n∞ 4 3 5 ∞ ∞\n∞ ∞ 2 7 ∞ ∞",
+    "question": "[TRR1038] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Mô tả nào dưới đây là chính xác?",
     "options": [
-      "deg-(2) = 3 (Đ)",
+      "deg-(2) = 3",
       "deg-(2) = deg-(3) = deg-(5)",
       "deg+(6) > deg-(6)",
       "deg+(5) + deg+(6) = 5",
@@ -810,12 +1127,67 @@
       "Sai: Hàng 6 có 2 phần tử khác ∞ nên deg⁺(6) = 2 và cột 6 cũng có 2 phần tử khác ∞ nên deg⁻(6) = 2; hai giá trị bằng nhau chứ không lớn hơn.",
       "Đúng: Hàng 5 có 3 phần tử khác ∞ (4, 3, 5) nên deg⁺(5) = 3 và hàng 6 có 2 phần tử khác ∞ (2, 7) nên deg⁺(6) = 2, suy ra deg⁺(5) + deg⁺(6) = 3 + 2 = 5.",
       "Sai: Đẳng thức deg⁺(5) + deg⁺(6) = 5 đã chính xác nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "∞",
+            "3",
+            "∞",
+            "∞",
+            "∞",
+            "5"
+          ],
+          [
+            "2",
+            "∞",
+            "∞",
+            "∞",
+            "1",
+            "∞"
+          ],
+          [
+            "∞",
+            "∞",
+            "∞",
+            "2",
+            "6",
+            "1"
+          ],
+          [
+            "1",
+            "∞",
+            "3",
+            "∞",
+            "2",
+            "∞"
+          ],
+          [
+            "∞",
+            "4",
+            "3",
+            "5",
+            "∞",
+            "∞"
+          ],
+          [
+            "∞",
+            "∞",
+            "2",
+            "7",
+            "∞",
+            "∞"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1039] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Tổng tất cả bán bậc vào các đỉnh của đồ thị là bao nhiêu?\n∞ 3 ∞ ∞ ∞ 5\n2 ∞ ∞ ∞ 1 ∞\n∞ ∞ ∞ 2 6 1\n1 ∞ 3 ∞ 2 ∞\n∞ 4 3 5 ∞ ∞\n∞ ∞ 2 7 ∞ ∞",
+    "question": "[TRR1039] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Tổng tất cả bán bậc vào các đỉnh của đồ thị là bao nhiêu?",
     "options": [
       "7",
       "8",
@@ -831,12 +1203,67 @@
       "Sai: 14 thiếu 1 cung so với tổng 2 + 2 + 3 + 3 + 3 + 2 = 15.",
       "Đúng: Đếm số phần tử khác ∞ theo từng cột được deg⁻(1)=2, deg⁻(2)=2, deg⁻(3)=3, deg⁻(4)=3, deg⁻(5)=3, deg⁻(6)=2; tổng bằng 15.",
       "Sai: Giá trị 15 đã chính xác nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "∞",
+            "3",
+            "∞",
+            "∞",
+            "∞",
+            "5"
+          ],
+          [
+            "2",
+            "∞",
+            "∞",
+            "∞",
+            "1",
+            "∞"
+          ],
+          [
+            "∞",
+            "∞",
+            "∞",
+            "2",
+            "6",
+            "1"
+          ],
+          [
+            "1",
+            "∞",
+            "3",
+            "∞",
+            "2",
+            "∞"
+          ],
+          [
+            "∞",
+            "4",
+            "3",
+            "5",
+            "∞",
+            "∞"
+          ],
+          [
+            "∞",
+            "∞",
+            "2",
+            "7",
+            "∞",
+            "∞"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1040] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận trọng số dưới đây. Đồ thị có bao nhiêu cạnh?\n∞ 3 4 5 6\n3 ∞ 1 1 2\n4 1 ∞ 2 1\n5 1 2 ∞ 2\n6 2 1 2 ∞",
+    "question": "[TRR1040] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận trọng số dưới đây. Đồ thị có bao nhiêu cạnh?",
     "options": [
       "8",
       "9",
@@ -852,12 +1279,54 @@
       "Sai: 18 không phải số cạnh (10) và cũng không phải tổng bậc (20).",
       "Sai: 20 là số phần tử khác ∞ (bằng tổng bậc các đỉnh), với đồ thị vô hướng cần chia 2 để ra 10 cạnh.",
       "Đúng: Ma trận có 5 hàng, mỗi hàng có 4 ô khác ∞ nên tổng là 20; vì đồ thị vô hướng nên số cạnh bằng 20/2 = 10, không nằm trong các số đã cho nên các phương án khác đều sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "∞",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          [
+            "3",
+            "∞",
+            "1",
+            "1",
+            "2"
+          ],
+          [
+            "4",
+            "1",
+            "∞",
+            "2",
+            "1"
+          ],
+          [
+            "5",
+            "1",
+            "2",
+            "∞",
+            "2"
+          ],
+          [
+            "6",
+            "2",
+            "1",
+            "2",
+            "∞"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1041] Đồ thị vô hướng G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Đỉnh nào không phải là đỉnh treo của đồ thị?\n∞ 3 4 5 6\n3 ∞ ∞ ∞ ∞\n4 ∞ ∞ ∞ ∞\n5 ∞ ∞ ∞ ∞\n6 ∞ ∞ ∞ ∞",
+    "question": "[TRR1041] Đồ thị vô hướng G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Đỉnh nào không phải là đỉnh treo của đồ thị?",
     "options": [
       "1",
       "3",
@@ -873,12 +1342,54 @@
       "Sai: Hàng 4 chỉ có 1 phần tử khác ∞ (giá trị 5 ở cột 1) nên deg(4) = 1, là đỉnh treo.",
       "Sai: Hàng 5 chỉ có 1 phần tử khác ∞ (giá trị 6 ở cột 1) nên deg(5) = 1, là đỉnh treo.",
       "Sai: Đã xác định chính xác đỉnh 1 không phải đỉnh treo nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "∞",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          [
+            "3",
+            "∞",
+            "∞",
+            "∞",
+            "∞"
+          ],
+          [
+            "4",
+            "∞",
+            "∞",
+            "∞",
+            "∞"
+          ],
+          [
+            "5",
+            "∞",
+            "∞",
+            "∞",
+            "∞"
+          ],
+          [
+            "6",
+            "∞",
+            "∞",
+            "∞",
+            "∞"
+          ]
+        ]
+      }
     ]
   },
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1042] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Tổng tất cả bán bậc vào của đồ thị bằng bao nhiêu?\n∞ 3 1 2 ∞\n3 ∞ 6 ∞ ∞\n∞ ∞ ∞ 1 ∞\n5 2 ∞ ∞ ∞\n6 ∞ ∞ 1 ∞",
+    "question": "[TRR1042] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Tổng tất cả bán bậc vào của đồ thị bằng bao nhiêu?",
     "options": [
       "10",
       "11",
@@ -894,6 +1405,48 @@
       "Sai: 30 là tổng trọng số các cung (3+1+2+3+6+1+5+2+6+1 = 30), không phải tổng bán bậc vào.",
       "Sai: 31 không phải tổng bán bậc vào (10) hay tổng trọng số (30).",
       "Sai: Kết quả 10 đã chính xác nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "∞",
+            "3",
+            "1",
+            "2",
+            "∞"
+          ],
+          [
+            "3",
+            "∞",
+            "6",
+            "∞",
+            "∞"
+          ],
+          [
+            "∞",
+            "∞",
+            "∞",
+            "1",
+            "∞"
+          ],
+          [
+            "5",
+            "2",
+            "∞",
+            "∞",
+            "∞"
+          ],
+          [
+            "6",
+            "∞",
+            "∞",
+            "1",
+            "∞"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -2117,7 +2670,7 @@
   {
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
-    "question": "[TRR1066] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề như dưới đây.\n0 1 1 0 0\n1 0 0 1 1\n0 0 0 1 1\n1 1 0 0 1\n1 0 1 0 0\nMa trận liên thuộc của G gồm bao nhiêu hàng, bao nhiêu cột?",
+    "question": "[TRR1066] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề như dưới đây.\nMa trận liên thuộc của G gồm bao nhiêu hàng, bao nhiêu cột?",
     "options": [
       "5 hàng, 5 cột",
       "6 hàng, 6 cột",
@@ -2133,6 +2686,48 @@
       "Sai: Tổng số phần tử 1 trong ma trận kề là 2 + 3 + 2 + 3 + 2 = 12 cung, không phải 10 cung.",
       "Đúng: Ma trận liên thuộc có số hàng bằng số đỉnh (n = 5) và số cột bằng số cung (m = 2+3+2+3+2 = 12), tức 5 hàng, 12 cột.",
       "Sai: Kích thước 5 hàng, 12 cột đã chính xác nên phương án này sai."
+    ],
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
     ]
   },
   {
@@ -2892,7 +3487,7 @@
     "question": "[TRR1080] Cho đồ thị có hướng G = (V, E) gồm 5 đỉnh dưới dạng danh sách cạnh. Nếu biểu diễn G dưới dạng danh sách kề thì:",
     "options": [
       "Đỉnh 2 có mặt trong Ke(1) và Ke(5).",
-      "Đỉnh 3 có mặt trong Ke(4) và Ke(5). (Đ)",
+      "Đỉnh 3 có mặt trong Ke(4) và Ke(5).",
       "Đỉnh 4 có mặt trong Ke(1) và Ke(3).",
       "Đỉnh 6 không có mặt trong danh sách kề nào.",
       "Các phương án khác đều sai."
