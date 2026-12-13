@@ -362,7 +362,8 @@
       padding: 0.4rem 0.65rem;
       border: 1px solid rgba(148, 163, 184, 0.24);
       text-align: left;
-      white-space: nowrap;
+      white-space: normal;
+      word-break: break-word;
     }
     .trr-table tr:first-child td {
       font-weight: 600;
@@ -405,10 +406,11 @@
       color: #e2e8f0;
       border: 1px solid rgba(148, 163, 184, 0.25);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
       line-height: 1.55;
       overflow-x: auto;
       white-space: pre-wrap;
+      word-break: break-word;
       text-align: left;
     }
   </style>
@@ -2819,7 +2821,8 @@
           }));
           let finalOpts = indexedOpts;
           if (mode !== 'flashcard' && mode !== 'audio' && shuffleOpts) {
-            if (q.pinLastOption && indexedOpts.length > 1) {
+            const shouldPinLast = q.pinLastOption || (indexedOpts.length > 1 && /các\s+phương\s+án.*đều\s+sai/i.test(indexedOpts[indexedOpts.length - 1].text));
+            if (shouldPinLast) {
               finalOpts = [...shuffleArray(indexedOpts.slice(0, -1)), indexedOpts[indexedOpts.length - 1]];
             } else {
               finalOpts = shuffleArray(indexedOpts);
