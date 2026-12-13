@@ -1,0 +1,1102 @@
+[
+  {
+    "id": "TRR6001",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6001] Cho đơn đồ thị có hướng có trọng số G = (V,E) với các trọng số không âm. G là mạng\nnếu:",
+    "options": [
+      "G có duy nhất một đỉnh u và duy nhất một đỉnh v sao cho deg-(u) = deg+(v) = 0.",
+      "G liên thông mạnh.",
+      "G liên thông yếu.",
+      "G có tất cả các đỉnh v thỏa mãn deg-(v) = deg+(v).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6002",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6002] Cho mạng G = (V,E) với đỉnh phát s và đỉnh thu t. Xét hàm thực f(u,v): E → R có một số\ntính chất sau:\n(1) Với mọi đỉnh v ∈ V khác s và t có tổng giá trị luồng f trên các cung có đỉnh cuối là v bằng\ngiá trị luồng f trên các cung có đỉnh đầu là v.\n(2) Với mọi cung (u,v) ∈ E có f(u,v) > 0.\n(3) Với mọi cung (u,v) ∈ E có f(u,v) ≥ 0.\n(4) Với mọi cung (u,v) ∈ E có f(u,v) ≤ c(u,v).\n(5) Với mọi cung (u,v) ∈ E có f(u,v) < c(u,v).\nHàm f(u,v) là một luồng trên G khi và chỉ khi thỏa mãn các điều kiện:",
+    "options": [
+      "(1), (2) và (4).",
+      "(1), (2) và (5).",
+      "(1), (3) và (4).",
+      "(1), (3) và (5).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6003",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6003] Cho luồng f trên mạng G với đỉnh phát s và đỉnh thu t. Giá trị của luồng f bằng:",
+    "options": [
+      "Tổng giá trị luồng trên các cung trên đường đi ngắn nhất từ s đến t.",
+      "Tổng giá trị luồng trên các cung đi ra từ s.",
+      "Tổng giá trị luồng trên các cung của G.",
+      "Tổng giá trị luồng trên các cung trên đường đi ít cung nhất từ s đến t.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6004",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6004] Cho luồng f trên mạng G với đỉnh phát s và đỉnh thu t. Giá trị của luồng f bằng:",
+    "options": [
+      "Tổng giá trị luồng trên các cung trên đường đi nhiều cung nhất từ s đến t.",
+      "Tổng giá trị luồng trên các cung trên đường đi ít cung nhất từ s đến t.",
+      "Tổng giá trị khả năng thông qua các cung của G.",
+      "Tổng giá trị luồng trên các cung đi vào t.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6005",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6005] Cho đơn đồ thị có hướng có trọng số G=(V,E) có 5 đỉnh dạng ma trận trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "G là một mạng với đỉnh phát s = 3 và đỉnh thu t = 4.",
+      "G là một mạng với đỉnh phát s = 3 và đỉnh thu t = 5.",
+      "G là một mạng với đỉnh phát s = 4 và đỉnh thu t = 5.",
+      "G không phải là một mạng.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "4",
+            "0"
+          ],
+          [
+            "2",
+            "2",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "5",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6006",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6006] Cho đơn đồ thị có hướng có trọng số G gồm 6 đỉnh và 10 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "G là một mạng với đỉnh phát s = 1 và đỉnh thu t = 6.",
+      "G là một mạng với đỉnh phát s = 1 và đỉnh thu t = 3.",
+      "G là một mạng với đỉnh phát s = 2 và đỉnh thu t = 3.",
+      "G là một mạng với đỉnh phát s = 3 và đỉnh thu t = 6.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "3",
+            "6",
+            "4",
+            "6",
+            "5"
+          ],
+          [
+            "1",
+            "6",
+            "6",
+            "5",
+            "1",
+            "6"
+          ],
+          [
+            "2",
+            "4",
+            "4",
+            "5",
+            "6",
+            "2"
+          ],
+          [
+            "2",
+            "5",
+            "3",
+            "6",
+            "3",
+            "8"
+          ],
+          [
+            "4",
+            "1",
+            "5",
+            "6",
+            "4",
+            "4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6007",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6007] Cho mạng G gồm 6 đỉnh dưới dạng ma trận trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Luồng f trên G với f(1.2) = 4, f(1,3) = 5, f(2,5) = 4, f(3,4) = 6, f(4,6) = 6, f(5,6) = 4.",
+      "Luồng f trên G với f(1.2) = 4, f(1,3) = 4, f(2,4) = 4, f(3,5) = 4, f(4,6) = 4, f(5,6) = 4.",
+      "Luồng f trên G với f(1.2) = 5, f(1,3) = 4, f(2,4) = 6, f(3,5) = 4, f(4,6) = 4, f(5,6) = 4.",
+      "Luồng f trên G với f(1.2) = 4, f(1,3) = 3, f(2,4) = 6, f(3,5) = 4, f(4,6) = 4, f(5,6) = 4.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "4",
+            "5",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "6",
+            "7",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "6",
+            "4",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "7"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "6"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6008",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6008] Cho mạng G gồm 6 đỉnh và 8 cạnh dưới dạng danh sách cạnh với trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Luồng f trên G với f(1.2) = 4, f(1,3) = 3, f(2,4) = 3, f(3,2) = 1, f(3,4) = 2, f(4,6) = 6.",
+      "Luồng f trên G với f(1.2) = 4, f(1,3) = 3, f(2,4) = 3, f(3,2) = 1, f(3,4) = 2, f(5,6) = 4.",
+      "Luồng f trên G với f(1.2) = 4, f(1,3) = 3, f(2,4) = 3, f(3,2) = 1, f(3,5) = 3, f(4,6) = 6.",
+      "Luồng f trên G với f(1.2) = 2, f(1,3) = 3, f(2,4) = 3, f(3,2) = 1, f(3,4) = 2, f(4,6) = 5.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "2",
+            "4",
+            "3",
+            "4",
+            "2"
+          ],
+          [
+            "1",
+            "3",
+            "3",
+            "3",
+            "5",
+            "3"
+          ],
+          [
+            "2",
+            "4",
+            "3",
+            "4",
+            "6",
+            "6"
+          ],
+          [
+            "3",
+            "2",
+            "1",
+            "5",
+            "6",
+            "4"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6009",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6009] Luồng f trên mạng G với đỉnh phát s, đỉnh thu t là luồng cực đại khi và chỉ khi:",
+    "options": [
+      "Giá trị của luồng f là lớn nhất.",
+      "Với mọi cung (u,v) của G đều có f(u,v) = c(u,v).",
+      "Giá trị của luồng f bằng độ dài đường đi ngắn nhất từ đỉnh s đến đỉnh t.",
+      "Tìm được cung (u, v) của G sao cho f(u,v) = c(u,v).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6010",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6010] Luồng f trên mạng G với đỉnh phát s, đỉnh thu t là cực đại khi và chỉ khi:",
+    "options": [
+      "Với mọi cung (u,v) của G đều có f(u,v) = c(u,v).",
+      "Giá trị của luồng f bằng khả năng thông qua của một lát cắt nào đó của G.",
+      "Giá trị của luồng f bằng độ dài đường đi có ít cạnh nhất từ đỉnh s đến đỉnh t.",
+      "Giá trị của luồng f bằng độ dài đường đi có ít cạnh nhất từ đỉnh s đến đỉnh t.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6011",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6011] Luồng f trên mạng G với đỉnh phát s, đỉnh thu t là cực đại khi và chỉ khi:",
+    "options": [
+      "Với mọi cung (u,v) của G đều có f(u,v) = c(u,v).",
+      "Tồn tại cung (u,v) của G sao cho f(u,v) = c(u,v).",
+      "Không tìm được đường tăng luồng trên đồ thị tăng luồng G. f",
+      "Giá trị của luồng f bằng độ dài đường đi có ngắn nhất từ đỉnh s đến đỉnh t.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6012",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6012] Cho mạng G = (V,E) với đỉnh phát s và đỉnh thu t. Một lát cắt của G là:",
+    "options": [
+      "Cặp tập (X, X*), trong đó X = {s, t} và X* = V\\X.",
+      "Cặp tập (X, X*), trong đó X = {s} và X* = V\\X.",
+      "Cặp tập (X, X*), trong đó X là tập con của V và X* = V, với s ∈ X và t ∈ X*.",
+      "Cặp tập (X, X*), trong đó X là tập các đỉnh, X* = V\\X với s ∈ X và t ∈ X*.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6013",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6013] Cho mạng G = (V,E) và lát cắt (X, X*). Khả năng thông qua của (X, X*) là:",
+    "options": [
+      "Tổng của các khả năng thông qua c(u,v) với u ∈ X và v ∈ X*.",
+      "Tổng của các khả năng thông qua c(u,t), với u ∈ X.",
+      "Tổng của các khả năng thông qua c(s,v), với v ∈ X*.",
+      "Độ dài đường đi ngắn nhất từ s đến t.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6014",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6014] Cho mạng G = (V,E) và luồng f trên G. Đồ thị tăng luồng G = (V,E) được xác định như\nf f\nsau:\n(1) Nếu e = (u, v) ∈ E với f(u, v) = 0 thì (u, v) ∈ E với trọng số c(u, v).\nf\n(2) Nếu e = (u, v) ∈ E thì (u, v) ∈ E với trọng số c(u, v) – f(u,v).\nf\n(3) Nếu e = (u, v) ∈ E với f(u, v) = c(u, v) thì (v, u) ∈ E với trọng số f(u, v);\nf\n(4) Nếu e = (u, v) ∈ E với 0 < f(u, v) < c(u, v) thì (u, v) ∈ E với trọng số c(u, v) - f(u, v).\nf\n(5) Nếu e = (u, v) ∈ E với 0 < f(u, v) < c(u, v) thì (v, u) ∈ E với trọng số f(u, v).\nf\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "(1), (2), (3) và (4).",
+      "(1), (2), (4) và (5).",
+      "(1), (2), (3) và (5).",
+      "(1), (2), (4) và (5).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6015",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6015] Cho mạng G = (V,E) và luồng f trên G. Cung thuận trong đồ thị tăng luồng G = (V,E)\nf f\nlà cung:",
+    "options": [
+      "(s, v) đồng thời là cung của G và G. f",
+      "(u, t) đồng thời là cung của G và G. f",
+      "(u, v) đồng thời là cung của G và G. f",
+      "(u, v) nằm trên đường đi từ s đến t trong G hoặc G. f",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6016",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6016] Cho mạng G = (V,E) và luồng f trên G. Cung nghịch trong đồ thị tăng luồng G = (V,E)\nf f\nlà cung:",
+    "options": [
+      "(u, v) nằm trên đường đi ngắn nhất từ s đến t trong G nhưng không thuộc G. f",
+      "(u, t) là cung của G nhưng không thuộc G. f",
+      "(s, v) là cung của G nhưng không thuộc G. f",
+      "(u, v) là cung của G nhưng không phải là cung của G. f",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6017",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6017] Cho mạng G = (V,E) và luồng f trên G. Đường tăng luồng là:",
+    "options": [
+      "Đường đi từ s đến t trên G. f",
+      "Đường đi từ s đến t trên G.",
+      "Đường đi ngắn nhất từ s đến t trên G. f",
+      "Đường đi ngắn nhất từ s đến t trên G.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6018",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6018] Cho mạng G = (V,E) và luồng f trên G. Giá trị tăng luồng d là:",
+    "options": [
+      "Giá trị lớn nhất trong các trọng số của các cung thuộc đường đi từ s đến t trên G. f",
+      "Giá trị nhỏ nhất trong các trọng số của các cung thuộc đường đi từ s đến t trên G. f",
+      "Giá trị lớn nhất trong các trọng số của các cung thuộc đường đi ngắn nhất từ s đến t.",
+      "Giá trị nhỏ nhất trong các trọng số của các cung thuộc đường đi ngắn nhất từ s đến t.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6019",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6019] Cho mạng G = (V,E) và luồng f trên G. Xét đường tăng luồng P với giá trị tăng luồng d.\nXét các thao tác tăng luồng f thành luồng f’ như sau:\n(1) Nếu (u, v) ∈ P là cung thuận thì f’(u, v) = f(u, v) - d.\n(2) Nếu (u, v) ∈ P là cung thuận thì f’(u, v) = f(u, v) + d.\n(3) Nếu (u, v) ∈ P là cung nghịch thì f’(v, u) = f(v, u) + d.\n(4) Nếu (u, v) ∈ P là cung nghịch thì f’(v, u) = f(v, u) – d.\n(5) Nếu (u, v) Ï P thì f’(u, v) = f(u, v).\nCác thao tác tăng luồng đúng là:",
+    "options": [
+      "(1), (3) và (5).",
+      "(1), (4) và (5).",
+      "(2), (4) và (5).",
+      "(2), (3) và (5).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR6020",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6020] Xét thuật toán tìm luồng cực đại trên mang G = (V, E) sau đây:\nThuật toán Max_Flow {\n(1) for u ∈V do\nfor v ∈V do f(u, v) = 0;\n(2) Stop = 0;",
+    "options": [
+      "<Tìm d là trọng số lớn nhất trên P>; <Tăng luồng f theo P>;",
+      "<Tìm d là trọng số nhỏ nhất trên G>; <Tăng luồng f theo P>;",
+      "<Tìm d là trọng số nhỏ nhất trên P>; <Tăng luồng f trên G>;",
+      "<Tìm d là trọng số nhỏ nhất trên P>; <Tăng luồng f theo P>;",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "code": "(3) while (Stop = 0) do {\n(4) <Xác định đồ thị tăng luồng G >;\nf\n(5) if (Tìm được đường tăng luồng P bằng Bfs(s)) {\n(6) <Tìm d là trọng số nhỏ nhất trên P>; <Tăng luồng f theo P>;\n(7) } else Stop = 1;\n}\n(8) Return (f, val(f));\n}\nCác thao tác trong bước (6) là:"
+  },
+  {
+    "id": "TRR6021",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6021] Cho mạng G = (V,E) gồm 5 đỉnh dưới dạng ma trận trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Lát cắt (X, X*) với X = {1, 3} có khả năng thông qua là C(X, X*) = 12.",
+      "Lát cắt (X, X*) với X = {1, 3} có khả năng thông qua là C(X, X*) = 14.",
+      "Lát cắt (X, X*) với X = {3, 5} có khả năng thông qua là C(X, X*) = 6.",
+      "Lát cắt (X, X*) với X = {3, 5} có khả năng thông qua là C(X, X*) = 12.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "6",
+            "2"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "3"
+          ],
+          [
+            "2",
+            "4",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6022",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6022] Cho mạng G gồm 6 đỉnh và 8 cạnh dưới dạng danh sách cạnh với trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Lát cắt (X,X*) với X = {1,2} có khả năng thông qua là c(X,X*) = 16.",
+      "Lát cắt (X,X*) với X = {1,2,3} khả năng thông qua là c(X,X*) = 15.",
+      "Lát cắt (X,X*) với X = {1,2,3,4} có khả năng thông qua là c(X,X*) = 16.",
+      "Lát cắt (X,X*) với X = {1,2,3,4,5}có khả năng thông qua là c(X,X*) = 15.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "2",
+            "5",
+            "3",
+            "4",
+            "5"
+          ],
+          [
+            "1",
+            "3",
+            "6",
+            "3",
+            "5",
+            "1"
+          ],
+          [
+            "2",
+            "4",
+            "6",
+            "4",
+            "6",
+            "6"
+          ],
+          [
+            "2",
+            "5",
+            "3",
+            "5",
+            "6",
+            "6"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6023",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6023] Cho mạng G = (V,E) gồm 5 đỉnh dưới dạng ma trận trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 7.",
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 6.",
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 5.",
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 3.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "6",
+            "6"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "7"
+          ],
+          [
+            "2",
+            "3",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "7"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6024",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6024] Cho mạng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nChọn phương án đúng trong các phương án dưới đây:",
+    "options": [
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 6.",
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 5.",
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 3.",
+      "Luồng cực đại f trên G có giá trị luồng val(f) = 2.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "2",
+            "3",
+            "3",
+            "4",
+            "5"
+          ],
+          [
+            "1",
+            "3",
+            "3",
+            "3",
+            "5",
+            "1"
+          ],
+          [
+            "2",
+            "4",
+            "6",
+            "4",
+            "5",
+            "1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6025",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6025] Cho mạng G = (V,E) gồm 5 đỉnh dưới dạng ma trận trọng số:\nXét luồng f trong mạng G với giá trị khác 0 là f(1,3) = f(3,5) = 4. Đồ thị tăng luồng G bao\nf\ngồm các cạnh cùng trọng số tương ứng là:",
+    "options": [
+      "c(1,2) = 4, c(2,4) = 4, c(2,5) = 4, c(3,1) = 4, c(4,5) = 4, c(5,3) = 4.",
+      "c(1,2) = 4, c(2,4) = 4, c(2,5) = 4, c(3,1) = 4, c(3,5) = 4, c(4,5) = 4.",
+      "c(1,2) = 4, c(1,3) = 4, c(2,4) = 4, c(4,5) = 4, c(5,2) = 4, c(5,3) = 4.",
+      "c(1,2) = 4, c(1,3) = 4, c(2,5) = 4, c(3,5) = 4, c(4,2) = 4, c(4,5) = 4.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "4",
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "4",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6026",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6026] Cho mạng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nXét luồng f trong mạng G với giá trị khác 0 là f(1,5) = 6. Đồ thị tăng luồng G bao gồm các\nf\ncạnh cùng trọng số tương ứng là:",
+    "options": [
+      "c(1,2) = 3, c(1,3) = 5, c(1,5) = 6, c(2,4) = 6, c(3,5) = 5, c(5,4) = 6.",
+      "c(1,2) = 3, c(1,3) = 5, c(2,4) = 6, c(3,5) = 5, c(4,5) = 6, c(5,1) = 6.",
+      "c(1,2) = 3, c(1,5) = 6, c(2,4) = 6, c(3,1) = 6, c(3,5) = 5, c(4,5) = 6..",
+      "c(1,2) = 3, c(1,3) = 6, c(1,5) = 6, c(3,5) = 5, c(4,2) = 6, c(4,5) = 6..",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "2",
+            "3",
+            "2",
+            "4",
+            "6"
+          ],
+          [
+            "1",
+            "3",
+            "6",
+            "3",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "5",
+            "6",
+            "4",
+            "5",
+            "6"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6027",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6027] Cho mạng G = (V,E) gồm 5 đỉnh dưới dạng ma trận trọng số:\nXét luồng f trong mạng G đồng nhất bằng 0. Đường tăng luồng P tìm được khi sử dụng",
+    "options": [
+      "P = 1→2→4→5 và d = 5.",
+      "P = 1→2→4→5 và d = 4.",
+      "P = 1→2→5 và d = 6.",
+      "P = 1→2→5 và d = 4.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "code": "BFS(1) có giá trị tăng luồng d tương ứng trên G là:\nf",
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "6",
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "5",
+            "4"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "5",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "4"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6028",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6028] Cho mạng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nXét luồng f trong mạng G đồng nhất bằng 0. Đường tăng luồng P tìm được khi sử dụng",
+    "options": [
+      "P = 1→3→2→5 và d = 3.",
+      "P = 1→3→2→5 và d = 5.",
+      "P = 1→4→5 và d = 3.",
+      "P = 1→4→2→5 và d = 5.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "code": "BFS(1) có giá trị tăng luồng d tương ứng trên G là:\nf",
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "3",
+            "5",
+            "3",
+            "2",
+            "3"
+          ],
+          [
+            "1",
+            "4",
+            "7",
+            "4",
+            "2",
+            "6"
+          ],
+          [
+            "2",
+            "5",
+            "5",
+            "4",
+            "5",
+            "3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6029",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6029] Cho mạng G = (V,E) gồm 5 đỉnh dưới dạng ma trận trọng số:\nXét hàm f trong mạng G với các giá trị khác 0: f(1,2) = 5, f(1,3) = 4, f(2,5) = 6, f(3,5) = 5. Chọn\nphương án đúng trong các phương án sau:",
+    "options": [
+      "Hàm f là luồng cực đại với val(f) = 9.",
+      "Hàm f là luồng cực đại với val(f) = 11.",
+      "Hàm f là luồng cực đại với val(f) = 12.",
+      "Hàm f không phải là luồng trong G.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "5",
+            "4",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "6",
+            "6"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "5"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "6"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR6030",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 6: Bài toán luồng cực đại trên mạng",
+    "question": "[TRR6030] Cho mạng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nXét hàm f trong mạng G với các giá trị khác 0: f(1,4) = 6, f(1,5) = 5, f(3,2) = 6, f(4,3) = 6, f(5,2)\n= 5 Chọn phương án đúng trong các phương án sau:",
+    "options": [
+      "Hàm f không phải là luồng trong mạng G.",
+      "Hàm f là luồng cực đại với val(f) = 11.",
+      "Hàm f là luồng trong G với val(f) = 11, nhưng không phải là luồng cực đại.",
+      "Hàm f là luồng cực đại với val(f) = 12.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "4",
+            "6",
+            "4",
+            "3",
+            "7"
+          ],
+          [
+            "1",
+            "5",
+            "5",
+            "5",
+            "2",
+            "6"
+          ],
+          [
+            "3",
+            "2",
+            "6",
+            "5",
+            "3",
+            "7"
+          ]
+        ]
+      }
+    ]
+  }
+]

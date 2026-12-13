@@ -1,0 +1,2846 @@
+[
+  {
+    "id": "TRR1001",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1001] Trong các loại đồ thị dưới đây, đồ thị nào có thể có khuyên?",
+    "options": [
+      "Đơn đồ thị vô hướng",
+      "Đa đồ thị vô hướng",
+      "Giả đồ thị vô hướng",
+      "Đơn đồ thị có hướng",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1002",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1002] Trong các loại đồ thị dưới đây, đồ thị nào có cạnh bội?\n1. Đơn đồ thị vô hướng\n2. Đa đồ thị vô hướng\n3. Giả đồ thị vô hướng\n4. Đơn đồ thị có hướng\n5. Đa đồ thị có hướng",
+    "options": [
+      "2, 3, 4, 5",
+      "1, 3, 4",
+      "2, 4, 5",
+      "2, 3, 5",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1003",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1003] Trong các loại đồ thị dưới đây, đồ thị nào có cung?\n1. Đơn đồ thị vô hướng\n2. Đa đồ thị vô hướng\n3. Giả đồ thị vô hướng\n4. Đơn đồ thị có hướng\n5. Đa đồ thị có hướng",
+    "options": [
+      "2, 3, 5",
+      "4, 5",
+      "3",
+      "2, 4, 5",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1004",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1004] Mô tả dưới đây là định nghĩa của loại đồ thị nào?\n\"... G = (V,E) bao gồm V là tập đỉnh, E là cặp có thứ tự gồm hai phần tử của V được gọi là các\ncung. Hai cung e , e tương ứng với cùng một cặp đỉnh được gọi là cung lặp\"\n1 2",
+    "options": [
+      "Đơn đồ thị vô hướng",
+      "Đa đồ thị vô hướng",
+      "Giả đồ thị vô hướng",
+      "Đơn đồ thị có hướng",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1005",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1005] Mô tả dưới đây là định nghĩa của loại đồ thị nào?\n\"... G = (V,E) bao gồm V là tập đỉnh, E là họ các cặp không có thứ tự gồm hai phần tử (Hai phần\ntử không nhất thiết phải khác nhau) trong V gọi là các cạnh. Cạnh e được gọi là khuyên nếu có\ndạng e=(u, u) trong đó u là một đỉnh thuộc V\"",
+    "options": [
+      "Đơn đồ thị vô hướng",
+      "Đơn đồ thị có hướng",
+      "Giả đồ thị vô hướng",
+      "Đa đồ thị có hướng",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1006",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1006] Mô tả dưới đây là định nghĩa của loại đồ thị nào?\n\"... G = (V,E) bao gồm V là tập đỉnh, E là họ các cặp không có thứ tự gồm hai phần tử khác nhau\ncủa V gọi là tập các cạnh. Hai cạnh e =(u , u ), e =(u ,u ) được gọi là cạnh bội với u , u thuộc V\"\n1 1 2 2 1 2 1 2",
+    "options": [
+      "Đa đồ thị vô hướng",
+      "Đa đồ thị có hướng",
+      "Giả đồ thị vô hướng",
+      "Đơn đồ thị có hướng",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1007",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1007] Với đồ thị vô hướng G = (V, E), câu mô tả nào dưới đây là đúng?\n1. Tổng của tất cả bậc của các đỉnh trong đồ thị luôn là số lẻ\n2. Tổng của tất cả bậc của các đỉnh trong đồ thị luôn là số chẵn\n3. Số cạnh của đồ thị luôn nhỏ hơn tổng của tất cả bậc của các đỉnh trong đồ thị\n4. Tổng của tất cả bậc của các đỉnh trong đồ thị = (Số cạnh của đồ thị) x2 + 1\n5. Số các đỉnh có bậc lẻ là một số lẻ",
+    "options": [
+      "1, 3, 4",
+      "1, 3, 4, 5",
+      "2, 3",
+      "2, 3, 5",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1008",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1008] Đồ thị có hướng G = (V, E). Mô tả nào dưới đây là sai?",
+    "options": [
+      "Tổng tất cả bán bậc ra của các đỉnh trong đồ thị luôn là số chẵn.",
+      "Tổng tất cả bán bậc ra = Tổng tất cả bán bậc vào của các đỉnh trong đồ thị.",
+      "Số cạnh của đồ thị = Tổng tất cả bán bậc vào của các đỉnh trong đồ thị.",
+      "Số cạnh của đồ thị không lớn hơn tổng tất cả bán bậc ra của các đỉnh trong đồ thị.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1009",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1009] Cho đồ thị có hướng như hình dưới. Mô tả nào sau đây là đúng?",
+    "options": [
+      "deg+(1) = deg+(2)",
+      "deg-(4) = deg-(3)",
+      "deg+(1) + deg+(2) + deg+(3) + deg+(4) + deg+(5) = 8",
+      "deg-(1) + deg-(2) + deg-(3) + deg-(4) + deg-(5) = 14",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"79.0\" y1=\"38.0\" x2=\"165.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"170.0,38.0 161.0,42.5 161.0,33.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"75.8\" y1=\"47.0\" x2=\"169.6\" y2=\"125.2\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"173.5,128.4 163.7,126.1 169.4,119.2\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"185.0\" y1=\"52.0\" x2=\"185.0\" y2=\"118.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"185.0,123.0 180.5,114.0 189.5,114.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"281.0\" y1=\"38.0\" x2=\"205.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"200.0,38.0 209.0,33.5 209.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"195.4\" y1=\"128.6\" x2=\"280.2\" y2=\"51.5\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"283.9,48.1 280.3,57.5 274.2,50.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"171.0\" y1=\"138.0\" x2=\"85.0\" y2=\"138.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"80.0,138.0 89.0,133.5 89.0,142.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"65.0\" y1=\"124.0\" x2=\"65.0\" y2=\"58.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"65.0,53.0 69.5,62.0 60.5,62.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><circle cx=\"65\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"185\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"295\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"295\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"65\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"185\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text></svg>"
+  },
+  {
+    "id": "TRR1010",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1010] Cho đồ thị có hướng như hình dưới. Mô tả nào sau đây là đúng?",
+    "options": [
+      "deg+(1) + deg+(2) + deg+(3) + deg+(4) + deg+(5) = 6",
+      "deg+(1) + deg+(2) + deg+(3) + deg+(4) + deg+(5) = 8",
+      "deg-(1) + deg-(2) + deg-(3) + deg-(4) + deg-(5) = 7",
+      "deg-(1) + deg-(2) + deg-(3) + deg-(4) + deg-(5) = 9",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"79.0\" y1=\"38.0\" x2=\"165.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"170.0,38.0 161.0,42.5 161.0,33.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"75.8\" y1=\"47.0\" x2=\"169.6\" y2=\"125.2\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"173.5,128.4 163.7,126.1 169.4,119.2\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"185.0\" y1=\"52.0\" x2=\"185.0\" y2=\"118.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"185.0,123.0 180.5,114.0 189.5,114.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"281.0\" y1=\"38.0\" x2=\"205.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"200.0,38.0 209.0,33.5 209.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"195.4\" y1=\"128.6\" x2=\"280.2\" y2=\"51.5\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"283.9,48.1 280.3,57.5 274.2,50.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"171.0\" y1=\"138.0\" x2=\"85.0\" y2=\"138.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"80.0,138.0 89.0,133.5 89.0,142.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"65.0\" y1=\"124.0\" x2=\"65.0\" y2=\"58.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"65.0,53.0 69.5,62.0 60.5,62.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><circle cx=\"65\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"185\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"295\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"295\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"65\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"185\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text></svg>"
+  },
+  {
+    "id": "TRR1011",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1011] Cho đồ thị có hướng như hình dưới. Đường đi nào được gọi là chu trình?",
+    "options": [
+      "1 → 5 → 4 → 3",
+      "1 → 5 → 4 → 2 → 1 → 5 → 4 → 3",
+      "4 → 2 → 1 → 3",
+      "5 → 4 → 2 → 3",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"171.0\" y1=\"38.0\" x2=\"85.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"80.0,38.0 89.0,33.5 89.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"65.0\" y1=\"52.0\" x2=\"65.0\" y2=\"118.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"65.0,123.0 60.5,114.0 69.5,114.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"79.0\" y1=\"138.0\" x2=\"165.0\" y2=\"138.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"170.0,138.0 161.0,142.5 161.0,133.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"174.2\" y1=\"129.0\" x2=\"80.4\" y2=\"50.8\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"76.5,47.6 86.3,49.9 80.6,56.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"185.0\" y1=\"124.0\" x2=\"185.0\" y2=\"58.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"185.0,53.0 189.5,62.0 180.5,62.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"281.0\" y1=\"38.0\" x2=\"205.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"200.0,38.0 209.0,33.5 209.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"195.4\" y1=\"128.6\" x2=\"280.2\" y2=\"51.5\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"283.9,48.1 280.3,57.5 274.2,50.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><circle cx=\"65\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"185\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"295\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"295\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"65\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"185\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text></svg>"
+  },
+  {
+    "id": "TRR1012",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1012] Cho đồ thị vô hướng G = (V, E). Đỉnh nào là đỉnh cô lập của đồ thị?",
+    "options": [
+      "Đỉnh 2.",
+      "Đỉnh 5",
+      "Đỉnh 7",
+      "Đỉnh 8",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 178\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"58.0\" y1=\"36.0\" x2=\"122.0\" y2=\"36.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45.0\" y1=\"49.0\" x2=\"45.0\" y2=\"121.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"53.8\" y1=\"45.6\" x2=\"126.2\" y2=\"124.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"134.0\" x2=\"122.0\" y2=\"134.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"142.9\" y1=\"123.7\" x2=\"197.1\" y2=\"52.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"42.0\" x2=\"272.0\" y2=\"42.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"283.1\" y1=\"54.9\" x2=\"271.9\" y2=\"129.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"148.0\" y1=\"134.8\" x2=\"257.0\" y2=\"141.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"356.4\" y1=\"48.3\" x2=\"413.6\" y2=\"79.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"345.0\" y1=\"55.0\" x2=\"345.0\" y2=\"129.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"135\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"45\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"135\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"205\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"205\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"285\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"285\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text><circle cx=\"270\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"270\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"345\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"425\" cy=\"86\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"425\" y=\"90.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"345\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text></svg>"
+  },
+  {
+    "id": "TRR1013",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1013] Cho đồ thị vô hướng G = (V, E). Đỉnh nào là đỉnh treo của đồ thị?",
+    "options": [
+      "Đỉnh 1, đỉnh 3",
+      "Đỉnh 2, đỉnh 9",
+      "Đỉnh 5, đỉnh 7",
+      "Đỉnh 7, đỉnh 9, đỉnh 10",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 178\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"58.0\" y1=\"36.0\" x2=\"122.0\" y2=\"36.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45.0\" y1=\"49.0\" x2=\"45.0\" y2=\"121.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"53.8\" y1=\"45.6\" x2=\"126.2\" y2=\"124.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"134.0\" x2=\"122.0\" y2=\"134.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"142.9\" y1=\"123.7\" x2=\"197.1\" y2=\"52.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"42.0\" x2=\"272.0\" y2=\"42.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"283.1\" y1=\"54.9\" x2=\"271.9\" y2=\"129.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"148.0\" y1=\"134.8\" x2=\"257.0\" y2=\"141.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"356.4\" y1=\"48.3\" x2=\"413.6\" y2=\"79.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"345.0\" y1=\"55.0\" x2=\"345.0\" y2=\"129.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"135\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"45\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"135\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"205\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"205\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"285\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"285\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text><circle cx=\"270\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"270\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"345\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"425\" cy=\"86\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"425\" y=\"90.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"345\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text></svg>"
+  },
+  {
+    "id": "TRR1014",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1014] Cho đồ thị vô hướng G = (V, E) như hình dưới. Chọn phương án đúng:",
+    "options": [
+      "Hai đỉnh 1 và 4 kề nhau.",
+      "Hai đỉnh 2 và 3 kề nhau.",
+      "Hai đỉnh 7 và 8 kề nhau.",
+      "Hai đỉnh 9 và 10 kề nhau.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 178\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"58.0\" y1=\"36.0\" x2=\"122.0\" y2=\"36.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45.0\" y1=\"49.0\" x2=\"45.0\" y2=\"121.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"53.8\" y1=\"45.6\" x2=\"126.2\" y2=\"124.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"134.0\" x2=\"122.0\" y2=\"134.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"142.9\" y1=\"123.7\" x2=\"197.1\" y2=\"52.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"42.0\" x2=\"272.0\" y2=\"42.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"283.1\" y1=\"54.9\" x2=\"271.9\" y2=\"129.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"148.0\" y1=\"134.8\" x2=\"257.0\" y2=\"141.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"356.4\" y1=\"48.3\" x2=\"413.6\" y2=\"79.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"345.0\" y1=\"55.0\" x2=\"345.0\" y2=\"129.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"135\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"45\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"135\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"205\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"205\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"285\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"285\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text><circle cx=\"270\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"270\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"345\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"425\" cy=\"86\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"425\" y=\"90.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"345\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text></svg>"
+  },
+  {
+    "id": "TRR1015",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1015] Cho đồ thị vô hướng G = (V, E) như hình dưới. Chọn phương án đúng:",
+    "options": [
+      "Cạnh (1,6) liên thuộc với các đỉnh 1 và 6.",
+      "Cạnh (3,5) liên thuộc với các đỉnh 3 và 5.",
+      "Cạnh (3,7) liên thuộc với các đỉnh 3 và 7.",
+      "Cạnh (4,5) liên thuộc với các đỉnh 4 và 5.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 465 178\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"58.0\" y1=\"36.0\" x2=\"122.0\" y2=\"36.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45.0\" y1=\"49.0\" x2=\"45.0\" y2=\"121.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"53.8\" y1=\"45.6\" x2=\"126.2\" y2=\"124.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"58.0\" y1=\"134.0\" x2=\"122.0\" y2=\"134.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"142.9\" y1=\"123.7\" x2=\"197.1\" y2=\"52.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"218.0\" y1=\"42.0\" x2=\"272.0\" y2=\"42.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"283.1\" y1=\"54.9\" x2=\"271.9\" y2=\"129.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"148.0\" y1=\"134.8\" x2=\"257.0\" y2=\"141.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"356.4\" y1=\"48.3\" x2=\"413.6\" y2=\"79.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"345.0\" y1=\"55.0\" x2=\"345.0\" y2=\"129.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"135\" cy=\"36\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"45\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"135\" cy=\"134\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"205\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"205\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"285\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"285\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text><circle cx=\"270\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"270\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"345\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"425\" cy=\"86\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"425\" y=\"90.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"345\" cy=\"142\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"345\" y=\"146.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text></svg>"
+  },
+  {
+    "id": "TRR1016",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1016] Cho đồ thị có hướng như hình dưới. Chọn phương án đúng:",
+    "options": [
+      "Đỉnh 1 kề với đỉnh 2.",
+      "Đỉnh 1 kề với đỉnh 5.",
+      "Đỉnh 2 kề với đỉnh 4.",
+      "Đỉnh 5 kề với đỉnh 4.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"171.0\" y1=\"38.0\" x2=\"85.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"80.0,38.0 89.0,33.5 89.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"65.0\" y1=\"52.0\" x2=\"65.0\" y2=\"118.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"65.0,123.0 60.5,114.0 69.5,114.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"79.0\" y1=\"138.0\" x2=\"165.0\" y2=\"138.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"170.0,138.0 161.0,142.5 161.0,133.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"174.2\" y1=\"129.0\" x2=\"80.4\" y2=\"50.8\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"76.5,47.6 86.3,49.9 80.6,56.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"185.0\" y1=\"124.0\" x2=\"185.0\" y2=\"58.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"185.0,53.0 189.5,62.0 180.5,62.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"281.0\" y1=\"38.0\" x2=\"205.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"200.0,38.0 209.0,33.5 209.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"195.4\" y1=\"128.6\" x2=\"280.2\" y2=\"51.5\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"283.9,48.1 280.3,57.5 274.2,50.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><circle cx=\"65\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"185\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"295\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"295\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"65\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"185\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text></svg>"
+  },
+  {
+    "id": "TRR1017",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1017] Cho đồ thị có hướng như hình dưới. Chọn phương án đúng:",
+    "options": [
+      "Cung (2,3) có đỉnh đầu là 2 và đỉnh cuối là 3.",
+      "Cung (3,4) có đỉnh đầu là 3 và đỉnh cuối là 4.",
+      "Cung (5,1) có đỉnh đầu là 5 và đỉnh cuối là 1.",
+      "Cung (5,1) có đỉnh đầu là 1 và đỉnh cuối là 5.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"79.0\" y1=\"38.0\" x2=\"165.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"170.0,38.0 161.0,42.5 161.0,33.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"75.8\" y1=\"47.0\" x2=\"169.6\" y2=\"125.2\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"173.5,128.4 163.7,126.1 169.4,119.2\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"185.0\" y1=\"52.0\" x2=\"185.0\" y2=\"118.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"185.0,123.0 180.5,114.0 189.5,114.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"281.0\" y1=\"38.0\" x2=\"205.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"200.0,38.0 209.0,33.5 209.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"195.4\" y1=\"128.6\" x2=\"280.2\" y2=\"51.5\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"283.9,48.1 280.3,57.5 274.2,50.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"171.0\" y1=\"138.0\" x2=\"85.0\" y2=\"138.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"80.0,138.0 89.0,133.5 89.0,142.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"65.0\" y1=\"124.0\" x2=\"65.0\" y2=\"58.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"65.0,53.0 69.5,62.0 60.5,62.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><circle cx=\"65\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"185\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"295\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"295\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"65\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"185\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text></svg>"
+  },
+  {
+    "id": "TRR1018",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1018] Cho đồ thị có hướng G = (V,E) như hình dưới. Chọn phương án đúng:\nChọn phương án đúng trong các phương án:",
+    "options": [
+      "Đồ thị vô hướng nền của G có chứa cạnh (1,3).",
+      "Đồ thị vô hướng nền của G có chứa cạnh (3,4).",
+      "Đồ thị vô hướng nền của G có chứa cạnh (3,5).",
+      "Đồ thị vô hướng nền của G có chứa cạnh (5,4).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 192\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"86.9\" y1=\"78.6\" x2=\"148.0\" y2=\"40.6\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"152.3,37.9 147.0,46.5 142.2,38.9\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"88.1\" y1=\"91.0\" x2=\"156.3\" y2=\"116.9\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"161.0,118.7 151.0,119.7 154.2,111.3\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"253.1\" y1=\"75.4\" x2=\"192.0\" y2=\"113.4\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"187.7,116.1 193.0,107.5 197.8,115.1\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"266.5\" y1=\"81.9\" x2=\"272.9\" y2=\"142.1\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"273.4,147.1 268.0,138.6 276.9,137.7\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"188.1\" y1=\"129.0\" x2=\"256.3\" y2=\"154.9\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"261.0,156.7 251.0,157.7 254.2,149.3\" fill=\"currentColor\" fill-opacity=\"0.72\"/><circle cx=\"165\" cy=\"30\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"165\" y=\"34.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"75\" cy=\"86\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"75\" y=\"90.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"265\" cy=\"68\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"265\" y=\"72.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"175\" cy=\"124\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"175\" y=\"128.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"275\" cy=\"162\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"275\" y=\"166.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text></svg>"
+  },
+  {
+    "id": "TRR1019",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1019] Cho đồ thị vô hướng G = (V,E) như hình dưới.\nĐồ thị nào được xác định dưới đây là đồ thị con của G:",
+    "options": [
+      "Đồ thị H với tập đỉnh {1,2,6} và tập cạnh {(1,2), (1,5)}.",
+      "Đồ thị H với tập đỉnh {1,2,4} và tập cạnh {(1,2), (2,4)}.",
+      "Đồ thị H với tập đỉnh {3,4,5} và tập cạnh {(3,4), (4,5)}.",
+      "Đồ thị H với tập đỉnh {3,5,6} và tập cạnh {(1,4), (4,5)}.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 350 186\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"79.2\" y1=\"42.3\" x2=\"118.8\" y2=\"71.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"143.7\" y1=\"77.1\" x2=\"201.3\" y2=\"64.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"133.0\" y1=\"93.7\" x2=\"143.0\" y2=\"138.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"227.5\" y1=\"68.3\" x2=\"273.5\" y2=\"91.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"218.4\" y1=\"75.6\" x2=\"232.6\" y2=\"132.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"160.0\" y1=\"151.1\" x2=\"222.0\" y2=\"146.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"246.1\" y1=\"136.3\" x2=\"275.9\" y2=\"107.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"68\" cy=\"34\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"68\" y=\"38.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"130\" cy=\"80\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"130\" y=\"84.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"215\" cy=\"62\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"215\" y=\"66.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"286\" cy=\"98\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"286\" y=\"102.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"146\" cy=\"152\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"146\" y=\"156.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"236\" cy=\"146\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"236\" y=\"150.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text></svg>"
+  },
+  {
+    "id": "TRR1020",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1020] Đồ thị vô hướng đầy đủ G có 5 đỉnh. Tổng bậc của 5 đỉnh là bao nhiêu?",
+    "options": [
+      "10",
+      "11",
+      "15",
+      "16",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1021",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1021] Đồ thị vô hướng đầy đủ G = (V, E) có n đỉnh. Tổng bậc của n đỉnh là:",
+    "options": [
+      "2n",
+      "2n+1",
+      "n(n+1)/2",
+      "n(n-1)",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1022",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1022] Đồ thị đầy đủ K là loại đơn đồ thị vô hướng có nhiều cạnh nhất. Số cạnh của đồ thị là\nn\nbao nhiêu?",
+    "options": [
+      "2n",
+      "2n+1",
+      "n(n+1)/2",
+      "n(n-1)/2",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1023",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1023] Đồ thị dưới đây thuộc loại đồ thị nào?",
+    "options": [
+      "Đồ thị bánh xe, đồ thị hai phía",
+      "Đồ thị hai phía, đồ thị đầy đủ",
+      "Đồ thị vòng, đồ thị bánh xe",
+      "Đồ thị đầy đủ, đồ thị vòng",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 170\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"129.0\" y1=\"36.0\" x2=\"211.0\" y2=\"36.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"218.3\" y1=\"48.3\" x2=\"176.7\" y2=\"123.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"121.7\" y1=\"48.3\" x2=\"163.3\" y2=\"123.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"36\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"115\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"225\" cy=\"36\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"225\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"170\" cy=\"136\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"170\" y=\"140.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text></svg>"
+  },
+  {
+    "id": "TRR1024",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1024] Các đồ thị dưới đây thuộc cùng một loại đồ thị, đó là loại đồ thị nào?",
+    "options": [
+      "Đồ thị đầy đủ",
+      "Đồ thị vòng",
+      "Đồ thị bánh xe",
+      "Đồ thị hai phía",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 540 165\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Ba đồ thị minh họa\"><rect x=\"4\" y=\"4\" width=\"172\" height=\"157\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.2\" stroke-width=\"1.2\"/><rect x=\"184\" y=\"4\" width=\"172\" height=\"157\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.2\" stroke-width=\"1.2\"/><rect x=\"364\" y=\"4\" width=\"172\" height=\"157\" rx=\"10\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.2\" stroke-width=\"1.2\"/><g transform=\"translate(5,2)\"><line x1=\"57.0\" y1=\"42.0\" x2=\"113.0\" y2=\"42.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"119.7\" y1=\"52.8\" x2=\"90.3\" y2=\"113.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"50.3\" y1=\"52.8\" x2=\"79.7\" y2=\"113.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"42\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"125\" cy=\"42\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"125\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"85\" cy=\"124\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"85\" y=\"128.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text></g><g transform=\"translate(185,2)\"><line x1=\"57.0\" y1=\"42.0\" x2=\"113.0\" y2=\"42.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"125.0\" y1=\"54.0\" x2=\"125.0\" y2=\"110.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"113.0\" y1=\"122.0\" x2=\"57.0\" y2=\"122.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"45.0\" y1=\"110.0\" x2=\"45.0\" y2=\"54.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"45\" cy=\"42\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"125\" cy=\"42\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"125\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"125\" cy=\"122\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"125\" y=\"126.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"45\" cy=\"122\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"45\" y=\"126.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text></g><g transform=\"translate(365,2)\"><line x1=\"52.9\" y1=\"44.2\" x2=\"104.1\" y2=\"35.8\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"52.0\" y1=\"50.6\" x2=\"132.0\" y2=\"87.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"47.4\" y1=\"55.6\" x2=\"86.6\" y2=\"124.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"39.7\" y1=\"56.8\" x2=\"32.3\" y2=\"91.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"119.6\" y1=\"44.0\" x2=\"137.4\" y2=\"82.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"112.5\" y1=\"44.7\" x2=\"94.5\" y2=\"123.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"106.4\" y1=\"40.9\" x2=\"38.6\" y2=\"95.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"133.6\" y1=\"99.1\" x2=\"100.4\" y2=\"126.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"131.0\" y1=\"93.0\" x2=\"41.0\" y2=\"101.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"82.2\" y1=\"129.0\" x2=\"39.8\" y2=\"107.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"42\" cy=\"46\" r=\"11\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"42\" y=\"50.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"115\" cy=\"34\" r=\"11\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"115\" y=\"38.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"142\" cy=\"92\" r=\"11\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"142\" y=\"96.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"92\" cy=\"134\" r=\"11\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"92\" y=\"138.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"30\" cy=\"102\" r=\"11\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"30\" y=\"106.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text></g></svg>"
+  },
+  {
+    "id": "TRR1025",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1025] Đồ thị bánh xe dưới đây sau khi loại bỏ một đỉnh và các cạnh nối với đỉnh đó sẽ trở\nthành đồ thị vòng. Đó là đỉnh nào?",
+    "options": [
+      "Đỉnh 1",
+      "Đỉnh 2",
+      "Đỉnh 3",
+      "Đỉnh 4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 202\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"178.4\" y1=\"32.0\" x2=\"266.6\" y2=\"58.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"279.3\" y1=\"76.0\" x2=\"276.7\" y2=\"132.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"262.4\" y1=\"149.2\" x2=\"171.6\" y2=\"170.8\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"148.2\" y1=\"164.0\" x2=\"93.8\" y2=\"108.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"94.6\" y1=\"88.8\" x2=\"154.4\" y2=\"37.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"187.7\" y1=\"114.5\" x2=\"164.3\" y2=\"161.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"180.0\" y1=\"101.5\" x2=\"98.0\" y2=\"98.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"188.9\" y1=\"89.0\" x2=\"170.1\" y2=\"41.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"206.7\" y1=\"96.1\" x2=\"267.3\" y2=\"67.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"206.3\" y1=\"108.6\" x2=\"263.7\" y2=\"139.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"165\" cy=\"28\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"165\" y=\"32.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"280\" cy=\"62\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"280\" y=\"66.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"276\" cy=\"146\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"276\" y=\"150.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"158\" cy=\"174\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"158\" y=\"178.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"84\" cy=\"98\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"84\" y=\"102.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"194\" cy=\"102\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"194\" y=\"106.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text></svg>"
+  },
+  {
+    "id": "TRR1026",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1026] Đồ thị vòng 5 đỉnh cần bổ sung thêm bao nhiêu cạnh để trở thành đồ thị đầy đủ?",
+    "options": [
+      "6",
+      "5",
+      "4",
+      "8",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1027",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1027] Cho đồ thị vô hướng G như hình dưới. Chọn phương án đúng:",
+    "options": [
+      "G là đồ thị hai phía với các tập X-đỉnh = {1,2,3,4,5} và Y-đỉnh = {6,7}.",
+      "G là đồ thị hai phía với các tập X-đỉnh = {1,2,5,6} và Y-đỉnh = {3,4,7}.",
+      "G là đồ thị hai phía với các tập X-đỉnh = {1,2,3,4} và Y-đỉnh = {5,6,7}.",
+      "G là đồ thị hai phía với các tập X-đỉnh = {1,6,7} và Y-đỉnh = {2,3,4,5}.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 196\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"102.9\" y1=\"27.2\" x2=\"257.1\" y2=\"40.8\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"102.8\" y1=\"71.7\" x2=\"257.2\" y2=\"44.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"102.9\" y1=\"75.7\" x2=\"257.1\" y2=\"96.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"101.9\" y1=\"79.3\" x2=\"258.1\" y2=\"148.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"102.8\" y1=\"124.3\" x2=\"257.2\" y2=\"151.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"102.9\" y1=\"168.8\" x2=\"257.1\" y2=\"155.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"26\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"90\" y=\"30.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"90\" cy=\"74\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"90\" y=\"78.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"90\" cy=\"122\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"90\" y=\"126.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"90\" cy=\"170\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"90\" y=\"174.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"270\" cy=\"42\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"270\" y=\"46.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"270\" cy=\"98\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"270\" y=\"102.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"270\" cy=\"154\" r=\"13\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"270\" y=\"158.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text></svg>"
+  },
+  {
+    "id": "TRR1028",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1028] Trong các mô tả về tính chất của ma trận kề đối với đồ thị vô hướng, những mô tả nào\nlà chính xác?\n1. Tổng các phần tử của ma trận bằng số cạnh\n2. Tổng các phần tử của hàng u bằng tổng các phần tử của cột u\n3. Tổng các phần tử của hàng u là bán đỉnh bậc ra của đỉnh u\n4. Tổng các phần tử của cột u là bán đỉnh bậc ra của đỉnh u",
+    "options": [
+      "1, 3",
+      "1, 2, 4",
+      "1, 3, 4",
+      "2, 3",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1029",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1029] Trong các mô tả về tính chất của ma trận kề đối với đồ thị có hướng, những mô tả nào\nlà chính xác?\n1. Tổng các phần tử của ma trận bằng số cạnh\n2. Tổng các phần tử của hàng u bằng tổng các phần tử của cột u\n3. Tổng các phần tử của hàng u là bán bậc ra của đỉnh u\n4. Tổng các phần tử của cột u là bán bậc ra của đỉnh u",
+    "options": [
+      "1, 3",
+      "1, 2, 4",
+      "1, 3, 4",
+      "2, 3",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1030",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1030] Trong ma trận kề đối với đồ thị có hướng, tổng các phần tử của ma trận bằng bao nhiêu?\nVới m là số cạnh của đồ thị",
+    "options": [
+      "m",
+      "2m",
+      "2m+1",
+      "2m-1",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1031",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1031] Trong ma trận kề của đồ thị vô hướng gồm m cạnh, tổng các phần tử của ma trận bằng\nbao nhiêu?",
+    "options": [
+      "m",
+      "m+1",
+      "m-1",
+      "2m",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1032",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1032] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây. Vậy deg-(2) + deg-\n(3) bằng bao nhiêu?\n0 1 1 0 0\n1 0 0 1 1\n0 0 0 1 1\n1 1 0 0 1\n1 0 1 0 0",
+    "options": [
+      "4",
+      "5",
+      "6TRR10",
+      "7",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1033",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1033] Đồ thị có hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n0 0 0 1 1 0\n1 1 0 0 1 1\n1 0 1 0 0 0\n0 0 0 1 1 0\nBán bậc ra của đỉnh 6 lớn hơn bán bậc ra của đỉnh nào?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1034",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1034] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n0 0 0 1 1 0\n1 1 0 0 1 1\n1 0 1 0 0 0\n0 0 0 1 1 0\nTổng tất cả bán bậc vào của đồ thị bằng bao nhiêu?",
+    "options": [
+      "16",
+      "17",
+      "32",
+      "34",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1035",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1035] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n1 0 0 1 1 0\n0 1 1 0 1 1\n0 1 1 1 0 0\n1 1 0 1 0 0\nĐồ thị này có bao nhiêu cạnh?",
+    "options": [
+      "9",
+      "10",
+      "18",
+      "20",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1036",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1036] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 1\n1 0 0 1 1 1\n1 0 0 1 1 0\n0 1 1 0 1 1\n0 1 1 1 0 0\n1 1 0 1 0 0\nMô tả nào dưới đây là đúng?",
+    "options": [
+      "deg(1) = deg(3); deg(4) < deg(6)",
+      "deg(1) < deg(2); deg(4) = deg(5)",
+      "deg(1) > deg (2); deg(5) = deg(6)",
+      "deg(3) < deg(2); deg(4) = deg(5)",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1037",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1037] Đồ thị G = (V, E) biểu diễn dưới dạng ma trận kề dưới đây.\n0 1 1 0 0 0\n1 0 0 1 1 0\n1 0 0 1 1 0\n0 1 1 0 1 0\n0 1 1 1 0 0\n0 0 0 0 0 0\nĐỉnh nào là đỉnh cô lập của G?",
+    "options": [
+      "Đỉnh 1",
+      "Đỉnh 2",
+      "Đỉnh 4",
+      "Đỉnh 5",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1038",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1038] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây.\nMô tả nào dưới đây là chính xác?\n∞ 3 ∞ ∞ ∞ 5\n2 ∞ ∞ ∞ 1 ∞\n∞ ∞ ∞ 2 6 1\n1 ∞ 3 ∞ 2 ∞\n∞ 4 3 5 ∞ ∞\n∞ ∞ 2 7 ∞ ∞",
+    "options": [
+      "deg-(2) = 3 (Đ)",
+      "deg-(2) = deg-(3) = deg-(5)",
+      "deg+(6) > deg-(6)",
+      "deg+(5) + deg+(6) = 5",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1039",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1039] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây.\nTổng tất cả bán bậc vào các đỉnh của đồ thị là bao nhiêu?\n∞ 3 ∞ ∞ ∞ 5\n2 ∞ ∞ ∞ 1 ∞\n∞ ∞ ∞ 2 6 1\n1 ∞ 3 ∞ 2 ∞\n∞ 4 3 5 ∞ ∞\n∞ ∞ 2 7 ∞ ∞",
+    "options": [
+      "7",
+      "8",
+      "14",
+      "15",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1040",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1040] Đồ thị vô hướng G = (V, E) biểu diễn dưới dạng ma trận trọng số dưới đây.\nĐồ thị có bao nhiêu cạnh?\n∞ 3 4 5 6\n3 ∞ 1 1 2\n4 1 ∞ 2 1\n5 1 2 ∞ 2\n6 2 1 2 ∞",
+    "options": [
+      "8",
+      "9",
+      "18",
+      "20",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1041",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1041] Đồ thị vô hướng G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây. Đỉnh\nnào không phải là đỉnh treo của đồ thị?\n∞ 3 4 5 6\n3 ∞ ∞ ∞ ∞\n4 ∞ ∞ ∞ ∞\n5 ∞ ∞ ∞ ∞\n6 ∞ ∞ ∞ ∞",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "5",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1042",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1042] Đồ thị G = (V, E) được biểu diễn dưới dạng ma trận trọng số dưới đây.\nTổng tất cả bán bậc vào của đồ thị bằng bao nhiêu?\n∞ 3 1 2 ∞\n3 ∞ 6 ∞ ∞\n∞ ∞ ∞ 1 ∞\n5 2 ∞ ∞ ∞\n6 ∞ ∞ 1 ∞",
+    "options": [
+      "10",
+      "11",
+      "30",
+      "31",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1043",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1043] Cho đa đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận trọng số:\nBậc của các đỉnh thuộc G là:",
+    "options": [
+      "deg(1) = 3, deg(2) = 5, deg(3) = 10 và deg(4) = 9.",
+      "deg(1) = 6, deg(2) = 3, deg(3) = 10 và deg(4) = 9.",
+      "deg(1) = 6, deg(2) = 5, deg(3) = 10 và deg(4) = 9.",
+      "deg(1) = 6, deg(2) = 5, deg(3) = 10 và deg(4) = 3.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "1",
+            "0",
+            "3",
+            "1"
+          ],
+          [
+            "2",
+            "3",
+            "0",
+            "5"
+          ],
+          [
+            "3",
+            "1",
+            "5",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1044",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1044] Cho đơn đồ thị có hướng G gồm 4 đỉnh dưới dạng ma trận trọng số:\nBán bậc của các đỉnh thuộc G là:",
+    "options": [
+      "deg-(1) = 8, deg+(2) = 8, deg-(3) = 6 và deg+(4) = 8.",
+      "deg+(1) = 8, deg-(2) = 8, deg+(3) = 9 và deg-(4) = 9.",
+      "deg+(1) = 8, deg+(2) = 7, deg-(3) = 6 và deg-(4) = 9.",
+      "deg-(1) = 8, deg+(2) = 7, deg+(3) = 9 và deg-(4) = 9.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "3",
+            "0",
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "4",
+            "0",
+            "5"
+          ],
+          [
+            "4",
+            "3",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1045",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1045] Đồ thị vô hướng được biểu diễn dưới dạng danh sách cạnh. Bậc của đỉnh u thuộc đồ thị\ncó thể đếm được bằng cách nào?",
+    "options": [
+      "Số lần đỉnh u xuất hiện ở cột đỉnh đầu của danh sách cạnh",
+      "(Số lần đỉnh u xuất hiện ở cột đỉnh đầu của danh sách cạnh) x 2",
+      "Số lần đỉnh u xuất hiện ở cột đỉnh cuối của danh sách cạnh",
+      "(Số lần đỉnh u xuất hiện ở cột đỉnh cuối của danh sách cạnh) x 2",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1046",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1046] Trong các mô tả dưới, đâu là tính chất danh sách cạnh của đồ thị vô hướng?",
+    "options": [
+      "Đỉnh cuối lớn hơn đỉnh đầu mỗi cạnh",
+      "Đỉnh cuối không nhất thiết phải lớn hơn đỉnh đầu mỗi cạnh",
+      "Đỉnh cuối nhỏ hơn đỉnh đầu mỗi cạnh",
+      "Đỉnh cuối không nhất thiết phải nhỏ hơn đỉnh đầu mỗi cạnh",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1047",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1047] Trong các mô tả dưới, đâu là tính chất danh sách cạnh của đồ thị có hướng?",
+    "options": [
+      "Đỉnh cuối lớn hơn đỉnh đầu mỗi cạnh",
+      "Đỉnh cuối không nhất thiết phải lớn hơn đỉnh đầu mỗi cạnh",
+      "Đỉnh cuối nhỏ hơn đỉnh đầu mỗi cạnh",
+      "Đỉnh cuối không nhất thiết phải nhỏ hơn đỉnh đầu mỗi cạnh",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1048",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1048] Đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách cạnh như\ndưới đây. Giá trị của deg(2) là bao nhiêu?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "2",
+            "4"
+          ]
+        ]
+      },
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "1",
+            "5",
+            "2",
+            "6"
+          ],
+          [
+            "1",
+            "6",
+            "4",
+            "6"
+          ],
+          [
+            "2",
+            "3",
+            "5",
+            "6"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1049",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1049] Đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách cạnh như\ndưới đây. Tổng bậc các đỉnh của đồ thị là bao nhiêu?",
+    "options": [
+      "7",
+      "8",
+      "14",
+      "15",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "2",
+            "6"
+          ],
+          [
+            "1",
+            "5",
+            "4",
+            "6"
+          ],
+          [
+            "2",
+            "3",
+            "5",
+            "6"
+          ],
+          [
+            "2",
+            "4",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1050",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1050] Đồ thị vô hướng G = (V, E) được biểu diễn dưới dạng danh sách cạnh như dưới. Đỉnh\nnào dưới đây là đỉnh treo?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "6",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "2",
+            "6"
+          ],
+          [
+            "1",
+            "5",
+            "4",
+            "6"
+          ],
+          [
+            "2",
+            "3",
+            "5",
+            "6"
+          ],
+          [
+            "2",
+            "4",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1051",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1051] Đơn đồ thị có hướng G = (V, E) gồm 6 đỉnh và 10 cạnh được biểu diễn dưới dạng danh\nsách cạnh như dưới.\nBán bậc của các đỉnh là:",
+    "options": [
+      "deg-(1) = 2, deg+(2) = 3, deg-(4) = 1 và deg+(6) = 1.",
+      "deg-(3) = 1, deg+(4) = 3, deg-(5) = 3 và deg+(6) = 1.",
+      "deg+(1) = 2, deg-(2) = 2, deg-(4) = 2 và deg-(6) = 2.",
+      "deg+(1) = 2, deg-(3) = 2, deg+(4) = 2 và deg-(5) = 3.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          [
+            "1",
+            "5",
+            "4",
+            "5"
+          ],
+          [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          [
+            "2",
+            "4",
+            "5",
+            "3"
+          ],
+          [
+            "2",
+            "5",
+            "6",
+            "2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1052",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1052] Đồ thị có hướng có trọng số được biểu diễn bằng danh sách cạnh bên dưới.\nTổng deg+(2) + deg-(2) bằng bao nhiêu?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "2",
+            "5",
+            "4",
+            "3",
+            "7"
+          ],
+          [
+            "2",
+            "3",
+            "8",
+            "4",
+            "5",
+            "5"
+          ],
+          [
+            "2",
+            "4",
+            "6",
+            "5",
+            "6",
+            "4"
+          ],
+          [
+            "2",
+            "5",
+            "3",
+            "6",
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "1",
+            "2",
+            "",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1053",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1053] Đơn đồ thị có hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách cạnh\nnhư dưới. deg-(6) bằng bao nhiêu?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "3",
+            "6"
+          ],
+          [
+            "1",
+            "5",
+            "4",
+            "5"
+          ],
+          [
+            "2",
+            "3",
+            "4",
+            "6"
+          ],
+          [
+            "2",
+            "4",
+            "5",
+            "6"
+          ],
+          [
+            "2",
+            "5",
+            "",
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1054",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1054] Bảng dưới đây cần loại bỏ những hàng nào để trở thành danh sách cạnh của đồ thị vô\nhướng?",
+    "options": [
+      "Không cần loại bỏ hàng nào trong bảng",
+      "Hàng 3, 6",
+      "Hàng 4, 7, 8",
+      "Hàng 3, 6, 7, 8",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          [
+            "1",
+            "3",
+            "3",
+            "1"
+          ],
+          [
+            "2",
+            "1",
+            "3",
+            "2"
+          ],
+          [
+            "2",
+            "3",
+            "4",
+            "2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1055",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1055] Đơn đồ thị vô hướng G = (V,E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách kề. Bậc\ncủa đỉnh 2 bằng bao nhiêu?",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 3, 4, 5}",
+            "Ke(5) = {2, 4, 6}"
+          ],
+          [
+            "Ke(3) = {1, 2, 4}, Ke(4) = {2, 3, 5, 6}",
+            "Ke(6) = {4, 5}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1056",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1056] Đơn đồ thị vô hướng G = (V,E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách kề. Bậc\ncủa đỉnh 6 bằng bậc của đỉnh nào dưới đây?",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 3, 4, 5}",
+            "Ke(5) = {2, 4, 6}"
+          ],
+          [
+            "Ke(3) = {1, 2, 4}, Ke(4) = {2, 3, 5, 6}",
+            "Ke(6) = {4, 5}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1057",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1057] Đơn đồ thị vô hướng G = (V,E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách kề. Số\ncạnh của đồ thị là bao nhiêu?",
+    "options": [
+      "17",
+      "18",
+      "19",
+      "20",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 3, 4, 5}",
+            "Ke(5) = {2, 4, 6}"
+          ],
+          [
+            "Ke(3) = {1, 2, 4}, Ke(4) = {2, 3, 5, 6}",
+            "Ke(6) = {4, 5}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1058",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1058] Đơn đồ thị có hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng danh sách kề. deg-\n(5) có giá trị là bao nhiêu?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 4, 5}",
+            "Ke(4) = {1, 3}"
+          ],
+          [
+            "Ke(3) = {2, 4, 5}",
+            "Ke(5) = {1, 2, 3, 4}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1059",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1059] Đơn đồ thị có hướng G = (V, E) biểu diễn dưới dạng danh sách kề. deg+(4) có giá trị là\nbao nhiêu?",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 4}, Ke(2) = {1, 3, 4}",
+            "Ke(4) = {2, 10}"
+          ],
+          [
+            "Ke(3) = {5}",
+            "Ke(5) = {1, 3, 4}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1060",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1060] Đơn đồ thị có hướng G = (V, E) biểu diễn dưới dạng danh sách kề. Đồ thị này có bao\nnhiêu cạnh?",
+    "options": [
+      "6",
+      "7",
+      "12",
+      "14",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3, 4}, Ke(2) = {1, 5}",
+            "Ke(4) = {5}"
+          ],
+          [
+            "Ke(3) = {1, 4}",
+            "Ke(5) = {1, 2, 3, 4}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1061",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1061] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận liên thuộc.\nĐồ thị này có bao nhiêu cạnh?",
+    "options": [
+      "5",
+      "6",
+      "7",
+      "8",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1062",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1062] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận liên thuộc.\nĐỉnh nào là đỉnh treo của đồ thị?",
+    "options": [
+      "Đỉnh 1",
+      "Đỉnh 2",
+      "Đỉnh 3",
+      "Đỉnh 4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1063",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1063] Đồ thị có hướng G = (V, E) gồm 4 đỉnh, 6 cạnh được biểu diễn dưới dạng ma trận liên\nthuộc. deg+(d) có giá trị là bao nhiêu?\na\nb\nc\nd",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "1",
+            "1",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "-1"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1064",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1064] Đồ thị có hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận liên thuộc.\nMô tả nào dưới đây là chính xác?\n1 2 3 4 5 6 7 8 9\na\nb\nc\nd\ne\nf",
+    "options": [
+      "deg+(a) = 4",
+      "deg+(d) = 3",
+      "deg-(b) = 2",
+      "deg-(c) = 1",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "1",
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1065",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1065] Đồ thị có hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận liên thuộc.\nĐỉnh nào là đỉnh có bán bậc ra = 3?\n1 2 3 4 5 6 7 8 9\na\nb\nc\nd\ne\nf",
+    "options": [
+      "Đỉnh a",
+      "Đỉnh b",
+      "Đỉnh c",
+      "Đỉnh d",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 4,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "1",
+            "-1",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "-1",
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "-1",
+            "0",
+            "-1",
+            "-1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "-1",
+            "0",
+            "0",
+            "0",
+            "1",
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "0",
+            "-1",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1066",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1066] Đồ thị có hướng G = (V,E) biểu diễn dưới dạng ma trận kề như dưới đây.\n0 1 1 0 0\n1 0 0 1 1\n0 0 0 1 1\n1 1 0 0 1\n1 0 1 0 0\nMa trận liên thuộc của G gồm bao nhiêu hàng, bao nhiêu cột?",
+    "options": [
+      "5 hàng, 5 cột",
+      "6 hàng, 6 cột",
+      "5 hàng, 10 cột",
+      "5 hàng, 12 cột",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true
+  },
+  {
+    "id": "TRR1067",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1067] Cho đơn đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận kề:\nBiểu diễn G dưới dạng danh sách cạnh gồm các cạnh theo thứ tự là:",
+    "options": [
+      "(1,2), (2,3), (2,4) và (3,4).",
+      "(1,2), (2,3), (3,4) và (2,4).",
+      "(1,2), (2,3), (4,2) và (4,3).",
+      "(1,2), (1,3), (2,4) và (3,4).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1068",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1068] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nChọn phương án đúng khi nói về danh sách kề của G:",
+    "options": [
+      "Đỉnh 1 có mặt trong Ke(2), Ke(3), Ke(4) và Ke(5).",
+      "Đỉnh 2 có mặt trong Ke(1), Ke(3), Ke(4) và Ke(5).",
+      "Đỉnh 3 có mặt trong Ke(1), Ke(2), Ke(4) và Ke(5).",
+      "Đỉnh 4 có mặt trong Ke(1), Ke(2), Ke(3) và Ke(5).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1069",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1069] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nNếu M là ma trận liên thuộc với các cạnh được xét theo thứ tự từ điển của G thì:",
+    "options": [
+      "M gồm 5 hàng và 7 cột với M[1][2] = M[2][1] = 1.",
+      "M gồm 7 hàng và 5 cột với M[1][2] = M[2][2] = 1.",
+      "M gồm 5 hàng và 7 cột với M[3][6] = M[4][6] = 1.",
+      "M gồm 5 hàng và 7 cột với M[3][7] = M[5][7] = 1.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "1",
+            "0",
+            "1"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "rows": [
+          [
+            "0",
+            "1",
+            "0",
+            "1",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1070",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1070] Cho đơn đồ thị có hướng G gồm 4 đỉnh dưới dạng ma trận kề:\nBiểu diễn G dưới dạng danh sách cạnh gồm các cạnh theo thứ tự là:",
+    "options": [
+      "(1,2), (1,4), (2,3), (2,4) và (3,1).",
+      "(1,2), (1,4), (1,3), (2,3) và (4,2).",
+      "(1,2), (1,4), (2,3), (1,3) và (4,2).",
+      "(1,2), (1,4), (2,3), (3,1) và (4,2).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1071",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1071] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nChọn phương án đúng:",
+    "options": [
+      "Đỉnh 1 có mặt trong Ke(2), Ke(3) và Ke(4).",
+      "Đỉnh 2 có mặt trong Ke(1), Ke(4) và Ke(5).",
+      "Đỉnh 3 có mặt trong Ke(1), Ke(4) và Ke(5).",
+      "Đỉnh 4 có mặt trong Ke(1), Ke(2) và Ke(3).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "0",
+            "0",
+            "1",
+            "0"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "0",
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1072",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1072] Cho đơn đồ thị có hướng G gồm 4 đỉnh dưới dạng ma trận kề:\nNếu M là ma trận liên thuộc của G với các cạnh theo thứ tự từ điển thì:",
+    "options": [
+      "M gồm 5 hàng và 4 cột với M[3][4] = 1 và M[4][4] = -1.",
+      "M gồm 4 hàng và 5 cột với M[1][5] = -1 và M[4][5] = 1.",
+      "M gồm 4 hàng và 5 cột với M[2][2] = 1 và M[2][4] = -1.",
+      "M gồm 5 hàng và 4 cột với M[1][1] = 1 và M[2][1] = -1.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "1",
+            "0"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "0",
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "0",
+            "0",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1073",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1073] Cho đơn đồ thị vô hướng có trọng số G dưới dạng ma trận trọng số:\nNếu biểu diễn G dưới dạng danh sách cạnh với trọng số thì:",
+    "options": [
+      "G gồm 6 cạnh, trong đó cạnh thứ 2 là (2,1) với trọng số 1.",
+      "G gồm 7 cạnh, trong đó cạnh thứ 3 là (1,3) với trọng số 3.",
+      "G gồm 6 cạnh, trong đó cạnh thứ 4 là (2,4) với trọng số 2.",
+      "G gồm 7 cạnh, trong đó cạnh thứ 7 là (3,4) với trọng số 2.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "0",
+            "1",
+            "3",
+            "3"
+          ],
+          [
+            "1",
+            "0",
+            "2",
+            "2"
+          ],
+          [
+            "3",
+            "2",
+            "0",
+            "2"
+          ],
+          [
+            "3",
+            "2",
+            "2",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1074",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1074] Cho đơn đồ thị có hướng có trọng số G dưới dạng ma trận trọng số:\nNếu biểu diễn G dưới dạng danh sách cạnh với trọng số thì:",
+    "options": [
+      "G gồm 12 cạnh, trong đó cạnh thứ 6 là (2,4) với trọng số 3.",
+      "G gồm 12 cạnh, trong đó cạnh thứ 7 là (3,1) với trọng số 3.",
+      "G gồm 12 cạnh, trong đó cạnh thứ 9 là (3,4) với trọng số 3.",
+      "G gồm 12 cạnh, trong đó cạnh thứ 10 là (4,1) với trọng số 4.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "0",
+            "1",
+            "3",
+            "3"
+          ]
+        ]
+      },
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "4",
+            "0",
+            "2",
+            "2"
+          ],
+          [
+            "4",
+            "3",
+            "0",
+            "2"
+          ],
+          [
+            "4",
+            "3",
+            "3",
+            "0"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1075",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1075] Cho đồ thị vô hướng G = (V, E) gồm 6 đỉnh dưới dạng danh sách cạnh:\nNếu biểu diễn G dưới dạng ma trận kề A thì:",
+    "options": [
+      "Ma trận A gồm 6 hàng, 6 cột và có hàng 2 là (1, 0, 1, 1, 0, 1).",
+      "Ma trận A gồm 6 hàng, 6 cột và có cột 2 là (0, 0, 1, 1, 0, 1).",
+      "Ma trận A gồm 6 hàng, 6 cột và có hàng 4 là (0, 0, 0, 0, 0, 1).",
+      "Ma trận A gồm 6 hàng, 6 cột và có hàng 5 là (0, 0, 0, 0, 0, 1).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          [
+            "1",
+            "5",
+            "2",
+            "6"
+          ],
+          [
+            "1",
+            "6",
+            "4",
+            "6"
+          ],
+          [
+            "2",
+            "3",
+            "5",
+            "6"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1076",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1076] Cho đồ thị vô hướng G = (V, E) gồm 6 đỉnh dưới dạng danh sách cạnh:\nNếu biểu diễn G dưới dạng danh sách kề thì:",
+    "options": [
+      "Đỉnh 2 có mặt trong Ke(3), Ke(4) và Ke(6).",
+      "Đỉnh 3 có mặt trong Ke(1), Ke(2) và Ke(6).",
+      "Đỉnh 5 có mặt trong Ke(1), Ke(4) và Ke(6).",
+      "Đỉnh 6 không có mặt trong danh sách kề nào.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          [
+            "1",
+            "3",
+            "3",
+            "6"
+          ],
+          [
+            "1",
+            "6",
+            "4",
+            "5"
+          ],
+          [
+            "2",
+            "3",
+            "5",
+            "6"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1077",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1077] Cho đồ thị vô hướng G = (V, E) gồm 6 đỉnh dưới dạng danh sách cạnh:\nNếu biểu diễn G dưới dạng ma trận liên thuộc M với các cạnh như trên thì:",
+    "options": [
+      "M gồm 6 hàng và 8 cột và có M[1][1] = 1, M[2][1] = -1.",
+      "M gồm 8 hàng và 8 cột và có M[1][2] = 1, M[3][2] = 1.",
+      "M gồm 6 hàng và 8 cột và có M[4][7] = 1, M[5][7] = 1.",
+      "M gồm 6 hàng và 8 cột và có M[5][8] = 1, M[6][8] = -1.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "2",
+            "2",
+            "4"
+          ],
+          [
+            "1",
+            "3",
+            "3",
+            "6"
+          ],
+          [
+            "1",
+            "6",
+            "4",
+            "5"
+          ],
+          [
+            "2",
+            "3",
+            "5",
+            "6"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1078",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1078] Cho đồ thị vô hướng có trọng số G gồm 4 đỉnh dưới dạng danh sách cạnh với trọng số:\nNếu biểu diễn G dưới dạng ma trận trọng số A thì:",
+    "options": [
+      "Ma trận A gồm 4 hàng, 4 cột và có hàng 2 là (∞, 0, 1, 2).",
+      "Ma trận A gồm 4 hàng, 4 cột và có cột 2 là (4, 0, ∞, ∞).",
+      "Ma trận A gồm 4 hàng, 6 cột và có hàng 4 là (8, ∞, ∞, 0, 2, 5).",
+      "Ma trận A gồm 4 hàng, 4 cột và có hàng 4 là (8, 2, 5, 0).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "2",
+            "4",
+            "2",
+            "3",
+            "1"
+          ],
+          [
+            "1",
+            "3",
+            "3",
+            "2",
+            "4",
+            "2"
+          ],
+          [
+            "1",
+            "4",
+            "8",
+            "3",
+            "4",
+            "5"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1079",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1079] Cho đồ thị có hướng G = (V, E) gồm 5 đỉnh dưới dạng danh sách cạnh:\nNếu biểu diễn G dưới dạng ma trận kề A thì:",
+    "options": [
+      "Ma trận A gồm 5 hàng, 5 cột và có hàng 2 là (1, 0, 0, 0, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có cột 2 là (1, 0, 0, 0, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có hàng 4 là (1, 0, 0, 0, 0).",
+      "Ma trận A gồm 5 hàng, 5 cột và có hàng 5 là (0, 1, 1, 0, 0).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "4",
+            "3",
+            "5"
+          ],
+          [
+            "2",
+            "1",
+            "4",
+            "1"
+          ],
+          [
+            "2",
+            "5",
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "1",
+            "5",
+            "2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1080",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1080] Cho đồ thị có hướng G = (V, E) gồm 5 đỉnh dưới dạng danh sách cạnh:\nNếu biểu diễn G dưới dạng danh sách kề thì:",
+    "options": [
+      "Đỉnh 2 có mặt trong Ke(1) và Ke(5).",
+      "Đỉnh 3 có mặt trong Ke(4) và Ke(5). (Đ)",
+      "Đỉnh 4 có mặt trong Ke(1) và Ke(3).",
+      "Đỉnh 6 không có mặt trong danh sách kề nào.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 1,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ],
+          [
+            "1",
+            "4",
+            "3",
+            "5"
+          ],
+          [
+            "2",
+            "1",
+            "4",
+            "1"
+          ],
+          [
+            "2",
+            "5",
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "1",
+            "5",
+            "3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1081",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1081] Cho đồ thị có hướng G = (V, E) gồm 5 đỉnh dưới dạng danh sách cạnh:\nNếu biểu diễn G dưới dạng ma trận liên thuộc M với các cạnh như trên thì:",
+    "options": [
+      "M gồm 5 hàng và 8 cột và có M[1][1] = 1, M[4][1] = 1.",
+      "M gồm 8 hàng và 8 cột và có M[2][3] = 1, M[5][3] = -1.",
+      "M gồm 5 hàng và 8 cột và có M[3][7] = -1, M[4][7] = 1.",
+      "M gồm 5 hàng và 8 cột và có M[3][8] = 1, M[5][8] = -1.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Đỉnh đầu",
+            "Đỉnh cuối"
+          ]
+        ]
+      },
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "1",
+            "4",
+            "3",
+            "5"
+          ],
+          [
+            "2",
+            "1",
+            "4",
+            "1"
+          ],
+          [
+            "2",
+            "5",
+            "4",
+            "3"
+          ],
+          [
+            "3",
+            "1",
+            "5",
+            "3"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1082",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1082] Cho đồ thị có hướng có trọng số G gồm 4 đỉnh dưới dạng danh sách cạnh với trọng số:\nNếu biểu diễn G dưới dạng ma trận trọng số A thì:",
+    "options": [
+      "Ma trận A gồm 4 hàng, 4 cột và có hàng 2 là (4, 0, 1, 2).",
+      "Ma trận A gồm 4 hàng, 4 cột và có cột 2 là (4, 0, 1, 2).",
+      "Ma trận A gồm 4 hàng, 4 cột và có hàng 3 là (∞, 1, 0, 5).",
+      "Ma trận A gồm 4 hàng, 4 cột và có hàng 4 là (4, ∞, 5, 0).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "matrix",
+        "rows": [
+          [
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số",
+            "Đỉnh đầu",
+            "Đỉnh cuối",
+            "Trọng số"
+          ],
+          [
+            "1",
+            "2",
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          [
+            "1",
+            "4",
+            "8",
+            "4",
+            "1",
+            "4"
+          ],
+          [
+            "2",
+            "4",
+            "2",
+            "4",
+            "3",
+            "5"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1083",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1083] Đơn đồ thị vô hướng G = (V,E) gồm 5 đỉnh biểu diễn dưới dạng danh sách kề.\nNếu biểu diễn G dưới dạng ma trận kề A thì:",
+    "options": [
+      "Ma trận A gồm 5 hàng, 5 cột và có hàng 2 là (1, 0, 1, 1, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có cột 2 là (1, 0, 0, 1, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có cột 4 là (1, 0, 0, 0, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có hàng 5 là (0, 1, 1, 0, 0).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 3, 4, 5}",
+            "Ke(4) = {2, 3, 5}"
+          ],
+          [
+            "Ke(3) = {1, 2, 4}",
+            "Ke(5) = {2, 4}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1084",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1084] Đơn đồ thị vô hướng G = (V,E) gồm 5 đỉnh biểu diễn dưới dạng danh sách kề.\nBiểu diễn G dưới dạng danh sách cạnh gồm các cạnh theo thứ tự là:",
+    "options": [
+      "(1,2), (1,3), (2,4), (2,5), (4,3) và (4,5).",
+      "(1,2), (3,1), (2,4), (2,5), (4,3) và (4,5).",
+      "(1,2), (1,3), (2,4), (2,5), (3,4) và (5,4).",
+      "(1,2), (1,3), (2,4), (2,5), (3,4) và (4,5)",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 3, 4, 5}",
+            "Ke(4) = {2, 3, 5}"
+          ],
+          [
+            "Ke(3) = {1, 2, 4}",
+            "Ke(5) = {2, 4}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1085",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1085] Đơn đồ thị vô hướng G = (V,E) gồm 5 đỉnh biểu diễn dưới dạng danh sách kề.\nBiểu diễn G dưới dạng ma trận liên thuộc M với các cạnh theo thứ tự từ điển có:",
+    "options": [
+      "M gồm 5 hàng và 7 cột và có M[1][1] = 1, M[3][1] = 1.",
+      "M gồm 7 hàng và 7 cột và có M[2][3] = 1, M[3][3] = -1.",
+      "M gồm 5 hàng và 7 cột và có M[2][5] = 1, M[5][5] = 1.",
+      "M gồm 5 hàng và 7 cột và có M[4][7] = -1, M[5][7] = 1.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 3, 4, 5}",
+            "Ke(4) = {2, 3, 5}"
+          ],
+          [
+            "Ke(3) = {1, 2, 4}",
+            "Ke(5) = {2, 4}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1086",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1086] Cho đơn đồ thị có hướng G = (V,E) gồm 5 đỉnh dưới dạng danh sách kề:\nNếu biểu diễn G dưới dạng ma trận kề A thì:",
+    "options": [
+      "Ma trận A gồm 5 hàng, 5 cột và có hàng 2 là (1, 0, 0, 1, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có cột 3 là (1, 0, 0, 0, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có cột 4 là (1, 0, 0, 0, 1).",
+      "Ma trận A gồm 5 hàng, 5 cột và có hàng 5 là (0, 1, 1, 1, 0).",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 0,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {2, 3}, Ke(2) = {1, 4, 5}",
+            "Ke(4) = {1, 3}"
+          ],
+          [
+            "Ke(3) = {2, 4, 5}",
+            "Ke(5) = {1, 2, 3, 4}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1087",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1087] Cho đơn đồ thị có hướng G = (V,E) gồm 5 đỉnh dưới dạng danh sách kề:\nBiểu diễn G dưới dạng danh sách cạnh gồm các cạnh theo thứ tự là:",
+    "options": [
+      "(1,3), (1,4), (2,1), (2,5), (3,2), (3,4) và (5,3).",
+      "(1,3), (1,2), (2,5), (3,2), (3,4), (4,1) và (5,3).",
+      "(1,3), (2,1), (2,3), (2,5), (3,4), (4,1) và (5,3).",
+      "(1,3), (2,1), (2,5), (3,2), (3,4), (4,1) và (5,3)",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 3,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {3}, Ke(2) = {1, 5}",
+            "Ke(4) = {1}"
+          ],
+          [
+            "Ke(3) = {2, 4}",
+            "Ke(5) = {3}"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "TRR1088",
+    "subject": "Toán rời rạc 2",
+    "chapter": "Chương 1: Định nghĩa và biểu diễn đồ thị",
+    "question": "[TRR1088] Cho đơn đồ thị có hướng G = (V,E) gồm 5 đỉnh dưới dạng danh sách kề:\nBiểu diễn G dưới dạng ma trận liên thuộc M với các cạnh theo thứ tự từ điển có:",
+    "options": [
+      "M gồm 5 hàng và 7 cột và có M[1][1] = 1, M[1][1] = 1.",
+      "M gồm 7 hàng và 7 cột và có M[1][2] = -1, M[2][2] = 1.",
+      "M gồm 5 hàng và 7 cột và có M[1][6] = -1, M[4][6] = 1.",
+      "M gồm 5 hàng và 7 cột và có M[3][7] = 1, M[5][7] = -1.",
+      "Các phương án khác đều sai."
+    ],
+    "answer": 2,
+    "explanation": "",
+    "pinLastOption": true,
+    "tables": [
+      {
+        "type": "table",
+        "rows": [
+          [
+            "Ke(1) = {3}, Ke(2) = {1, 5}",
+            "Ke(4) = {1}"
+          ],
+          [
+            "Ke(3) = {2, 4}",
+            "Ke(5) = {3}"
+          ]
+        ]
+      }
+    ]
+  }
+]
