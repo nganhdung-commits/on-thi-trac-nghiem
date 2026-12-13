@@ -1,6 +1,5 @@
 [
   {
-    "id": "TRR3001",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3001] Cho đồ thị G = (V, E). Hãy chọn phương án đúng trong các phương án sau:",
@@ -12,11 +11,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Chu trình Euler là chu trình đơn (không lặp cạnh) chứa tất cả các cạnh của đồ thị G.",
+    "optionExplanations": [
+      "Đúng: Theo định nghĩa, chu trình đơn (mỗi cạnh đi qua tối đa một lần) chứa toàn bộ các cạnh của G là chu trình Euler.",
+      "Sai: Đi qua mỗi cạnh không quá 1 lần chỉ mới là định nghĩa chu trình đơn, chưa yêu cầu phải đi qua hết mọi cạnh của G.",
+      "Sai: Đi qua mỗi đỉnh không quá 1 lần là chu trình sơ cấp (không liên quan đến việc phủ hết cạnh của chu trình Euler; chu trình Euler có thể lặp lại đỉnh).",
+      "Sai: Đi qua tất cả các đỉnh (mỗi đỉnh một lần) là đặc trưng của chu trình Hamilton, không phải chu trình Euler.",
+      "Sai: Đã có định nghĩa chuẩn xác về chu trình Euler trong các phương án nêu ra."
+    ]
   },
   {
-    "id": "TRR3002",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3002] Cho đồ thị G = (V, E). Hãy chọn phương án đúng trong các phương án sau:",
@@ -28,14 +32,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đường đi Euler là đường đi đơn (không lặp cạnh) chứa tất cả các cạnh của đồ thị G.",
+    "optionExplanations": [
+      "Sai: Cách diễn đạt 'đi qua các cạnh' không khẳng định rõ phải chứa toàn bộ tất cả các cạnh của đồ thị.",
+      "Đúng: Đường đi đơn (mỗi cạnh xuất hiện không quá một lần) chứa tất cả các cạnh của G chính là đường đi Euler.",
+      "Sai: Đường đi qua mỗi đỉnh không quá 1 lần là đường đi sơ cấp, chưa đảm bảo phủ hết mọi cạnh của đồ thị.",
+      "Sai: Đường đi đơn bất kỳ chỉ cần không lặp cạnh, không nhất thiết chứa tất cả các cạnh nên không phải đường đi Euler.",
+      "Sai: Định nghĩa đúng của đường đi Euler đã xuất hiện trong các phương án còn lại."
+    ]
   },
   {
-    "id": "TRR3003",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3003] Cho đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G là\nđồ thị Euler:",
+    "question": "[TRR3003] Cho đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G là đồ thị Euler:",
     "options": [
       "G không chứa đỉnh bậc lẻ.",
       "G liên thông và có m = n cạnh.",
@@ -44,14 +53,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Theo định lý Euler, đồ thị vô hướng G là đồ thị Euler khi và chỉ khi G liên thông và mọi đỉnh của G đều có bậc chẵn.",
+    "optionExplanations": [
+      "Sai: Thiếu điều kiện liên thông; một đồ thị không liên thông gồm nhiều chu trình rời nhau không có đỉnh bậc lẻ nhưng không có một chu trình Euler duy nhất.",
+      "Sai: Số cạnh m = n không đảm bảo mọi đỉnh có bậc chẵn (ví dụ đồ thị gồm một chu trình và một cạnh treo).",
+      "Đúng: Định lý Euler khẳng định đồ thị vô hướng G có chu trình Euler khi và chỉ khi G liên thông và mọi đỉnh đều có bậc chẵn.",
+      "Sai: Nếu G có từ hai thành phần liên thông chứa cạnh trở lên thì không thể tồn tại một chu trình duy nhất đi qua tất cả các cạnh.",
+      "Sai: Điều kiện cần và đủ chuẩn xác (liên thông và mọi đỉnh bậc chẵn) đã được nêu rõ."
+    ]
   },
   {
-    "id": "TRR3004",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3004] Cho đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G là\nđồ thị nửa Euler:",
+    "question": "[TRR3004] Cho đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G là đồ thị nửa Euler:",
     "options": [
       "G liên thông và mọi đỉnh của nó đều có bậc lẻ.",
       "G liên thông và có m = n-1 cạnh.",
@@ -60,11 +74,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đồ thị vô hướng G là đồ thị nửa Euler khi và chỉ khi G liên thông và có không quá 2 đỉnh bậc lẻ (tức 0 hoặc 2 đỉnh bậc lẻ).",
+    "optionExplanations": [
+      "Sai: Nếu mọi đỉnh đều có bậc lẻ và n > 2 thì số đỉnh bậc lẻ lớn hơn 2, đồ thị không thể có đường đi Euler.",
+      "Sai: Liên thông với m = n - 1 cạnh là cây; một cây hình sao từ 4 đỉnh trở lên có từ 3 đỉnh bậc lẻ nên không phải nửa Euler.",
+      "Sai: Chỉ một thành phần liên thông là Euler không đảm bảo toàn bộ đồ thị G có đường đi qua mọi cạnh.",
+      "Đúng: Đồ thị vô hướng liên thông có 0 đỉnh bậc lẻ (đồ thị Euler, cũng là nửa Euler) hoặc đúng 2 đỉnh bậc lẻ (có đường đi Euler nối 2 đỉnh đó) là điều kiện cần và đủ để G là đồ thị nửa Euler.",
+      "Sai: Điều kiện cần và đủ đúng đã có mặt trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR3005",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3005] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -76,8 +95,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị G liên thông và các đỉnh có bậc lần lượt là deg(1)=2, deg(2)=2, deg(3)=4, deg(4)=2, deg(5)=2 (đều chẵn), nên G là đồ thị Euler.",
     "tables": [
       {
         "type": "matrix",
@@ -119,10 +137,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ ma trận kề, G liên thông (gồm hai tam giác 1-2-3 và 3-4-5 chung đỉnh 3) và bậc các đỉnh là deg(1)=2, deg(2)=2, deg(3)=4, deg(4)=2, deg(5)=2 đều chẵn nên G là đồ thị Euler.",
+      "Sai: Mọi đỉnh đều có bậc chẵn (không có đỉnh bậc lẻ), nên G là đồ thị Euler chứ không phải chỉ nửa Euler.",
+      "Sai: G thỏa mãn đầy đủ hai điều kiện liên thông và mọi đỉnh bậc chẵn nên chắc chắn là đồ thị Euler.",
+      "Sai: Mọi đồ thị Euler đều có đường đi Euler (chính là chu trình Euler), nên khẳng định G không phải nửa Euler là sai.",
+      "Sai: Khẳng định G là đồ thị Euler là hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR3006",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3006] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -134,8 +158,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề, G liên thông với bậc các đỉnh deg(1)=2, deg(2)=3, deg(3)=3, deg(4)=2, deg(5)=2; đúng hai đỉnh 2 và 3 bậc lẻ nên G là đồ thị nửa Euler.",
     "tables": [
       {
         "type": "matrix",
@@ -177,10 +200,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Từ hàng 5 của ma trận kề (1, 1, 0, 0, 0), đỉnh 5 chỉ kề với 1 và 2 nên deg(5)=2 (bậc chẵn), không phải bậc lẻ.",
+      "Đúng: Tính tổng từng hàng ma trận kề cho deg(1)=2, deg(2)=3, deg(3)=3, deg(4)=2, deg(5)=2 và đồ thị liên thông, nên G có đúng hai đỉnh bậc lẻ là 2 và 3 và là đồ thị nửa Euler.",
+      "Sai: Hàng 4 là (0, 1, 1, 0, 0) cho deg(4)=2 (bậc chẵn), không phải đỉnh bậc lẻ.",
+      "Sai: Vì G liên thông và có đúng 2 đỉnh bậc lẻ (2 và 3), G tồn tại đường đi Euler nên là đồ thị nửa Euler.",
+      "Sai: Kết luận G liên thông với hai đỉnh bậc lẻ 2 và 3 là đúng."
     ]
   },
   {
-    "id": "TRR3007",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3007] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -192,8 +221,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ 6 cạnh (1,3), (1,4), (2,4), (2,5), (3,4), (4,5), G liên thông và bậc các đỉnh là deg(1)=2, deg(2)=2, deg(3)=2, deg(4)=4, deg(5)=2 (đều chẵn), nên G là đồ thị Euler.",
     "tables": [
       {
         "type": "matrix",
@@ -224,10 +252,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không có đỉnh nào bậc lẻ (bậc lần lượt là 2, 2, 2, 4, 2), nên G là đồ thị Euler đầy đủ.",
+      "Sai: G là đồ thị Euler nên cũng là đồ thị nửa Euler.",
+      "Đúng: Đồ thị liên thông gồm hai tam giác (1,3,4) và (2,4,5) chung đỉnh 4, với bậc tất cả các đỉnh đều chẵn: deg(1)=deg(2)=deg(3)=deg(5)=2 và deg(4)=4, do đó G là đồ thị Euler.",
+      "Sai: G thỏa mãn trọn vẹn điều kiện liên thông và mọi đỉnh bậc chẵn của định lý Euler.",
+      "Sai: Khẳng định G là đồ thị Euler đã đúng."
     ]
   },
   {
-    "id": "TRR3008",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3008] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -239,8 +273,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ 6 cạnh (1,4), (1,5), (2,3), (2,5), (3,4), (3,5), G liên thông và có bậc deg(1)=2, deg(2)=2, deg(3)=3, deg(4)=2, deg(5)=3; đúng hai đỉnh 3 và 5 bậc lẻ nên G là đồ thị nửa Euler.",
     "tables": [
       {
         "type": "matrix",
@@ -271,10 +304,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đỉnh 4 chỉ nối với 1 và 3 nên deg(4)=2 (bậc chẵn), không phải bậc lẻ.",
+      "Sai: Đỉnh 2 chỉ nối với 3 và 5 nên deg(2)=2 (bậc chẵn), không phải bậc lẻ.",
+      "Sai: Vì có hai đỉnh bậc lẻ (đỉnh 3 và đỉnh 5), G không có chu trình Euler.",
+      "Đúng: Đếm số cạnh liên thuộc cho deg(1)=2, deg(2)=2, deg(3)=3, deg(4)=2, deg(5)=3 và G liên thông, nên có đúng hai đỉnh bậc lẻ là 3 và 5, suy ra G là đồ thị nửa Euler.",
+      "Sai: Kết luận G liên thông với hai đỉnh bậc lẻ 3 và 5 là chính xác."
     ]
   },
   {
-    "id": "TRR3009",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3009] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -286,8 +325,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách kề, G liên thông với deg(1)=2, deg(2)=4, deg(3)=2, deg(4)=2, deg(5)=2 (mọi đỉnh bậc chẵn), nên G là đồ thị Euler.",
     "tables": [
       {
         "type": "table",
@@ -301,10 +339,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Danh sách kề cho bậc các đỉnh deg(1)=2, deg(2)=4, deg(3)=2, deg(4)=2, deg(5)=2 đều chẵn và G liên thông (hai tam giác 1-2-4 và 2-3-5 chung đỉnh 2), nên G là đồ thị Euler.",
+      "Sai: G liên thông và mọi đỉnh đều có bậc chẵn nên G là đồ thị Euler.",
+      "Sai: G không chỉ nửa Euler mà là đồ thị Euler vì không có đỉnh bậc lẻ nào.",
+      "Sai: Mọi đồ thị Euler đều là đồ thị nửa Euler.",
+      "Sai: Khẳng định G là đồ thị Euler là đúng."
     ]
   },
   {
-    "id": "TRR3010",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3010] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -316,8 +360,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách kề, G liên thông và có bậc deg(1)=3, deg(2)=2, deg(3)=3, deg(4)=2, deg(5)=2; đúng hai đỉnh 1 và 3 bậc lẻ nên G là đồ thị nửa Euler.",
     "tables": [
       {
         "type": "table",
@@ -331,10 +374,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Ke(5) = {1, 2} nên deg(5)=2 (bậc chẵn), không phải bậc lẻ.",
+      "Đúng: Số phần tử trong từng tập kề là deg(1)=3, deg(2)=2, deg(3)=3, deg(4)=2, deg(5)=2 và đồ thị liên thông, nên G có đúng hai đỉnh bậc lẻ 1 và 3, suy ra G là đồ thị nửa Euler.",
+      "Sai: Ke(4) = {1, 3} nên deg(4)=2 (bậc chẵn), không phải đỉnh bậc lẻ.",
+      "Sai: Vì liên thông và có đúng hai đỉnh bậc lẻ (1 và 3), G tồn tại đường đi Euler nối 1 và 3 nên là đồ thị nửa Euler.",
+      "Sai: Khẳng định G liên thông có hai đỉnh 1 và 3 bậc lẻ là chính xác."
     ]
   },
   {
-    "id": "TRR3011",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3011] Xét thuật toán được mô tả dưới đây:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -346,22 +395,17 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Euler(s){ Stack = ∅; Queue = ∅; <Đưa đỉnh s vào Stack>; While (Stack ≠ ∅){ <Lấy x là đỉnh đầu của Stack>; if (Ke(x) ≠ ∅){ <Lấy y là đỉnh đầu tiên của Ke(x)>; <Đưa đỉnh y vào Stack>; Ke(x) = Ke(x)\\{y};",
-            "Ke(y) = Ke(y)\\{x}; } else{ <Loại bỏ đỉnh x khỏi Stack>; <Đưa đỉnh y vào Queue>; } } Return (<Các đỉnh của Queue theo thứ tự ngược lại>); }"
-          ]
-        ]
-      }
+    "explanation": "Thuật toán dùng ngăn xếp xóa cạnh theo cả hai chiều Ke(x)=Ke(x)\\{y} và Ke(y)=Ke(y)\\{x}, nên dùng để tìm chu trình hoặc đường đi Euler bắt đầu từ s của đồ thị vô hướng.",
+    "code": "Euler(s) {\n  Stack = ∅; Queue = ∅;\n  <Đưa đỉnh s vào Stack>;\n  While (Stack ≠ ∅) {\n    <Lấy x là đỉnh đầu của Stack>;\n    if (Ke(x) ≠ ∅) {\n      <Lấy y là đỉnh đầu tiên của Ke(x)>;\n      <Đưa đỉnh y vào Stack>;\n      Ke(x) = Ke(x)\\{y};\n      Ke(y) = Ke(y)\\{x};\n    } else {\n      <Loại bỏ đỉnh x khỏi Stack>;\n      <Đưa đỉnh y vào Queue>;\n    }\n  }\n  Return (<Các đỉnh của Queue theo thứ tự ngược lại>);\n}",
+    "optionExplanations": [
+      "Sai: Nếu s là một trong hai đỉnh bậc lẻ của đồ thị nửa Euler, thuật toán vẫn tìm được đường đi Euler chứ không chỉ chu trình Euler.",
+      "Sai: Nếu đồ thị là Euler (mọi đỉnh bậc chẵn), thuật toán tìm được chu trình Euler bắt đầu và kết thúc tại s.",
+      "Đúng: Hai lệnh xóa cạnh đối xứng Ke(x) = Ke(x)\\{y} và Ke(y) = Ke(y)\\{x} đặc trưng cho cạnh vô hướng, cho phép tìm cả chu trình Euler (khi đồ thị là Euler) lẫn đường đi Euler (khi s là đỉnh bậc lẻ của đồ thị nửa Euler).",
+      "Sai: Phát biểu này thiếu điều kiện áp dụng cho đồ thị vô hướng (với đồ thị có hướng, xóa cả hai chiều sẽ làm mất cung ngược (y, x) nếu tồn tại).",
+      "Sai: Phương án nêu rõ thuật toán tìm chu trình/đường đi Euler của đồ thị vô hướng là chính xác."
     ]
   },
   {
-    "id": "TRR3012",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3012] Xét hàm trên C/C++ biểu diễn thuật toán tìm chu trình/đường đi Euler:\nCác câu lệnh còn thiếu ở vị trí dấu ba chấm là:",
@@ -373,25 +417,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "void ceu(int a[][], int n, int u) { int top =0, v; k= 0; top++; s[top]= u; while (top > 0) { int v= s[top]; int ok= 1; for (int x= 1; x<= n; x++) if (a[v][x] ==1){ top++; s[top]= x; ok= 0; … }",
-            "if (ok == 1) { k++; ce[k]= v; top--; } } for (v = k; v> 0; v--) cout << ce[v] << “ “; }"
-          ]
-        ]
-      }
+    "explanation": "Khi tìm thấy cạnh vô hướng (v, x) có a[v][x] == 1, cần xóa cạnh ở cả hai chiều (a[v][x]=0; a[x][v]=0;) rồi thoát vòng for ngay bằng break; để tiếp tục xét đỉnh x mới đẩy vào ngăn xếp.",
+    "code": "void ceu(int a[][], int n, int u) {\n  int top = 0, v, k = 0;\n  top++; s[top] = u;\n  while (top > 0) {\n    int v = s[top]; int ok = 1;\n    for (int x = 1; x <= n; x++)\n      if (a[v][x] == 1) {\n        top++; s[top] = x; ok = 0;\n        …\n      }\n    if (ok == 1) {\n      k++; ce[k] = v;\n      top--;\n    }\n  }\n  for (v = k; v > 0; v--)\n    cout << ce[v] << \" \";\n}",
+    "optionExplanations": [
+      "Sai: Thiếu lệnh break; khiến vòng for tiếp tục duyệt và đẩy nhiều đỉnh kề của v vào ngăn xếp cùng lúc trong một bước, làm sai thứ tự duyệt Euler.",
+      "Sai: Chỉ xóa a[v][x]=0 mà không xóa a[x][v]=0 sẽ khiến cạnh vô hướng (v, x) bị duyệt ngược lại thêm một lần nữa.",
+      "Sai: Chỉ xóa a[x][v]=0 mà giữ nguyên a[v][x]=1 khiến cạnh vẫn tồn tại theo chiều từ v sang x.",
+      "Đúng: Trong đồ thị vô hướng biểu diễn bằng ma trận kề, cần xóa cả a[v][x]=0 và a[x][v]=0 để loại bỏ cạnh vừa đi qua, đồng thời gọi break; để dừng tìm kiếm tại đỉnh v và chuyển sang xử lý đỉnh x ở đỉnh ngăn xếp.",
+      "Sai: Bộ ba lệnh a[v][x]= 0; a[x][v]= 0; break; đã hoàn chỉnh và chính xác."
     ]
   },
   {
-    "id": "TRR3013",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3013] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 1. Các đỉnh xuất\nhiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3013] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 1. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {1, 2, 3, 4, 5, 3, 1}.",
       "E = {1, 3, 5, 4, 3, 2, 1}.",
@@ -400,8 +439,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy thuật toán ngăn xếp từ s = 1 (ưu tiên đỉnh kề nhỏ nhất): ngăn xếp đi 1→2→3→1 (kẹt, đưa 1 vào CE), quay về 3 đi tiếp 3→4→5→3, rút dần ra CE và đảo ngược thu được E = {1, 2, 3, 4, 5, 3, 1}.",
     "tables": [
       {
         "type": "matrix",
@@ -443,13 +481,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ s=1 đi theo đỉnh kề nhỏ nhất: 1→2→3→1 (hết cạnh từ 1, đẩy 1 vào CE), từ 3 đi 4→5→3 (hết cạnh, lần lượt đẩy 3, 5, 4, 3, 2, 1 vào CE). Đảo ngược CE thu được E = {1, 2, 3, 4, 5, 3, 1}.",
+      "Sai: Tại đỉnh 1, đỉnh kề nhỏ nhất là 2 (không phải 3), nên bước đi đầu tiên phải tới 2; sau khi đảo ngược chu trình không thể bắt đầu bằng 1→3.",
+      "Sai: Tại đỉnh 3 sau khi mở rộng nhánh {4, 5}, đỉnh kề nhỏ nhất là 4 chứ không phải 5, nên đoạn rẽ phải đi 3→4→5→3.",
+      "Sai: Đỉnh đầu tiên chọn từ 1 phải là 2 vì Ke(1)={2, 3} và 2 < 3, không đi 1→3 trước.",
+      "Sai: Kết quả đúng E = {1, 2, 3, 4, 5, 3, 1} đã nằm trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR3014",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3014] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm đường đi Euler E của G bắt đầu tại đỉnh bậc lẻ với số thứ tự\nnhỏ nhất. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3014] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm đường đi Euler E của G bắt đầu tại đỉnh bậc lẻ với số thứ tự nhỏ nhất. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {2, 4, 3, 2, 5, 1, 3}.",
       "E = {2, 3, 1, 5, 2, 4, 3}",
@@ -458,8 +502,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Hai đỉnh bậc lẻ là 2 và 3 nên bắt đầu tại s = 2. Thuật toán ngăn xếp cho đường đi Euler theo thứ tự đỉnh kề nhỏ nhất là E = {2, 3, 1, 5, 2, 4, 3}.",
     "tables": [
       {
         "type": "matrix",
@@ -501,13 +544,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tại đỉnh 2 với Ke(2)={3, 4, 5}, đỉnh kề nhỏ nhất là 3 chứ không phải 4.",
+      "Đúng: Hai đỉnh bậc lẻ là 2 và 3 nên chọn s=2. Thuật toán đi 2→3→1→5→2→4→3 (hết cạnh), lần lượt rút ngăn xếp 3, 4, 2, 5, 1, 3, 2 rồi đảo ngược cho E = {2, 3, 1, 5, 2, 4, 3}.",
+      "Sai: Từ 2 phải ưu tiên chọn đỉnh kề nhỏ nhất là 3, không chọn 5 trước.",
+      "Sai: Sau khi đi 2→3, tại đỉnh 3 có Ke(3)={1, 4} còn lại nên phải chọn đỉnh nhỏ nhất là 1 chứ không phải 4.",
+      "Sai: Đường đi Euler đúng E = {2, 3, 1, 5, 2, 4, 3} đã có trong các phương án."
     ]
   },
   {
-    "id": "TRR3015",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3015] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 4. Các đỉnh xuất\nhiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3015] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 4. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {4, 1, 3, 4, 5, 2, 4}.",
       "E = {4, 2, 5, 4, 1, 3, 4}.",
@@ -516,8 +565,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ s = 4 với Ke(4)={1, 2, 3, 5}, thuật toán đi nhánh nhỏ nhất 4→1→3→4 rồi đi tiếp nhánh còn lại 4→2→5→4; đảo ngược mảng CE thu được E = {4, 1, 3, 4, 2, 5, 4}.",
     "tables": [
       {
         "type": "matrix",
@@ -548,13 +596,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Ở nhánh thứ hai từ đỉnh 4 (còn kề 2 và 5), thuật toán chọn đỉnh nhỏ hơn là 2 trước, không phải 5.",
+      "Sai: Tại bước đầu tiên từ s=4, đỉnh kề nhỏ nhất là 1 chứ không phải 2.",
+      "Đúng: Bắt đầu tại s=4: đi 4→1→3→4→2→5→4 (hết cạnh). Rút ngăn xếp thu được 4, 5, 2, 4, 3, 1, 4 và đảo ngược cho E = {4, 1, 3, 4, 2, 5, 4}.",
+      "Sai: Từ đỉnh 4, đỉnh 1 nhỏ hơn đỉnh 3 nên phải đi 4→1 trước chứ không đi 4→3.",
+      "Sai: Chu trình Euler đúng E = {4, 1, 3, 4, 2, 5, 4} đã được liệt kê."
     ]
   },
   {
-    "id": "TRR3016",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3016] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm đường đi Euler E của G bắt đầu tại đỉnh bậc lẻ với số thứ tự\nnhỏ nhất. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3016] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm đường đi Euler E của G bắt đầu tại đỉnh bậc lẻ với số thứ tự nhỏ nhất. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {3, 2, 5, 3, 4, 1, 5}.",
       "E = {3, 4, 1, 5, 2, 3, 5}.",
@@ -563,8 +617,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Hai đỉnh bậc lẻ là 3 và 5 nên bắt đầu tại s = 3. Thuật toán chọn đỉnh kề nhỏ nhất lần lượt đi 3→2→5→1→4→3→5, cho đường đi Euler E = {3, 2, 5, 1, 4, 3, 5}.",
     "tables": [
       {
         "type": "matrix",
@@ -595,13 +648,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Sau khi tới đỉnh 5 qua 3→2→5, tập kề còn lại của 5 là {1, 3}; đỉnh nhỏ hơn là 1 chứ không phải 3.",
+      "Sai: Từ đỉnh xuất phát s=3 có Ke(3)={2, 4, 5}, phải chọn đỉnh nhỏ nhất là 2 chứ không phải 4.",
+      "Sai: Tại s=3 phải ưu tiên đỉnh kề nhỏ nhất là 2, không chọn 5 trước.",
+      "Đúng: Các đỉnh bậc lẻ là 3 và 5 nên chọn s=3. Lần lượt chọn đỉnh kề nhỏ nhất: 3→2→5→1→4→3→5 (hết cạnh). Đảo ngược thứ tự rút ngăn xếp cho E = {3, 2, 5, 1, 4, 3, 5}.",
+      "Sai: Kết quả đúng E = {3, 2, 5, 1, 4, 3, 5} đã có sẵn trong các phương án."
     ]
   },
   {
-    "id": "TRR3017",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3017] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 5. Các đỉnh xuất\nhiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3017] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 5. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {5, 2, 1, 4, 2, 3, 5}.",
       "E = {5, 2, 4, 1, 2, 3, 5}.",
@@ -610,8 +669,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Bắt đầu tại s = 5, thuật toán ngăn xếp chọn đỉnh kề nhỏ nhất: đi 5→2→1→4→2→3→5, đảo ngược thứ tự rút ngăn xếp thu được E = {5, 2, 1, 4, 2, 3, 5}.",
     "tables": [
       {
         "type": "table",
@@ -625,13 +683,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ s=5 có Ke(5)={2,3} chọn 2; từ 2 chọn 1; từ 1 chọn 4; từ 4 chọn 2; từ 2 còn {3} chọn 3; từ 3 chọn 5 (hết cạnh). Đảo ngược dãy rút ngăn xếp thu được E = {5, 2, 1, 4, 2, 3, 5}.",
+      "Sai: Tại đỉnh 2 (còn kề 1, 3, 4), đỉnh kề nhỏ nhất là 1 chứ không phải 4.",
+      "Sai: Tại s=5 có Ke(5)={2, 3}, phải chọn đỉnh nhỏ nhất là 2 thay vì 3.",
+      "Sai: Ngay bước đầu từ s=5 đã chọn 3 thay vì đỉnh nhỏ nhất là 2.",
+      "Sai: Chu trình Euler đúng E = {5, 2, 1, 4, 2, 3, 5} đã có trong các phương án."
     ]
   },
   {
-    "id": "TRR3018",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3018] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm đường đi Euler E của G bắt đầu tại đỉnh bậc lẻ với số thứ tự\nnhỏ nhất. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3018] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm đường đi Euler E của G bắt đầu tại đỉnh bậc lẻ với số thứ tự nhỏ nhất. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {1, 3, 4, 1, 5, 2, 3}.",
       "E = {1, 3, 2, 5, 1, 4, 3}.",
@@ -640,8 +704,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Hai đỉnh bậc lẻ là 1 và 3 nên bắt đầu tại s = 1. Thuật toán ngăn xếp đi 1→3→2→5→1→4→3, cho đường đi Euler E = {1, 3, 2, 5, 1, 4, 3}.",
     "tables": [
       {
         "type": "table",
@@ -655,10 +718,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Sau khi đi 1→3, tập kề còn lại của 3 là {2, 4} nên phải chọn đỉnh nhỏ hơn là 2, không chọn 4 trước.",
+      "Đúng: Hai đỉnh bậc lẻ là 1 và 3 nên bắt đầu tại s=1. Chọn đỉnh kề nhỏ nhất liên tiếp: 1→3→2→5→1→4→3 (hết cạnh). Đảo ngược thứ tự rút ngăn xếp thu được E = {1, 3, 2, 5, 1, 4, 3}.",
+      "Sai: Tại s=1 với Ke(1)={3, 4, 5}, phải chọn đỉnh nhỏ nhất là 3 thay vì 5.",
+      "Sai: Tại s=1 phải chọn đỉnh kề nhỏ nhất là 3 chứ không phải 4.",
+      "Sai: Đường đi Euler đúng E = {1, 3, 2, 5, 1, 4, 3} đã xuất hiện."
     ]
   },
   {
-    "id": "TRR3019",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3019] Cho đồ thị có hướng G = (V, E). Điều kiện cần và đủ để G là đồ thị Euler:",
@@ -670,14 +739,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đồ thị có hướng G là đồ thị Euler khi và chỉ khi G liên thông yếu và mọi đỉnh v đều có bán bậc ra bằng bán bậc vào (deg⁺(v) = deg⁻(v)).",
+    "optionExplanations": [
+      "Đúng: Theo định lý Euler cho đồ thị có hướng, chỉ cần G liên thông yếu và mọi đỉnh có deg⁺(v) = deg⁻(v) thì G tự động liên thông mạnh và tồn tại chu trình Euler.",
+      "Sai: Yêu cầu 'liên thông mạnh' là điều kiện mạnh hơn mức cần thiết trong phát biểu chuẩn (vì liên thông yếu kết hợp deg⁺(v) = deg⁻(v) mọi đỉnh đã kéo theo liên thông mạnh).",
+      "Sai: Bán bậc vào và bán bậc ra là số chẵn nhưng khác nhau (ví dụ deg⁺=2, deg⁻=4) vẫn không tạo được chu trình Euler.",
+      "Sai: Điều kiện đúng là deg⁺(v) = deg⁻(v) với mọi đỉnh, không phải cả hai bán bậc đều chẵn.",
+      "Sai: Điều kiện cần và đủ chuẩn xác đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR3020",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3020] Cho đồ thị có hướng G = (V, E). Điều kiện cần và đủ để G là đồ thị nửa Euler\nnhưng không phải là Euler:",
+    "question": "[TRR3020] Cho đồ thị có hướng G = (V, E). Điều kiện cần và đủ để G là đồ thị nửa Euler nhưng không phải là Euler:",
     "options": [
       "G liên thông yếu và có hai đỉnh với bán bậc vào và bán bậc ra khác nhau.",
       "G liên thông yếu và có hai đỉnh với bán bậc vào và bán bậc ra chênh lệch nhau 1.",
@@ -686,11 +760,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đồ thị có hướng G là nửa Euler nhưng không phải Euler khi và chỉ khi G liên thông yếu, có đúng một đỉnh u với deg⁺(u) - deg⁻(u) = 1, một đỉnh v với deg⁻(v) - deg⁺(v) = 1, và mọi đỉnh còn lại có deg⁺ = deg⁻.",
+    "optionExplanations": [
+      "Sai: Nếu hai đỉnh có bán bậc vào và ra khác nhau nhưng độ chênh lệch lớn hơn 1 (ví dụ chênh 2) thì không thể có đường đi Euler.",
+      "Đúng: G liên thông yếu và có đúng hai đỉnh có bán bậc vào và bán bậc ra chênh lệch nhau 1 (một đỉnh thừa 1 cung ra làm đỉnh đầu, một đỉnh thừa 1 cung vào làm đỉnh cuối, các đỉnh khác cân bằng) là điều kiện để G là nửa Euler nhưng không phải Euler.",
+      "Sai: Bán bậc vào và ra là số lẻ không đảm bảo cân bằng cung vào/ra để tồn tại đường đi Euler.",
+      "Sai: Đồ thị nửa Euler có hướng không nhất thiết phải liên thông mạnh (chỉ cần liên thông yếu; ví dụ một đường đi có hướng 1→2→3 liên thông yếu nhưng không liên thông mạnh).",
+      "Sai: Điều kiện cần và đủ đúng đã được nêu trong các phương án."
+    ]
   },
   {
-    "id": "TRR3021",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3021] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -702,8 +781,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề, G liên thông yếu và mọi đỉnh đều có deg⁺ = deg⁻ (đỉnh 1: 2=2, đỉnh 2: 1=1, đỉnh 3: 1=1, đỉnh 4: 2=2, đỉnh 5: 2=2), nên G là đồ thị Euler.",
     "tables": [
       {
         "type": "matrix",
@@ -745,10 +823,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Tính tổng hàng (deg⁺) và tổng cột (deg⁻) của ma trận kề: (deg⁺, deg⁻) lần lượt là đỉnh 1:(2,2), đỉnh 2:(1,1), đỉnh 3:(1,1), đỉnh 4:(2,2), đỉnh 5:(2,2) và G liên thông yếu, nên G là đồ thị Euler.",
+      "Sai: Mọi đỉnh đều cân bằng bán bậc vào và ra nên G là đồ thị Euler, không phải chỉ nửa Euler.",
+      "Sai: G thỏa mãn đầy đủ điều kiện của đồ thị Euler có hướng.",
+      "Sai: Mọi đồ thị Euler đều có đường đi Euler nên cũng là đồ thị nửa Euler.",
+      "Sai: Khẳng định G là đồ thị Euler là hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR3022",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3022] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -760,8 +844,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề, G liên thông yếu với deg⁺(2)=2, deg⁻(2)=1 (chênh +1), deg⁺(5)=1, deg⁻(5)=2 (chênh -1), các đỉnh 1, 3, 4 đều có deg⁺=deg⁻=1, nên G không phải Euler nhưng là nửa Euler.",
     "tables": [
       {
         "type": "matrix",
@@ -803,10 +886,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: G thỏa mãn điều kiện tồn tại đường đi Euler đi từ đỉnh 2 đến đỉnh 5 nên G là đồ thị nửa Euler.",
+      "Đúng: Tổng hàng (deg⁺) là [1, 2, 1, 1, 1] và tổng cột (deg⁻) là [1, 1, 1, 1, 2]. Vì G liên thông yếu, có deg⁺(2)-deg⁻(2)=1, deg⁻(5)-deg⁺(5)=1 và các đỉnh còn lại cân bằng, nên G không phải Euler nhưng là đồ thị nửa Euler.",
+      "Sai: Đỉnh 2 và đỉnh 5 có bán bậc ra khác bán bậc vào nên G không có chu trình Euler.",
+      "Sai: G có đường đi Euler từ đỉnh 2 tới đỉnh 5 nên vẫn là đồ thị nửa Euler.",
+      "Sai: Kết luận G không phải Euler nhưng là nửa Euler là đúng."
     ]
   },
   {
-    "id": "TRR3023",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3023] Cho đơn đồ thị có hướng G gồm 5 đỉnh và 7 cạnh dưới dạng danh sách cạnh:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -818,8 +907,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ 7 cung (1,2), (2,3), (2,4), (3,1), (3,2), (4,5), (5,3), G liên thông yếu và mọi đỉnh có deg⁺ = deg⁻ (1:1, 2:2, 3:2, 4:1, 5:1), nên G là đồ thị Euler.",
     "tables": [
       {
         "type": "table",
@@ -858,10 +946,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tuy đồ thị Euler cũng có đường đi Euler, nhưng khẳng định chính xác và đầy đủ nhất đặc trưng của đồ thị này là đồ thị Euler.",
+      "Sai: G có chu trình Euler nên chắc chắn cũng là đồ thị nửa Euler.",
+      "Đúng: Đếm cung ra/vào từ danh sách 7 cạnh có hướng: đỉnh 1:(1,1), đỉnh 2:(2,2), đỉnh 3:(2,2), đỉnh 4:(1,1), đỉnh 5:(1,1) và G liên thông yếu, nên G là đồ thị Euler.",
+      "Sai: Mọi đỉnh đều có deg⁺ = deg⁻ và đồ thị liên thông yếu nên G là đồ thị Euler.",
+      "Sai: Khẳng định G là đồ thị Euler là đúng."
     ]
   },
   {
-    "id": "TRR3024",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3024] Cho đơn đồ thị có hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -873,8 +967,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ 6 cung (1,4), (2,1), (3,5), (4,3), (4,5), (5,2), G liên thông yếu với deg⁺(4)=2, deg⁻(4)=1 và deg⁺(5)=1, deg⁻(5)=2, các đỉnh 1, 2, 3 đều có deg⁺=deg⁻=1, nên G là đồ thị nửa Euler nhưng không phải Euler.",
     "tables": [
       {
         "type": "matrix",
@@ -905,10 +998,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Khi bỏ hướng các cung, G liên thông hoàn toàn (5→2→1→4→3→5), nên G liên thông yếu.",
+      "Sai: Tuy đúng là G không phải Euler, nhưng phương án này thiếu kết luận G là đồ thị nửa Euler.",
+      "Sai: Đỉnh 4 có deg⁺=2 ≠ deg⁻=1 và đỉnh 5 có deg⁺=1 ≠ deg⁻=2 nên G không thể là đồ thị Euler.",
+      "Đúng: G liên thông yếu, có đúng hai đỉnh chênh lệch bán bậc bằng 1 là đỉnh 4 (deg⁺=2, deg⁻=1) và đỉnh 5 (deg⁺=1, deg⁻=2), còn các đỉnh 1, 2, 3 đều có deg⁺=deg⁻=1, nên G không phải Euler nhưng là đồ thị nửa Euler.",
+      "Sai: Phương án kết luận G không phải Euler nhưng là đồ thị nửa Euler là chính xác."
     ]
   },
   {
-    "id": "TRR3025",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3025] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -920,8 +1019,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách kề có hướng, G liên thông yếu và mọi đỉnh có deg⁺ = deg⁻ (đỉnh 1: 1=1, đỉnh 2: 2=2, đỉnh 3: 2=2, đỉnh 4: 2=2, đỉnh 5: 2=2), nên G là đồ thị Euler.",
     "tables": [
       {
         "type": "table",
@@ -935,10 +1033,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ danh sách kề, số cung ra và số cung vào của từng đỉnh đều bằng nhau: đỉnh 1:(1,1), đỉnh 2:(2,2), đỉnh 3:(2,2), đỉnh 4:(2,2), đỉnh 5:(2,2), đồng thời G liên thông yếu, nên G là đồ thị Euler.",
+      "Sai: G thỏa mãn trọn vẹn điều kiện cần và đủ của đồ thị Euler có hướng.",
+      "Sai: Không có đỉnh nào lệch bán bậc nên G là đồ thị Euler chứ không chỉ nửa Euler.",
+      "Sai: Mọi đồ thị Euler đều là đồ thị nửa Euler.",
+      "Sai: Khẳng định G là đồ thị Euler đã đúng."
     ]
   },
   {
-    "id": "TRR3026",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3026] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -950,8 +1054,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách kề có hướng, G liên thông yếu với deg⁺(3)=2, deg⁻(3)=1 và deg⁺(4)=1, deg⁻(4)=2, các đỉnh 1, 2, 5 đều có deg⁺=deg⁻, nên G không phải Euler nhưng là nửa Euler.",
     "tables": [
       {
         "type": "table",
@@ -965,10 +1068,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Bỏ hướng các cung ta có chuỗi 1-5-3-2-5-4-1 liên thông toàn bộ 5 đỉnh, nên G liên thông yếu.",
+      "Đúng: Tính (deg⁺, deg⁻) cho từng đỉnh: 1:(1,1), 2:(1,1), 3:(2,1), 4:(1,2), 5:(2,2). G liên thông yếu và chỉ có đỉnh 3 (thừa 1 cung ra) cùng đỉnh 4 (thừa 1 cung vào), nên G không phải Euler nhưng là nửa Euler.",
+      "Sai: Đỉnh 3 và đỉnh 4 có bán bậc ra khác bán bậc vào nên G không có chu trình Euler.",
+      "Sai: G có đường đi Euler từ đỉnh 3 đến đỉnh 4 nên là đồ thị nửa Euler.",
+      "Sai: Kết luận G không phải Euler nhưng là nửa Euler là chính xác."
     ]
   },
   {
-    "id": "TRR3027",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3027] Xét thuật toán được mô tả dưới đây:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -980,22 +1089,17 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Euler(s){ Stack = ∅; Queue = ∅; <Đưa đỉnh s vào Stack>; While (Stack ≠ ∅){ <Lấy x là đỉnh đầu của Stack>; if (Ke(x) ≠ ∅){ <Lấy y là đỉnh đầu tiên của Ke(x)>; <Đưa đỉnh y vào Stack>;",
-            "Ke(x) = Ke(x)\\{y}; } else{ <Loại bỏ đỉnh x khỏi Stack>; <Đưa đỉnh y vào Queue>; } } Return (<Các đỉnh của Queue theo thứ tự ngược lại>); }"
-          ]
-        ]
-      }
+    "explanation": "Thuật toán chỉ xóa cung một chiều Ke(x) = Ke(x)\\{y} (không xóa x khỏi Ke(y)), nên dùng để tìm chu trình hoặc đường đi Euler bắt đầu tại s của đồ thị có hướng.",
+    "code": "Euler(s) {\n  Stack = ∅; Queue = ∅;\n  <Đưa đỉnh s vào Stack>;\n  While (Stack ≠ ∅) {\n    <Lấy x là đỉnh đầu của Stack>;\n    if (Ke(x) ≠ ∅) {\n      <Lấy y là đỉnh đầu tiên của Ke(x)>;\n      <Đưa đỉnh y vào Stack>;\n      Ke(x) = Ke(x)\\{y};\n    } else {\n      <Loại bỏ đỉnh x khỏi Stack>;\n      <Đưa đỉnh y vào Queue>;\n    }\n  }\n  Return (<Các đỉnh của Queue theo thứ tự ngược lại>);\n}",
+    "optionExplanations": [
+      "Sai: Khi s là đỉnh có deg⁺(s) - deg⁻(s) = 1 của đồ thị nửa Euler có hướng, thuật toán tìm được đường đi Euler chứ không chỉ chu trình Euler.",
+      "Sai: Nếu đồ thị có hướng là Euler, thuật toán tìm được chu trình Euler bắt đầu và kết thúc tại s.",
+      "Đúng: Thao tác xóa cung một chiều Ke(x) = Ke(x)\\{y} giữ nguyên cung ngược (y, x) nếu có, phù hợp đúng cho bài toán tìm chu trình hoặc đường đi Euler bắt đầu tại s của đồ thị có hướng.",
+      "Sai: Phát biểu này chưa chỉ rõ phạm vi áp dụng là đồ thị có hướng (nếu áp dụng cho đồ thị vô hướng sẽ bị duyệt lặp cạnh theo chiều ngược lại).",
+      "Sai: Phương án nêu đúng phạm vi đồ thị có hướng đã có mặt."
     ]
   },
   {
-    "id": "TRR3028",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3028] Xét hàm trên C/C++ biểu diễn thuật toán tìm chu trình/đường đi Euler:\nCác câu lệnh còn thiếu ở vị trí dấu ba chấm là:",
@@ -1007,34 +1111,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "void ceu(int a[][], int n, int u) { int top =0, v; k= 0; top++; s[top]= u; while (top > 0) { int v= s[top]; int ok= 1; for (int x= 1; x<= n; x++) if (a[v][x] ==1){",
-            "if (ok == 1) { k++; ce[k]= v; top--; } } for (v = k; v> 0; v--) cout << ce[v] << “ “;"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "… break; }",
-            "}"
-          ]
-        ]
-      }
+    "explanation": "Khi gặp cung có hướng (v, x) với a[v][x] == 1, cần đẩy x vào ngăn xếp (top++; s[top]=x;), đánh dấu đã tìm thấy cung đi tiếp (ok=0;) và xóa cung một chiều (a[v][x]=0;) trước khi break.",
+    "code": "void ceu(int a[][], int n, int u) {\n  int top = 0, v, k = 0;\n  top++; s[top] = u;\n  while (top > 0) {\n    int v = s[top]; int ok = 1;\n    for (int x = 1; x <= n; x++)\n      if (a[v][x] == 1) {\n        …\n        break;\n      }\n    if (ok == 1) {\n      k++; ce[k] = v;\n      top--;\n    }\n  }\n  for (v = k; v > 0; v--)\n    cout << ce[v] << \" \";\n}",
+    "optionExplanations": [
+      "Sai: Thiếu gán ok = 0 (khiến đỉnh v bị rút nhầm ngay sau vòng for) và thiếu xóa cung a[v][x] = 0 (gây lặp vô hạn).",
+      "Sai: Thiếu tăng chỉ số ngăn xếp top++ (làm ghi đè đỉnh v hiện tại) và thiếu xóa cung a[v][x] = 0.",
+      "Sai: Thiếu gán ok = 0, dẫn đến khối if (ok == 1) vẫn thực thi và rút nhầm phần tử mới đẩy trên đỉnh ngăn xếp.",
+      "Đúng: Cần đủ 4 thao tác: tăng đỉnh ngăn xếp (top++), đẩy x vào ngăn xếp (s[top]=x), đánh dấu đỉnh v còn cung ra (ok=0) và xóa cung có hướng đã đi (a[v][x]=0) trước lệnh break.",
+      "Sai: Chuỗi lệnh đầy đủ top++; s[top]= x; ok= 0; a[v][x]= 0; đã chính xác."
     ]
   },
   {
-    "id": "TRR3029",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3029] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 1. Các đỉnh xuất\nhiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3029] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 1. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {1, 4, 2, 1, 5, 3, 4, 5, 1}.",
       "E = {1, 4, 5, 3, 4, 2, 1, 5, 1}.",
@@ -1043,8 +1133,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy thuật toán ngăn xếp trên đồ thị có hướng từ s = 1 (chọn đỉnh kề nhỏ nhất): đi 1→4→2→1→5→3→4→5→1, đảo ngược thứ tự rút ngăn xếp thu được E = {1, 4, 2, 1, 5, 3, 4, 5, 1}.",
     "tables": [
       {
         "type": "matrix",
@@ -1086,13 +1175,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ s=1 chọn cung ra tới đỉnh nhỏ nhất: 1→4→2→1→5→3→4→5→1 (hết cung). Đảo ngược thứ tự rút khỏi ngăn xếp thu được E = {1, 4, 2, 1, 5, 3, 4, 5, 1}.",
+      "Sai: Tại bước đầu ở đỉnh 4 có cung ra tới 2 và 5, phải chọn đỉnh nhỏ hơn là 2 thay vì 5.",
+      "Sai: Tại s=1 có cung ra tới 4 và 5, phải chọn đỉnh nhỏ hơn là 4 trước chứ không chọn 5.",
+      "Sai: Tại s=1 phải ưu tiên cung (1, 4) trước (1, 5), hơn nữa đoạn 1→5→1 không tuân theo thứ tự duyệt đỉnh nhỏ nhất ở 5 (kề 1 và 3).",
+      "Sai: Chu trình Euler đúng E = {1, 4, 2, 1, 5, 3, 4, 5, 1} đã được nêu."
     ]
   },
   {
-    "id": "TRR3030",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3030] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm đường đi Euler E của G. Các đỉnh xuất hiện trong E theo thứ\ntự khi thực hiện thuật toán là:",
+    "question": "[TRR3030] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán tìm đường đi Euler E của G. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {2, 4, 1, 5, 2, 3, 5}.",
       "E = {2, 3, 5, 2, 4, 1, 5}",
@@ -1101,8 +1196,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đỉnh bắt đầu đường đi Euler là s = 2 (vì deg⁺(2)-deg⁻(2)=1). Chạy thuật toán ngăn xếp ưu tiên đỉnh kề nhỏ nhất đi 2→3→5→2→4→1→5, cho E = {2, 3, 5, 2, 4, 1, 5}.",
     "tables": [
       {
         "type": "matrix",
@@ -1149,13 +1243,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tại đỉnh xuất phát s=2 có cung ra tới 3 và 4, thuật toán chọn đỉnh nhỏ hơn là 3 trước thay vì 4.",
+      "Đúng: Đỉnh 2 có deg⁺(2)=2, deg⁻(2)=1 nên xuất phát tại s=2. Lần lượt chọn đỉnh kề nhỏ nhất: 2→3→5→2→4→1→5 (hết cung), đảo ngược thứ tự rút ngăn xếp cho E = {2, 3, 5, 2, 4, 1, 5}.",
+      "Sai: Đỉnh 1 có deg⁺=deg⁻=1 nên không thể là đỉnh bắt đầu đường đi Euler; ngoài ra cũng không có cung (5, 4).",
+      "Sai: Đỉnh 5 có deg⁻(5)=2 > deg⁺(5)=1 là đỉnh kết thúc đường đi Euler, không phải đỉnh bắt đầu.",
+      "Sai: Đường đi Euler đúng E = {2, 3, 5, 2, 4, 1, 5} đã có trong các phương án."
     ]
   },
   {
-    "id": "TRR3031",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3031] Cho đơn đồ thị có hướng G gồm 5 đỉnh và 7 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 3. Các đỉnh xuất\nhiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3031] Cho đơn đồ thị có hướng G gồm 5 đỉnh và 7 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 3. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {3, 2, 3, 1, 2, 4, 5, 3}.",
       "E = {3, 1, 2, 4, 5, 3, 2, 3}.",
@@ -1164,8 +1264,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ s = 3 với Ke(3)={1, 2}, thuật toán ngăn xếp đi 3→1→2→3→2→4→5→3; đảo ngược thứ tự rút ngăn xếp thu được chu trình Euler E = {3, 1, 2, 3, 2, 4, 5, 3}.",
     "tables": [
       {
         "type": "table",
@@ -1204,13 +1303,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tại s=3 có cung ra tới 1 và 2, phải ưu tiên đỉnh nhỏ hơn là 1 trước chứ không đi tới 2.",
+      "Sai: Sau khi đi 3→1→2, tại đỉnh 2 có cung ra tới 3 và 4 nên phải chọn đỉnh nhỏ hơn là 3 trước thay vì 4.",
+      "Đúng: Xuất phát tại s=3, luôn chọn đỉnh kề nhỏ nhất chưa xóa cung: 3→1→2→3→2→4→5→3 (hết cung). Đảo ngược thứ tự rút ngăn xếp thu được E = {3, 1, 2, 3, 2, 4, 5, 3}.",
+      "Sai: Ngay bước đầu từ s=3 phải chọn cung (3, 1) vì 1 < 2.",
+      "Sai: Chu trình Euler đúng đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR3032",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3032] Cho đơn đồ thị có hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm đường đi Euler E của G. Các đỉnh xuất hiện trong E theo thứ\ntự khi thực hiện thuật toán là:",
+    "question": "[TRR3032] Cho đơn đồ thị có hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán tìm đường đi Euler E của G. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {4, 5, 2, 1, 4, 3, 5}.",
       "E = {5, 2, 1, 4, 3, 5, 4}.",
@@ -1219,8 +1324,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đỉnh bắt đầu đường đi Euler là s = 4 (deg⁺(4)=2, deg⁻(4)=1). Chạy thuật toán ngăn xếp theo đỉnh kề nhỏ nhất đi 4→3→5→2→1→4→5, cho E = {4, 3, 5, 2, 1, 4, 5}.",
     "tables": [
       {
         "type": "matrix",
@@ -1251,13 +1355,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tại s=4 có cung ra tới 3 và 5, phải chọn đỉnh nhỏ hơn là 3 trước thay vì 5.",
+      "Sai: Đỉnh 5 có deg⁻(5)=2 > deg⁺(5)=1 là đỉnh kết thúc đường đi Euler, không thể là đỉnh bắt đầu.",
+      "Sai: Không thể bắt đầu tại đỉnh 5 và đồ thị không có cung (3, 4).",
+      "Đúng: Vì deg⁺(4)-deg⁻(4)=1 và deg⁻(5)-deg⁺(5)=1 nên xuất phát tại s=4. Chọn cung ra tới đỉnh nhỏ nhất: 4→3→5→2→1→4→5 (hết cung), thu được E = {4, 3, 5, 2, 1, 4, 5}.",
+      "Sai: Đường đi Euler đúng E = {4, 3, 5, 2, 1, 4, 5} đã được nêu."
     ]
   },
   {
-    "id": "TRR3033",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3033] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 5. Các đỉnh xuất\nhiện trong E theo thứ tự khi thực hiện thuật toán là:",
+    "question": "[TRR3033] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm chu trình Euler E của G bắt đầu tại đỉnh s = 5. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {5, 1, 3, 2, 4, 2, 5, 3, 4, 5}.",
       "E = {5, 1, 3, 4, 2, 5, 3, 2, 4, 5}.",
@@ -1266,8 +1376,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Danh sách kề không đối xứng (thực chất là đồ thị có hướng với 9 cung), chạy thuật toán ngăn xếp từ s = 5 xóa cung một chiều theo đỉnh kề nhỏ nhất thu được chu trình Euler E = {5, 1, 3, 2, 4, 2, 5, 3, 4, 5}.",
     "tables": [
       {
         "type": "table",
@@ -1281,13 +1390,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Tuy đề ghi nhầm 'vô hướng', danh sách kề không đối xứng nên thực tế là đồ thị có hướng. Bắt đầu từ s=5 luôn chọn đỉnh kề nhỏ nhất: 5→1→3→2→4→2→5→3→4→5 (hết 9 cung), đảo ngược thứ tự rút ngăn xếp thu được E = {5, 1, 3, 2, 4, 2, 5, 3, 4, 5}.",
+      "Sai: Tại đỉnh 3 (sau 5→1→3), tập kề Ke(3)={2, 4} nên phải chọn đỉnh nhỏ hơn là 2 trước thay vì 4.",
+      "Sai: Tại s=5 có Ke(5)={1, 3}, phải chọn đỉnh nhỏ nhất là 1 trước chứ không chọn 3.",
+      "Sai: Tại s=5 phải đi tới 1 trước (vì 1 < 3), không đi 5→3 trước.",
+      "Sai: Chu trình Euler đúng E = {5, 1, 3, 2, 4, 2, 5, 3, 4, 5} đã có trong các phương án."
     ]
   },
   {
-    "id": "TRR3034",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3034] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm đường đi Euler E của G. Các đỉnh xuất hiện trong E theo thứ\ntự khi thực hiện thuật toán là:",
+    "question": "[TRR3034] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán tìm đường đi Euler E của G. Các đỉnh xuất hiện trong E theo thứ tự khi thực hiện thuật toán là:",
     "options": [
       "E = {3, 4, 1, 5, 3, 2, 5, 4}.",
       "E = {3, 2, 5, 3, 4, 1, 5, 4}.",
@@ -1296,8 +1411,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đỉnh bắt đầu đường đi Euler là s = 3 (vì deg⁺(3)=2, deg⁻(3)=1). Thuật toán ngăn xếp ưu tiên đỉnh kề nhỏ nhất đi 3→2→5→3→4→1→5→4, thu được E = {3, 2, 5, 3, 4, 1, 5, 4}.",
     "tables": [
       {
         "type": "table",
@@ -1311,10 +1425,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tại s=3 có Ke(3)={2, 4}, phải ưu tiên đỉnh nhỏ hơn là 2 trước thay vì 4.",
+      "Đúng: Đỉnh 3 có deg⁺(3)-deg⁻(3)=1 và đỉnh 4 có deg⁻(4)-deg⁺(4)=1 nên xuất phát tại s=3. Lần lượt chọn đỉnh kề nhỏ nhất: 3→2→5→3→4→1→5→4 (hết 7 cung), cho E = {3, 2, 5, 3, 4, 1, 5, 4}.",
+      "Sai: Đỉnh 4 có deg⁻ > deg⁺ là đỉnh kết thúc đường đi Euler, không phải đỉnh bắt đầu.",
+      "Sai: Đỉnh 5 có deg⁺(5) = deg⁻(5) = 2 nên không thể là đỉnh bắt đầu đường đi Euler.",
+      "Sai: Đường đi Euler đúng E = {3, 2, 5, 3, 4, 1, 5, 4} đã có trong các phương án."
     ]
   },
   {
-    "id": "TRR3035",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3035] Cho đồ thị G = (V, E) gồm n đỉnh. Hãy chọn phương án đúng:",
@@ -1326,11 +1446,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Chu trình Hamilton của đồ thị G là chu trình bắt đầu tại một đỉnh v, đi qua tất cả các đỉnh còn lại mỗi đỉnh đúng một lần rồi quay trở về v.",
+    "optionExplanations": [
+      "Đúng: Theo định nghĩa, chu trình đi qua mọi đỉnh của G mỗi đỉnh đúng một lần (riêng đỉnh đầu và đỉnh cuối trùng nhau tại v) là chu trình Hamilton.",
+      "Sai: Đi qua mỗi đỉnh không quá 1 lần chỉ là chu trình sơ cấp, không bắt buộc phải đi qua tất cả n đỉnh của G.",
+      "Sai: Đi qua mỗi cạnh không quá 1 lần là chu trình đơn, không phải định nghĩa của chu trình Hamilton.",
+      "Sai: Một chu trình gồm n cạnh có thể lặp lại đỉnh và bỏ sót đỉnh khác nên không chắc là chu trình Hamilton.",
+      "Sai: Định nghĩa đúng của chu trình Hamilton đã xuất hiện."
+    ]
   },
   {
-    "id": "TRR3036",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3036] Cho đồ thị G = (V, E) gồm n đỉnh. Hãy chọn phương án đúng:",
@@ -1342,14 +1467,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đường đi Hamilton của đồ thị G gồm n đỉnh là đường đi qua tất cả n đỉnh, mỗi đỉnh đúng một lần.",
+    "optionExplanations": [
+      "Sai: Đường đi qua n đỉnh mỗi đỉnh đúng một lần chỉ có đúng n - 1 cạnh, không phải n cạnh.",
+      "Đúng: Đường đi Hamilton đi qua toàn bộ n đỉnh của đồ thị, mỗi đỉnh xuất hiện đúng một lần.",
+      "Sai: Đi qua mỗi đỉnh không quá 1 lần là đường đi sơ cấp, chưa yêu cầu phải đi qua hết tất cả n đỉnh.",
+      "Sai: Đường đi đơn chỉ yêu cầu không lặp cạnh, không đảm bảo đi qua tất cả các đỉnh mỗi đỉnh một lần.",
+      "Sai: Định nghĩa đúng của đường đi Hamilton đã có trong các phương án."
+    ]
   },
   {
-    "id": "TRR3037",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3037] Cho đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G\nlà đồ thị Hamilton:",
+    "question": "[TRR3037] Cho đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G là đồ thị Hamilton:",
     "options": [
       "G không chứa đỉnh bậc lẻ.",
       "G liên thông và có m = n cạnh.",
@@ -1358,14 +1488,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Hiện chưa có tiêu chuẩn (điều kiện cần và đủ) đơn giản nào để nhận biết đồ thị Hamilton (bài toán quyết định là NP-đầy đủ; chỉ có các điều kiện đủ như Dirac, Ore), nên mọi điều kiện nêu ra đều sai.",
+    "optionExplanations": [
+      "Sai: Không chứa đỉnh bậc lẻ là điều kiện liên quan đến đồ thị Euler, không phải điều kiện cần và đủ cho đồ thị Hamilton (ví dụ hai tam giác chung 1 đỉnh có mọi đỉnh bậc chẵn nhưng không là đồ thị Hamilton).",
+      "Sai: Liên thông và m = n cạnh không đảm bảo có chu trình Hamilton (ví dụ một tam giác gắn thêm hai cạnh treo).",
+      "Sai: Liên thông và mọi đỉnh bậc chẵn là điều kiện cần và đủ của đồ thị Euler, không phải đồ thị Hamilton.",
+      "Sai: Nếu đồ thị có từ hai thành phần liên thông trở lên thì không thể có một chu trình Hamilton duy nhất đi qua tất cả các đỉnh.",
+      "Đúng: Bài toán xác định đồ thị Hamilton không có điều kiện cần và đủ đơn giản như đồ thị Euler (chỉ có các điều kiện đủ như định lý Dirac, Ore), nên cả bốn phát biểu kia đều sai."
+    ]
   },
   {
-    "id": "TRR3038",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3038] Cho đồ thị có hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G\nlà đồ thị nửa Hamilton:",
+    "question": "[TRR3038] Cho đồ thị có hướng G = (V, E) gồm n đỉnh và m cạnh. Điều kiện cần và đủ để G là đồ thị nửa Hamilton:",
     "options": [
       "G liên thông yếu và mọi đỉnh của nó đều có các bán bậc lẻ.",
       "G liên thông yếu và có m = n-1 cạnh.",
@@ -1374,11 +1509,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Tương tự đồ thị Hamilton, hiện không có điều kiện cần và đủ đơn giản để xác định sự tồn tại của đường đi Hamilton trong đồ thị có hướng.",
+    "optionExplanations": [
+      "Sai: Tính chẵn lẻ của bán bậc không phải điều kiện quyết định sự tồn tại của đường đi Hamilton.",
+      "Sai: Liên thông yếu với m = n - 1 cung có thể là cây có hướng phân nhánh (ví dụ một đỉnh có 2 cung ra), không có đường đi Hamilton.",
+      "Sai: Chỉ một thành phần liên thông mạnh là đồ thị Hamilton không đảm bảo có đường đi qua các đỉnh thuộc thành phần khác.",
+      "Đúng: Chưa có điều kiện cần và đủ tổng quát, dễ kiểm tra nào để kết luận một đồ thị có hướng là đồ thị nửa Hamilton (bài toán thuộc lớp NP-đầy đủ).",
+      "Sai: Khẳng định không có điều kiện cần và đủ là phát biểu chính xác."
+    ]
   },
   {
-    "id": "TRR3039",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3039] Xét thuật toán được mô tả dưới đây:\nHãy chọn phương án đúng trong các phương án sau:",
@@ -1390,25 +1530,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Hamilton(k){ for v∈ Ke(x[k-1]){ if (k= n+1) { if (v= x[1]) GhiNhan(x[1], …, x[n]); } else if (vs[v]= 0) { x[k]= v; vs[v]= 1; Hamilton(k+1); vs[v]= 0; } } }",
-            "LietKeHamilton(s){ for (v ∈ G) vs[v]= 0; x[1]= s; vs[s]= 1; Hamilton(2); }"
-          ]
-        ]
-      }
+    "explanation": "Hàm đệ quy quay lui Hamilton(k) thử mọi đỉnh kề chưa thăm và hoàn trả trạng thái vs[v]=0 sau mỗi nhánh, nên liệt kê được tất cả các chu trình Hamilton bắt đầu tại đỉnh s của đồ thị.",
+    "code": "Hamilton(k) {\n  for v ∈ Ke(x[k-1]) {\n    if (k = n+1) {\n      if (v = x[1])\n        GhiNhan(x[1], …, x[n]);\n    } else if (vs[v] = 0) {\n      x[k] = v; vs[v] = 1;\n      Hamilton(k+1);\n      vs[v] = 0;\n    }\n  }\n}\n\nLietKeHamilton(s) {\n  for (v ∈ G)\n    vs[v] = 0;\n  x[1] = s;\n  vs[s] = 1;\n  Hamilton(2);\n}",
+    "optionExplanations": [
+      "Sai: Sau khi gọi GhiNhan(...) tìm thấy một chu trình, thuật toán không dừng mà tiếp tục quay lui (vs[v]=0) để tìm mọi chu trình còn lại.",
+      "Sai: Điều kiện if (k = n+1) kiểm tra v = x[1] để khép kín chu trình Hamilton, không phải chỉ tìm đường đi Hamilton.",
+      "Đúng: Nhờ cơ chế quay lui hoàn trả vs[v]=0 và kiểm tra cạnh nối về đỉnh xuất phát x[1] khi k = n+1, thuật toán liệt kê được tất cả các chu trình Hamilton bắt đầu tại s (áp dụng được cho cả đồ thị vô hướng và có hướng thông qua tập kề Ke).",
+      "Sai: Thuật toán tìm chu trình Hamilton (có cạnh từ x[n] về x[1]) và dùng chung tập kề Ke nên không giới hạn ở đường đi Hamilton của đồ thị có hướng.",
+      "Sai: Khẳng định thuật toán tìm tất cả chu trình Hamilton bắt đầu tại s là đúng."
     ]
   },
   {
-    "id": "TRR3040",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3040] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s =\n1. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
+    "question": "[TRR3040] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s = 1. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
     "options": [
       "H = {1, 2, 3, 5, 4}.",
       "H = {1, 2, 5, 3, 4}.",
@@ -1417,8 +1552,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Quay lui từ s = 1 chọn đỉnh kề chưa thăm theo thứ tự tăng dần: 1→2→3→5→4 và có cạnh (4, 1) khép kín chu trình, nên chu trình Hamilton đầu tiên là H = {1, 2, 3, 5, 4}.",
     "tables": [
       {
         "type": "matrix",
@@ -1460,13 +1594,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ s=1 chọn đỉnh kề nhỏ nhất là 2; từ 2 chọn 3; từ 3 có thể chọn 4 (nhưng 4→5 không quay về 1 được vì không có cạnh (5,1)) nên quay lui tại 3 chọn 5; từ 5 chọn 4; cuối cùng có cạnh (4,1). Chu trình đầu tiên là H = {1, 2, 3, 5, 4}.",
+      "Sai: Tại đỉnh 2 có các đỉnh kề chưa thăm là 3 và 5; thuật toán thử nhánh 3 trước và đã tìm được chu trình {1, 2, 3, 5, 4} trước nhánh 2→5.",
+      "Sai: Tại đỉnh xuất phát s=1, đỉnh kề nhỏ nhất là 2 nên toàn bộ nhánh bắt đầu bằng 1→2 được duyệt trước nhánh 1→4.",
+      "Sai: Nhánh bắt đầu bằng 1→4 được duyệt sau nhánh 1→2 nên đây là chu trình được liệt kê cuối cùng.",
+      "Sai: Chu trình Hamilton đầu tiên H = {1, 2, 3, 5, 4} đã có trong các phương án."
     ]
   },
   {
-    "id": "TRR3041",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3041] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s =\n2. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
+    "question": "[TRR3041] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s = 2. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
     "options": [
       "H = {2, 5, 4, 1, 3}.",
       "H = {2, 5, 1, 4, 3}.",
@@ -1475,8 +1615,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Quay lui từ s = 2 theo thứ tự đỉnh kề tăng dần cho chu trình Hamilton đầu tiên H = {2, 5, 1, 4, 3} (với các cung có hướng 5→1, 1→4, 4→3, 3→2 đều có trong ma trận; riêng hàng 2 trong bảng đề có sự lệch vị trí số 1 giữa cột 1 và cột 5).",
     "tables": [
       {
         "type": "matrix",
@@ -1518,13 +1657,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tại đỉnh 5 có cung tới 1 và 4, thuật toán quay lui ưu tiên đỉnh nhỏ hơn là 1 trước nên nhánh 5→1 được duyệt trước 5→4.",
+      "Đúng: Theo thứ tự duyệt tăng dần từ đỉnh 2 qua 5: tại 5 ưu tiên 1 (trước 4), tại 1 chọn 4 (vì nhánh 1→3→2 bỏ sót 4), tại 4 chọn 3 và từ 3 có cung (3,2) về đỉnh xuất phát, tạo chu trình đầu tiên H = {2, 5, 1, 4, 3} (lưu ý: các cung 5→1→4→3→2 đều có trong ma trận, còn hàng 2 trong bảng đề gốc bị lệch số 1 từ cột 5 sang cột 1).",
+      "Sai: Không tồn tại cung (2, 3) lẫn cung (4, 5) trong ma trận kề nên không tạo thành chu trình hợp lệ.",
+      "Sai: Không tồn tại cung (3, 4) cũng như cung (4, 2) trong ma trận kề nên dãy này không phải chu trình Hamilton.",
+      "Sai: Chu trình Hamilton đầu tiên theo đáp án của bài toán là H = {2, 5, 1, 4, 3}."
     ]
   },
   {
-    "id": "TRR3042",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3042] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s =\n3. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
+    "question": "[TRR3042] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s = 3. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
     "options": [
       "H = {3, 1, 4, 5, 2}.",
       "H = {3, 2, 5, 4, 1}.",
@@ -1533,8 +1678,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ s = 3 với Ke(3)={1, 2}, quay lui thử đỉnh nhỏ nhất là 1: đi 3→1→5→4→2 (vì 5→2→4 không về được 3), có cạnh (2, 3) khép kín nên chu trình đầu tiên là H = {3, 1, 5, 4, 2}.",
     "tables": [
       {
         "type": "matrix",
@@ -1565,10 +1709,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không có cạnh nối giữa đỉnh 1 và đỉnh 4 trong danh sách cạnh nên bước 1→4 không hợp lệ.",
+      "Sai: Tại s=3, nhánh 3→1 được duyệt trước nhánh 3→2; ngoài ra cũng không có cạnh (4, 1).",
+      "Đúng: Từ s=3 ưu tiên đỉnh nhỏ hơn là 1; từ 1 chỉ đi tiếp được 5; từ 5 thử 2→4 nhưng không có cạnh (4,3) nên quay lui chọn 4→2; có cạnh (2,3) khép kín. Chu trình Hamilton đầu tiên là H = {3, 1, 5, 4, 2}.",
+      "Sai: Tuy {3, 2, 4, 5, 1} là một chu trình Hamilton hợp lệ của G, nhưng nó thuộc nhánh 3→2 nên được liệt kê sau chu trình {3, 1, 5, 4, 2}.",
+      "Sai: Chu trình Hamilton đầu tiên H = {3, 1, 5, 4, 2} đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR3043",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3043] Cho đơn đồ thị có hướng G gồm 5 đỉnh và 9 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton của G bắt đầu tại đỉnh s = 4.\nHãy chọn phương án đúng trong các phương án sau:",
@@ -1580,8 +1730,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách 9 cung có hướng, đỉnh 4 không có bất kỳ cung nào đi vào (deg⁻(4) = 0), nên không thể quay về đỉnh 4 để tạo chu trình Hamilton; số lượng chu trình Hamilton là 0.",
     "tables": [
       {
         "type": "matrix",
@@ -1620,13 +1769,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đồ thị có đỉnh 4 với bán bậc vào bằng 0 nên không thể tồn tại chu trình Hamilton nào.",
+      "Sai: Không có cung nào kết thúc tại đỉnh 4 nên không thể khép kín chu trình đi qua đỉnh 4.",
+      "Sai: Vì deg⁻(4) = 0, mọi đường đi xuất phát từ 4 đều không thể quay trở lại 4.",
+      "Đúng: Quan sát cột 'Đỉnh cuối' của cả 9 cung (1,3), (1,5), (2,3), (2,5), (3,1), (3,2), (4,1), (4,5), (5,2), không có cung nào đi vào đỉnh 4 (deg⁻(4)=0). Do đó số chu trình Hamilton của G là 0.",
+      "Sai: Kết quả đúng là 0 chu trình Hamilton đã được nêu rõ."
     ]
   },
   {
-    "id": "TRR3044",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
-    "question": "[TRR3044] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s =\n5. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
+    "question": "[TRR3044] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton H của G bắt đầu tại đỉnh s = 5. Các đỉnh xuất hiện theo thứ tự khi thực hiện thuật toán trong H đầu tiên được liệt kê là:",
     "options": [
       "H = {5, 1, 4, 2, 3}.",
       "H = {5, 1, 4, 2, 3}.",
@@ -1635,8 +1790,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Quay lui từ s = 5 với Ke(5)={1, 2, 3}: ưu tiên đỉnh nhỏ nhất 5→1→4→2→3 và có cạnh (3, 5) khép kín, nên chu trình Hamilton đầu tiên là H = {5, 1, 4, 2, 3}.",
     "tables": [
       {
         "type": "table",
@@ -1650,10 +1804,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Xuất phát tại s=5, chọn đỉnh kề nhỏ nhất lần lượt: 5→1 (Ke(5)={1,2,3}), 1→4 (Ke(1)={4,5}), 4→2 (Ke(4)={1,2,3}), 2→3 (Ke(2)={3,4,5}), và có cạnh (3,5) quay về đỉnh đầu. Chu trình đầu tiên là H = {5, 1, 4, 2, 3}.",
+      "Sai: Phương án này bị trùng lặp nguyên văn trong đề gốc (chu trình Hamilton thứ hai theo thứ tự từ điển thực tế là {5, 1, 4, 3, 2}), nên không được tính là lựa chọn phân biệt.",
+      "Sai: Nhánh bắt đầu bằng 5→2 được duyệt sau các nhánh bắt đầu bằng 5→1 nên không phải chu trình đầu tiên.",
+      "Sai: Nhánh bắt đầu bằng 5→3 được duyệt cuối cùng trong tập kề {1, 2, 3} của đỉnh 5.",
+      "Sai: Chu trình Hamilton đầu tiên H = {5, 1, 4, 2, 3} đã được liệt kê."
     ]
   },
   {
-    "id": "TRR3045",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 3: Đồ thị Euler và đồ thị Hamilton",
     "question": "[TRR3045] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán liệt kê tất cả các chu trình Hamilton của G bắt đầu tại đỉnh s = 3.\nHãy chọn phương án đúng trong các phương án sau:",
@@ -1665,8 +1825,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ s = 3, nhánh 3→1→4→5→2→3 là chu trình Hamilton duy nhất (nhánh 3→1→5→2 không thể đi qua đỉnh 4 vì không có cung vào 4 từ 2), nên số lượng chu trình Hamilton của G là 1.",
     "tables": [
       {
         "type": "table",
@@ -1680,6 +1839,13 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đồ thị vẫn tồn tại một chu trình Hamilton hợp lệ là 3→1→4→5→2→3.",
+      "Đúng: Từ s=3 bắt buộc đi 3→1 (Ke(3)={1}). Tại 1 có hai nhánh: nhánh 1→4→5→2→3 đi qua đủ 5 đỉnh và quay về 3 (hợp lệ); nhánh 1→5→2 không thể thăm đỉnh 4. Vậy G có duy nhất 1 chu trình Hamilton.",
+      "Sai: Vì đỉnh 4 chỉ có duy nhất một cung đi vào là (1, 4), nên sau 3→1 bắt buộc phải đi tới 4, chỉ tạo được tối đa 1 chu trình.",
+      "Sai: Toàn bộ đường đi từ 3→1→4→5→2 là duy nhất nên không thể có tới 3 chu trình Hamilton.",
+      "Sai: Kết quả đúng là 1 chu trình Hamilton đã có trong các phương án."
     ]
   }
 ]

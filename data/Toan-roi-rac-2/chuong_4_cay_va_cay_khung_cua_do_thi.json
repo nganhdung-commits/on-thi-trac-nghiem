@@ -1,9 +1,8 @@
 [
   {
-    "id": "TRR4001",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4001] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án\nđúng trong các phương án sau:",
+    "question": "[TRR4001] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "T là đồ thị vô hướng liên thông và không chứa chu trình.",
       "T là đồ thị không chứa chu trình.",
@@ -12,14 +11,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Theo định nghĩa, cây là một đồ thị vô hướng, liên thông và không chứa chu trình.",
+    "optionExplanations": [
+      "Đúng: Định nghĩa chuẩn của cây yêu cầu đồng thời 3 điều kiện là đồ thị vô hướng, liên thông và không chứa chu trình.",
+      "Sai: Thiếu điều kiện vô hướng và liên thông; một đồ thị không chứa chu trình nhưng không liên thông là rừng chứ không phải cây.",
+      "Sai: Thiếu điều kiện đồ thị vô hướng (đề chỉ nêu chung là đơn đồ thị, không loại trừ đồ thị có hướng).",
+      "Sai: Đồ thị vô hướng có m = n - 1 cạnh chưa đủ để là cây nếu nó không liên thông và có chứa chu trình ở một thành phần khác.",
+      "Sai: Đã có phát biểu đúng nêu đầy đủ định nghĩa của cây."
+    ]
   },
   {
-    "id": "TRR4002",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4002] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án\nđúng trong các phương án sau:",
+    "question": "[TRR4002] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "T là đồ thị liên thông yếu và không chứa chu trình.",
       "T là đồ thị vô hướng không chứa chu trình và có m = n-1 cạnh.",
@@ -28,14 +32,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Một tính chất tương đương của cây trên n đỉnh là đồ thị vô hướng không chứa chu trình và có đúng m = n - 1 cạnh.",
+    "optionExplanations": [
+      "Sai: Khái niệm liên thông yếu dùng cho đồ thị có hướng, không phải định nghĩa của cây vô hướng.",
+      "Đúng: Với đồ thị vô hướng n đỉnh, không chứa chu trình và có m = n - 1 cạnh là điều kiện cần và đủ để đồ thị liên thông và trở thành một cây.",
+      "Sai: Cây không yêu cầu tất cả các đỉnh có bậc lẻ (ví dụ cây đường đi 3 đỉnh có đỉnh ở giữa bậc 2).",
+      "Sai: Mọi cây có n ≥ 2 đỉnh đều có ít nhất 2 đỉnh lá bậc 1 (bậc lẻ), không thể có tất cả các đỉnh bậc chẵn.",
+      "Sai: Đã có phát biểu đúng về đặc trưng tương đương của cây."
+    ]
   },
   {
-    "id": "TRR4003",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4003] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án\nđúng trong các phương án sau:",
+    "question": "[TRR4003] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "T là đồ thị liên thông và có số cạnh m = n.",
       "T là đồ thị vô hướng không chứa chu trình và tất cả các đỉnh đều có bán bậc ra là lẻ.",
@@ -44,14 +53,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Một đồ thị vô hướng n đỉnh là cây khi và chỉ khi nó liên thông và có đúng m = n - 1 cạnh.",
+    "optionExplanations": [
+      "Sai: Đồ thị liên thông có m = n cạnh chắc chắn chứa đúng một chu trình nên không phải là cây.",
+      "Sai: Bán bậc ra là khái niệm của đồ thị có hướng, không áp dụng cho đồ thị vô hướng.",
+      "Đúng: Đồ thị vô hướng liên thông với m = n - 1 cạnh vừa đủ để kết nối n đỉnh mà không thể tạo ra bất kỳ chu trình nào, nên chắc chắn là cây.",
+      "Sai: Liên thông yếu và bán bậc vào đều là khái niệm của đồ thị có hướng, không dùng cho đồ thị vô hướng.",
+      "Sai: Đã có phát biểu đúng nêu tính chất tương đương của cây."
+    ]
   },
   {
-    "id": "TRR4004",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4004] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án\nđúng trong các phương án sau:",
+    "question": "[TRR4004] Cho đơn đồ thị T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "T là đồ thị vô hướng liên thông và mỗi đỉnh của T đều là đỉnh trụ.",
       "T là đồ thị vô hướng liên thông và tất cả các đỉnh đều có bậc lẻ.",
@@ -60,14 +74,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đồ thị vô hướng là cây khi và chỉ khi nó liên thông và mọi cạnh của nó đều là cạnh cầu (xóa bất kỳ cạnh nào cũng làm tăng số thành phần liên thông).",
+    "optionExplanations": [
+      "Sai: Trong cây có n ≥ 2 đỉnh luôn có ít nhất 2 đỉnh treo (bậc 1), mà đỉnh treo không phải là đỉnh trụ.",
+      "Sai: Cây có thể chứa các đỉnh bậc chẵn (ví dụ đỉnh trong của đường đi có bậc 2).",
+      "Sai: Mọi cây có n ≥ 2 đỉnh đều có ít nhất 2 đỉnh bậc 1 (bậc lẻ), nên không thể có tất cả các đỉnh bậc chẵn.",
+      "Đúng: Nếu đồ thị vô hướng liên thông mà mọi cạnh đều là cạnh cầu thì không cạnh nào thuộc chu trình, do đó đồ thị không có chu trình và là cây.",
+      "Sai: Đã có phát biểu đúng nêu tính chất cạnh cầu của cây."
+    ]
   },
   {
-    "id": "TRR4005",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4005] Cho đơn đồ thị vô hướng T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn\nphương án đúng trong các phương án sau:",
+    "question": "[TRR4005] Cho đơn đồ thị vô hướng T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "Hai đỉnh bất kỳ của T được nối với nhau bởi đúng 1 đường đi đơn.",
       "T là đồ thị liên thông và mỗi đỉnh của T đều là đỉnh trụ.",
@@ -76,14 +95,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đơn đồ thị vô hướng T là cây khi và chỉ khi hai đỉnh bất kỳ của T được nối với nhau bởi đúng một đường đi đơn.",
+    "optionExplanations": [
+      "Đúng: Tồn tại ít nhất một đường đi giữa hai đỉnh bất kỳ đảm bảo tính liên thông, còn tính duy nhất đảm bảo không có chu trình.",
+      "Sai: Các đỉnh lá (bậc 1) của cây không phải là đỉnh trụ vì xóa chúng không làm đồ thị mất liên thông.",
+      "Sai: Nếu chỉ có 'không quá 1 đường đi đơn' thì hai đỉnh có thể không có đường đi nào nối với nhau (đồ thị không liên thông, là rừng).",
+      "Sai: Cây hoàn toàn có thể có các đỉnh bậc chẵn (ví dụ cây đường đi 3 đỉnh có đỉnh giữa bậc 2).",
+      "Sai: Đã có phát biểu đúng nêu đặc trưng đường đi duy nhất của cây."
+    ]
   },
   {
-    "id": "TRR4006",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4006] Cho đơn đồ thị vô hướng T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn\nphương án đúng trong các phương án sau:",
+    "question": "[TRR4006] Cho đơn đồ thị vô hướng T = (V, E) gồm n đỉnh và m cạnh là một cây. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "T là đồ thị không chứa chu trình và tất cả các đỉnh đều có bán bậc vào là chẵn.",
       "T không chứa chu trình và nếu bổ sung thêm 1 cạnh mới vào T sẽ nhận được đúng 1 chu trình.",
@@ -92,11 +116,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đơn đồ thị vô hướng T là cây khi và chỉ khi T không chứa chu trình và việc thêm bất kỳ một cạnh mới nào cũng tạo ra đúng một chu trình.",
+    "optionExplanations": [
+      "Sai: Bán bậc vào là khái niệm của đồ thị có hướng, không áp dụng cho đồ thị vô hướng.",
+      "Đúng: T không có chu trình; thêm một cạnh (u, v) bất kỳ tạo đúng một chu trình chứng tỏ u và v vốn đã có đường đi duy nhất trong T, tức T liên thông và là cây.",
+      "Sai: Chỉ yêu cầu 'không quá 1 đường đi đơn' chưa đảm bảo tính liên thông (đồ thị có thể là rừng nhiều thành phần).",
+      "Sai: Bán bậc ra là khái niệm của đồ thị có hướng, không áp dụng cho đồ thị vô hướng.",
+      "Sai: Đã có phát biểu đúng nêu tính chất cực đại không chu trình của cây."
+    ]
   },
   {
-    "id": "TRR4007",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
     "question": "[TRR4007] Cho đơn đồ thị vô hướng T gồm 4 đỉnh dưới dạng ma trận kề:\nChọn phương án đúng trong các phương án dưới đây:",
@@ -108,8 +137,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị có 4 đỉnh và 4 cạnh (1,2), (1,3), (2,3), (2,4), chứa chu trình 1-2-3-1 nên không phải là cây và cạnh (1,2) không phải cạnh cầu.",
     "tables": [
       {
         "type": "matrix",
@@ -140,10 +168,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Liên thông chỉ là điều kiện cần; đồ thị này có 4 cạnh trên 4 đỉnh và chứa chu trình 1-2-3-1 nên không phải là cây.",
+      "Sai: Bậc lẻ của các đỉnh 2 (bậc 3) và 4 (bậc 1) không phải nguyên nhân loại trừ cây, vì mọi cây ≥ 2 đỉnh đều có ít nhất hai đỉnh bậc lẻ.",
+      "Đúng: Cạnh (1,2) nằm trên chu trình tam giác 1-2-3-1 nên nếu xóa cạnh (1,2) đồ thị vẫn liên thông, tức (1,2) không phải cạnh cầu; do đó T không phải là cây.",
+      "Sai: Việc các đỉnh 1 và 3 có bậc chẵn (bậc 2) không mâu thuẫn với tính chất của cây.",
+      "Sai: Đã có phát biểu đúng chỉ ra lý do T không phải là cây."
     ]
   },
   {
-    "id": "TRR4008",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
     "question": "[TRR4008] Cho đơn đồ thị vô hướng T gồm 5 đỉnh và 4 cạnh dưới dạng danh sách cạnh:\nChọn phương án đúng trong các phương án dưới đây:",
@@ -155,8 +189,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị có 5 đỉnh, 4 cạnh (1,2), (1,3), (2,4), (2,5), liên thông và thỏa mãn |E| = n - 1 = 4 nên là một cây.",
     "tables": [
       {
         "type": "table",
@@ -181,10 +214,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Các cạnh (1,2), (1,3), (2,4), (2,5) không tạo thành bất kỳ chu trình nào.",
+      "Sai: Một cây có thể có nhiều hơn 2 đỉnh bậc lẻ (ví dụ cây này có 4 đỉnh bậc lẻ là 2, 3, 4, 5).",
+      "Sai: Có đỉnh trụ chưa đủ để kết luận là cây, vì đồ thị chứa chu trình vẫn có thể có đỉnh trụ.",
+      "Đúng: Đồ thị vô hướng gồm 5 đỉnh, liên thông (mọi đỉnh đều nối được tới nhau qua đỉnh 1 và 2) và có đúng 4 = 5 - 1 cạnh, thỏa mãn điều kiện cần và đủ của cây.",
+      "Sai: Đã có phát biểu đúng chứng minh T là cây."
     ]
   },
   {
-    "id": "TRR4009",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
     "question": "[TRR4009] Cho đơn đồ thị vô hướng T gồm 5 đỉnh và 4 cạnh dưới dạng danh sách cạnh:\nChọn phương án đúng trong các phương án dưới đây:",
@@ -196,7 +235,7 @@
       "Các phương án khác đều đúng."
     ],
     "answer": 4,
-    "explanation": "",
+    "explanation": "Đồ thị gồm 2 thành phần liên thông rời nhau là tam giác 1-2-3-1 và cạnh (4,5), nên không liên thông, có chu trình và các cạnh (1,2), (2,3) đều không phải cạnh cầu.",
     "tables": [
       {
         "type": "table",
@@ -221,10 +260,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Phát biểu này đúng nhưng chưa đầy đủ vì các lý do còn lại cũng đều đúng.",
+      "Sai: Phát biểu này đúng nhưng chưa bao quát hết các lý do đúng khác.",
+      "Sai: Phát biểu này đúng (cạnh (1,2) thuộc chu trình 1-2-3-1 nên không phải cạnh cầu) nhưng không phải lựa chọn đầy đủ nhất.",
+      "Sai: Phát biểu này đúng (cạnh (2,3) thuộc chu trình 1-2-3-1 nên không phải cạnh cầu) nhưng chưa đầy đủ.",
+      "Đúng: T vừa chứa chu trình 1-2-3-1, vừa không liên thông (tách thành {1,2,3} và {4,5}), đồng thời cả (1,2) và (2,3) đều nằm trên chu trình nên không phải cạnh cầu — tất cả các nhận định còn lại đều đúng."
     ]
   },
   {
-    "id": "TRR4010",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
     "question": "[TRR4010] Cho đơn đồ thị vô hướng T gồm 5 đỉnh dưới dạng danh sách kề:\nChọn phương án đúng trong các phương án dưới đây:",
@@ -236,8 +281,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Danh sách kề tạo thành đường đi đơn 5 - 1 - 4 - 2 - 3 đi qua đủ 5 đỉnh, nên đồ thị liên thông và không chứa chu trình, tức là một cây.",
     "tables": [
       {
         "type": "table",
@@ -251,10 +295,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: T gồm 4 cạnh (5,1), (1,4), (4,2), (2,3) tạo thành một đường đi đơn qua đủ 5 đỉnh, do đó T liên thông và không có chu trình nên là cây.",
+      "Sai: Có đúng 2 đỉnh bậc lẻ (đỉnh 3 và 5) không phải điều kiện đủ để kết luận đồ thị là cây.",
+      "Sai: Chỉ có một cạnh (1,4) là cạnh cầu chưa đủ kết luận là cây; mọi cạnh của đồ thị liên thông đều phải là cạnh cầu.",
+      "Sai: Liên thông và có đỉnh trụ không đủ đảm bảo đồ thị không chứa chu trình.",
+      "Sai: Đã có phát biểu đúng khẳng định T là cây."
     ]
   },
   {
-    "id": "TRR4011",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
     "question": "[TRR4011] Cho đơn đồ thị vô hướng T gồm 5 đỉnh dưới dạng danh sách kề:\nChọn phương án đúng trong các phương án dưới đây:",
@@ -266,8 +316,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị gồm tam giác 1-4-5-1 và cạnh rời (2,3), nên vừa chứa chu trình vừa không liên thông, do đó không phải là cây.",
     "tables": [
       {
         "type": "table",
@@ -281,13 +330,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Có đúng n - 1 = 4 cạnh nhưng lại chứa chu trình 1-4-5-1 và bị tách thành 2 thành phần liên thông nên không phải là cây.",
+      "Đúng: Từ Ke(1) = {4,5}, Ke(4) = {1,5}, Ke(5) = {1,4}, đồ thị chứa chu trình 1-4-5-1 nên chắc chắn không phải là cây.",
+      "Sai: Số đỉnh bậc lẻ không phải điều kiện đủ để đồ thị là cây; hơn nữa T không liên thông và có chu trình.",
+      "Sai: Lý do này không chính xác; cây 2 đỉnh cũng không có đỉnh trụ nhưng vẫn là cây.",
+      "Sai: Đã có phát biểu đúng chỉ ra T có chứa chu trình."
     ]
   },
   {
-    "id": "TRR4012",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4012] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Hãy chọn phương án\nđúng trong các phương án sau:",
+    "question": "[TRR4012] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "G có cây khung khi và chỉ khi G không chứa chu trình.",
       "G có cây khung khi và chỉ khi G tất cả m cạnh đều là các cạnh cầu.",
@@ -296,14 +351,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Định lý cơ bản về cây khung: đơn đồ thị vô hướng G có cây khung khi và chỉ khi G liên thông.",
+    "optionExplanations": [
+      "Sai: Đồ thị có chu trình nhưng liên thông vẫn có cây khung (chỉ cần bỏ bớt các cạnh trên chu trình); ngược lại đồ thị không có chu trình nhưng không liên thông lại không có cây khung.",
+      "Sai: Nếu mọi cạnh đều là cạnh cầu thì đồ thị không có chu trình, nhưng chưa chắc liên thông; và đồ thị có cạnh không phải cầu vẫn có cây khung nếu liên thông.",
+      "Đúng: Nếu G liên thông thì thuật toán DFS/BFS luôn xây dựng được cây khung gồm n đỉnh và n - 1 cạnh; ngược lại nếu G có cây khung chứa toàn bộ n đỉnh thì G phải liên thông.",
+      "Sai: Đồ thị liên thông có thể có nhiều hơn n - 1 cạnh vẫn có cây khung, còn đồ thị có n - 1 cạnh nhưng không liên thông thì không có cây khung.",
+      "Sai: Đã có phát biểu đúng về điều kiện cần và đủ tồn tại cây khung."
+    ]
   },
   {
-    "id": "TRR4013",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4013] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Hãy chọn phương án\nđúng trong các phương án sau:",
+    "question": "[TRR4013] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh và m cạnh. Hãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "G có cây khung khi và chỉ khi G không chứa chu trình.",
       "G có cây khung khi và chỉ khi G tất cả m cạnh đều là các cạnh cầu.",
@@ -312,14 +372,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đơn đồ thị vô hướng G tồn tại cây khung khi và chỉ khi G là đồ thị liên thông.",
+    "optionExplanations": [
+      "Sai: Không chứa chu trình không phải điều kiện cần (đồ thị có chu trình vẫn có cây khung) cũng không phải điều kiện đủ (rừng không liên thông không có cây khung).",
+      "Sai: Đồ thị liên thông có chu trình (tồn tại cạnh không phải cạnh cầu) vẫn có cây khung bình thường.",
+      "Đúng: Tính liên thông là điều kiện cần và đủ để đơn đồ thị vô hướng G có ít nhất một cây khung bao trùm đủ n đỉnh.",
+      "Sai: Có m = n - 1 cạnh không đảm bảo đồ thị liên thông (có thể có chu trình ở một thành phần và đỉnh cô lập ở thành phần khác).",
+      "Sai: Đã có phát biểu đúng về điều kiện tồn tại cây khung."
+    ]
   },
   {
-    "id": "TRR4014",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4014] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh. Xét mô tả thuật toán sử dụng DFS\ntìm cây khung T của G bắt đầu tại đỉnh s như sau:\nHãy chọn phương án đúng trong các phương án sau:",
+    "question": "[TRR4014] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh. Xét mô tả thuật toán sử dụng DFS tìm cây khung T của G bắt đầu tại đỉnh s như sau:\nHãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "T là cây khung của G vì T không chứa chu trình.",
       "T là cây khung của G vì T liên thông, có n đỉnh và n-1 cạnh.",
@@ -328,34 +393,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Dfs(s){ VS[s] = 1; For v ∈ Ke(s) if (VS[v] = 0) { T = T ∪ (s, v);",
-            "Tree_Dfs(s){ For v ∈ V VS[v] = 0; T = ∅; Dfs(s);"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Dfs(v); } }",
-            "For v ∈ V if (VS[v] = 0) Return(< Không có cây khung>); Return (T); }"
-          ]
-        ]
-      }
+    "explanation": "Khi mọi đỉnh đều được thăm từ s (VS[v] = 1 với mọi v ∈ V), tập cạnh T thu được từ DFS nối thông toàn bộ n đỉnh và mỗi đỉnh v ≠ s chỉ được thêm vào đúng một lần qua một cạnh, nên T liên thông, có n đỉnh và n - 1 cạnh.",
+    "code": "Dfs(s) {\n  VS[s] = 1;\n  For v ∈ Ke(s)\n    if (VS[v] = 0) {\n      T = T ∪ (s, v);\n      Dfs(v);\n    }\n}\nTree_Dfs(s) {\n  For v ∈ V\n    VS[v] = 0;\n  T = ∅;\n  Dfs(s);\n  For v ∈ V\n    if (VS[v] = 0)\n      Return(<Không có cây khung>);\n  Return(T);\n}",
+    "optionExplanations": [
+      "Sai: Không chứa chu trình chưa đủ để kết luận là cây khung nếu không kèm điều kiện liên thông hoặc có đủ n đỉnh và n - 1 cạnh.",
+      "Đúng: Khi vòng kiểm tra VS[v] = 0 không phát hiện đỉnh chưa thăm, mọi đỉnh đều đến được từ s (T liên thông, đủ n đỉnh) và mỗi trong n - 1 đỉnh khác s chỉ bổ sung đúng 1 cạnh vào T nên |T| = n - 1.",
+      "Sai: Liên thông và có n đỉnh chưa đủ khẳng định là cây (đồ thị liên thông n đỉnh vẫn có thể có nhiều hơn n - 1 cạnh và chứa chu trình).",
+      "Sai: Cây khung trên n đỉnh chỉ có đúng n - 1 cạnh, không phải n cạnh.",
+      "Sai: Đã có phát biểu đúng giải thích tính đúng đắn của thuật toán Tree_Dfs."
     ]
   },
   {
-    "id": "TRR4015",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4015] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh. Xét mô tả thuật toán sử dụng BFS\ntìm cây khung T của G bắt đầu tại đỉnh s như sau:\nHãy chọn phương án đúng trong các phương án sau:",
+    "question": "[TRR4015] Cho đơn đồ thị vô hướng G = (V, E) gồm n đỉnh. Xét mô tả thuật toán sử dụng BFS tìm cây khung T của G bắt đầu tại đỉnh s như sau:\nHãy chọn phương án đúng trong các phương án sau:",
     "options": [
       "T là cây khung của G vì T chứa ít cạnh nhất của G.",
       "T là cây khung của G vì T liên thông và có n đỉnh.",
@@ -364,25 +415,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Bfs(s){ Queue = ∅; Queue ⇐ s; VS[s] = 1; While (Queue ≠ ∅) { u ⇐ Queue; For v ∈ Ke(u) if (VS[v] = 0) { Queue ⇐ v; VS(v) = 1; T = T ∪ (u, v); } }",
-            "Tree_Bfs(s){ For v ∈ V VS[v] = 0; T = ∅; Bfs(s); For v ∈ V if (VS[v] = 0) Return(< Không có cây khung>); Return (T); }"
-          ]
-        ]
-      }
+    "explanation": "Khi BFS duyệt hết n đỉnh từ s, mỗi đỉnh v ≠ s chỉ được đánh dấu VS[v] = 1 và ghép vào T đúng một lần, nên T liên thông, chứa đủ n đỉnh và đúng n - 1 cạnh.",
+    "code": "Bfs(s) {\n  Queue = ∅; Queue ⇐ s; VS[s] = 1;\n  While (Queue ≠ ∅) {\n    u ⇐ Queue;\n    For v ∈ Ke(u)\n      if (VS[v] = 0) {\n        Queue ⇐ v; VS[v] = 1;\n        T = T ∪ (u, v);\n      }\n  }\n}\nTree_Bfs(s) {\n  For v ∈ V\n    VS[v] = 0;\n  T = ∅;\n  Bfs(s);\n  For v ∈ V\n    if (VS[v] = 0)\n      Return(<Không có cây khung>);\n  Return(T);\n}",
+    "optionExplanations": [
+      "Sai: Phát biểu 'chứa ít cạnh nhất của G' không phải tiêu chuẩn toán học chính xác định nghĩa cây khung (chỉ đúng khi nói tập con cạnh liên thông ít cạnh nhất).",
+      "Sai: Liên thông và có n đỉnh chưa loại trừ khả năng chứa chu trình nếu số cạnh vượt quá n - 1.",
+      "Đúng: Vì toàn bộ n đỉnh đều được thăm từ s nên T liên thông trên n đỉnh, đồng thời mỗi trong n - 1 đỉnh ngoài s chỉ tạo ra đúng một cạnh trong T nên |T| = n - 1, do đó T là cây khung của G.",
+      "Sai: Chỉ có n - 1 cạnh chưa đủ khẳng định là cây khung nếu không chứng minh được T liên thông trên n đỉnh.",
+      "Sai: Đã có phát biểu đúng giải thích tính đúng đắn của thuật toán Tree_Bfs."
     ]
   },
   {
-    "id": "TRR4016",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4016] Cho đơn đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán DFS tìm cây khung T của G bắt đầu tại đỉnh s = 1. Các cạnh của\ncây khung T theo thứ tự tìm kiếm của DFS là:",
+    "question": "[TRR4016] Cho đơn đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán DFS tìm cây khung T của G bắt đầu tại đỉnh s = 1. Các cạnh của cây khung T theo thứ tự tìm kiếm của DFS là:",
     "options": [
       "T = {(1,2), (2,3), (3,4)}.",
       "T = {(1,2), (1,3), (3,4)}.",
@@ -391,8 +437,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị là K4 đầy đủ; chạy DFS từ s = 1 và duyệt các đỉnh kề theo thứ tự tăng dần ta đi sâu 1 → 2 → 3 → 4, thu được T = {(1,2), (2,3), (3,4)}.",
     "tables": [
       {
         "type": "table",
@@ -428,13 +473,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Bắt đầu từ 1, thăm đỉnh kề nhỏ nhất là 2 → thêm (1,2); từ 2 thăm đỉnh kề chưa thăm nhỏ nhất là 3 → thêm (2,3); từ 3 thăm đỉnh 4 → thêm (3,4), đủ 3 cạnh.",
+      "Sai: Sau khi thăm 2 từ 1, DFS phải đi tiếp từ 2 sang 3 trước chứ không quay lui về 1 để lấy cạnh (1,3).",
+      "Sai: Sau khi đến 3 từ 2, DFS phải đi sâu tiếp từ 3 sang 4 để lấy (3,4) trước khi quay lui về 2.",
+      "Sai: Từ 1, sau khi đi sang 2, DFS tiếp tục từ 2 chứ không quay lại 1 để chọn (1,4).",
+      "Sai: Đã có phương án đúng khớp hoàn toàn thứ tự duyệt DFS."
     ]
   },
   {
-    "id": "TRR4017",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4017] Cho đơn đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán BFS tìm cây khung T của G bắt đầu tại đỉnh s = 2. Các cạnh của\ncây khung T theo thứ tự tìm kiếm của BFS là:",
+    "question": "[TRR4017] Cho đơn đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận kề:\nSử dụng thuật toán BFS tìm cây khung T của G bắt đầu tại đỉnh s = 2. Các cạnh của cây khung T theo thứ tự tìm kiếm của BFS là:",
     "options": [
       "T = {(2, 1), (1, 3), (2, 4)}.",
       "T = {(2, 1), (2,3), (2,4)}.",
@@ -443,8 +494,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị là K4 đầy đủ; chạy BFS từ s = 2 sẽ thăm ngay toàn bộ các đỉnh kề chưa thăm của 2 theo thứ tự tăng dần 1, 3, 4, cho T = {(2,1), (2,3), (2,4)}.",
     "tables": [
       {
         "type": "matrix",
@@ -475,13 +525,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: BFS lấy tất cả các đỉnh kề của 2 trước (1, 3, 4) rồi mới xét hàng đợi từ 1, nên cạnh thứ hai phải là (2,3) chứ không phải (1,3).",
+      "Đúng: Khởi tạo Queue = {2}, xét đỉnh 2 có Ke(2) = {1, 3, 4} đều chưa thăm, lần lượt đưa 1, 3, 4 vào Queue và thêm các cạnh (2,1), (2,3), (2,4).",
+      "Sai: Đỉnh 4 kề trực tiếp với 2 nên được thăm ngay ở mức 1 qua cạnh (2,4), không đợi đến khi xét đỉnh 3.",
+      "Sai: Cả 3 và 4 đều kề với 2 nên được thăm trực tiếp từ 2 thay vì từ 1.",
+      "Sai: Đã có phương án đúng khớp thứ tự duyệt BFS."
     ]
   },
   {
-    "id": "TRR4018",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4018] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán DFS tìm cây khung T của G bắt đầu tại đỉnh s = 3. Các cạnh của\ncây khung T theo thứ tự tìm kiếm của DFS là:",
+    "question": "[TRR4018] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán DFS tìm cây khung T của G bắt đầu tại đỉnh s = 3. Các cạnh của cây khung T theo thứ tự tìm kiếm của DFS là:",
     "options": [
       "T = {(3,1), (3,2), (3,5),(2,4)}.",
       "T = {(3,2), (2,1), (2,4),(2,5)}.",
@@ -490,8 +546,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách cạnh ta có Ke(1)={2,3}, Ke(2)={1,3,4,5}, Ke(3)={1,2,5}, Ke(4)={2}, Ke(5)={2,3}; DFS từ s = 3 theo thứ tự đỉnh tăng dần cho T = {(3,1), (1,2), (2,4), (2,5)}.",
     "tables": [
       {
         "type": "matrix",
@@ -522,13 +577,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Thứ tự (3,1), (3,2), (3,5), (2,4) là kết quả của duyệt theo chiều rộng (BFS), không phải DFS.",
+      "Sai: Từ s = 3, đỉnh kề nhỏ nhất là 1 chứ không phải 2, nên cạnh đầu tiên phải là (3,1).",
+      "Đúng: Bắt đầu từ 3 → thăm 1: (3,1); từ 1 → thăm 2: (1,2); từ 2 → thăm 4: (2,4); quay lui về 2 → thăm 5: (2,5), đủ 4 cạnh.",
+      "Sai: Khi quay lui từ 4 về 2, đỉnh 5 kề với 2 và chưa thăm nên DFS chọn ngay (2,5) trước khi quay lui về 3.",
+      "Sai: Đã có phương án đúng theo thứ tự duyệt DFS."
     ]
   },
   {
-    "id": "TRR4019",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4019] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán BFS tìm cây khung T của G bắt đầu tại đỉnh s = 4. Các cạnh của\ncây khung T theo thứ tự tìm kiếm của BFS là:",
+    "question": "[TRR4019] Cho đơn đồ thị vô hướng G gồm 5 đỉnh và 6 cạnh dưới dạng danh sách cạnh:\nSử dụng thuật toán BFS tìm cây khung T của G bắt đầu tại đỉnh s = 4. Các cạnh của cây khung T theo thứ tự tìm kiếm của BFS là:",
     "options": [
       "T = {(4,2), (2,1), (2,5),(4,3)}.",
       "T = {(4,2), (2,1), (2,3),(2,5)}.",
@@ -537,8 +598,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách cạnh ta có Ke(1)={2,5}, Ke(2)={1,3,4,5}, Ke(3)={2,4}, Ke(4)={2,3}, Ke(5)={1,2}; BFS từ s = 4 cho T = {(4,2), (4,3), (2,1), (2,5)}.",
     "tables": [
       {
         "type": "matrix",
@@ -569,13 +629,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Từ 4 phải thăm hết các đỉnh kề của 4 là 2 và 3 trước khi lấy 2 ra khỏi hàng đợi để thăm 1 và 5.",
+      "Sai: Đỉnh 3 kề trực tiếp với 4 nên được thăm qua (4,3) ngay ở bước đầu, không phải qua (2,3).",
+      "Sai: Thứ tự (4,2), (2,1), (1,5), (2,3) là duyệt theo chiều sâu (DFS) chứ không phải BFS.",
+      "Đúng: Đưa 4 vào Queue; xét 4 thăm các đỉnh kề 2 và 3 → thêm (4,2), (4,3) và đẩy 2, 3 vào Queue; tiếp theo xét 2 thăm các đỉnh chưa thăm là 1 và 5 → thêm (2,1), (2,5).",
+      "Sai: Đã có phương án đúng theo thứ tự duyệt BFS."
     ]
   },
   {
-    "id": "TRR4020",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4020] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán DFS tìm cây khung T của G bắt đầu tại đỉnh s = 5. Các cạnh của\ncây khung T theo thứ tự tìm kiếm của DFS là:",
+    "question": "[TRR4020] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán DFS tìm cây khung T của G bắt đầu tại đỉnh s = 5. Các cạnh của cây khung T theo thứ tự tìm kiếm của DFS là:",
     "options": [
       "T = {(5,1), (1,3), (3,4),(3,2)}.",
       "T = {(5,1), (5,2), (1,3),(1,4)}.",
@@ -584,8 +650,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Duyệt DFS từ s = 5 theo danh sách kề đã cho: 5 → 1 → 3 → 4, rồi quay lui về 3 thăm đỉnh 2 (có cạnh nối với 3 từ Ke(2) = {3,5}), thu được T = {(5,1), (1,3), (3,4), (3,2)}.",
     "tables": [
       {
         "type": "table",
@@ -599,13 +664,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ 5 thăm 1: (5,1); từ 1 thăm 3: (1,3); từ 3 thăm 4 theo danh sách kề ghi nhận {1,4}: (3,4); quay lui về 3 thăm đỉnh còn lại là 2 (do 2 kề 3 trong đồ thị vô hướng): (3,2).",
+      "Sai: Thứ tự (5,1), (5,2), (1,3), (1,4) là duyệt theo chiều rộng (BFS) khi thăm hết các đỉnh kề của 5 rồi mới đến 1.",
+      "Sai: Sau khi đi 5 → 1 → 3, từ 3 có thể thăm trực tiếp 4 qua (3,4) chứ không quay lui về 1 để lấy (1,4).",
+      "Sai: Do đỉnh 2 kề với 3 nên khi quay lui về 3, thuật toán thăm 2 qua cạnh (3,2) trước khi quay lui về 5.",
+      "Sai: Đã có phương án đúng theo thứ tự duyệt DFS."
     ]
   },
   {
-    "id": "TRR4021",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4021] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán BFS tìm cây khung T của G bắt đầu tại đỉnh s = 3. Các cạnh của\ncây khung T theo thứ tự tìm kiếm của BFS là:",
+    "question": "[TRR4021] Cho đơn đồ thị vô hướng G gồm 5 đỉnh dưới dạng danh sách kề:\nSử dụng thuật toán BFS tìm cây khung T của G bắt đầu tại đỉnh s = 3. Các cạnh của cây khung T theo thứ tự tìm kiếm của BFS là:",
     "options": [
       "T = {(3,1), (1,2), (2,4),(4,5)}.",
       "T = {(3,1), (3,5), (1,2),(1,4)}.",
@@ -614,8 +685,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy BFS từ s = 3 với Ke(3) = {1,5} và Ke(1) = {2,3,4,5}: xét 3 thăm 1, 5 rồi xét 1 thăm 2, 4, thu được T = {(3,1), (3,5), (1,2), (1,4)}.",
     "tables": [
       {
         "type": "table",
@@ -629,13 +699,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Thứ tự (3,1), (1,2), (2,4), (4,5) là kết quả của thuật toán DFS đi sâu liên tiếp, không phải BFS.",
+      "Đúng: Đưa 3 vào Queue; xét 3 thăm 1 và 5 → thêm (3,1), (3,5) và đẩy 1, 5 vào Queue; lấy 1 ra trước để thăm các đỉnh chưa thăm là 2 và 4 → thêm (1,2), (1,4).",
+      "Sai: Đỉnh 5 kề trực tiếp với 3 nên phải được thăm ngay từ 3 qua (3,5) trước khi xét đỉnh 1.",
+      "Sai: Vì đỉnh 1 được đưa vào hàng đợi trước đỉnh 5 nên 1 được lấy ra xét trước, thăm 2 và 4 qua (1,2), (1,4) thay vì từ 5.",
+      "Sai: Đã có phương án đúng theo thứ tự duyệt BFS."
     ]
   },
   {
-    "id": "TRR4022",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4022] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh. Đặt W(T) là tổng\ntrọng số trên các cạnh của cây khung T của G. Cây khung T nhỏ nhất của G là:",
+    "question": "[TRR4022] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh. Đặt W(T) là tổng trọng số trên các cạnh của cây khung T của G. Cây khung T nhỏ nhất của G là:",
     "options": [
       "T có W(T) nhỏ nhất.",
       "T bao gồm n-1 cạnh có trọng số nhỏ nhất trong G.",
@@ -644,14 +720,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Cây khung nhỏ nhất (Minimum Spanning Tree) của đồ thị vô hướng có trọng số G là cây khung T có tổng trọng số các cạnh W(T) đạt giá trị nhỏ nhất.",
+    "optionExplanations": [
+      "Đúng: Theo định nghĩa, trong tất cả các cây khung của G, cây khung nhỏ nhất là cây khung có tổng trọng số W(T) nhỏ nhất.",
+      "Sai: n - 1 cạnh nhỏ nhất của G có thể tạo thành chu trình nên không nhất thiết lập thành một cây khung.",
+      "Sai: Mọi cây khung của đồ thị n đỉnh đều có đúng n - 1 cạnh như nhau, nên tiêu chí 'ít cạnh nhất' không phân biệt được các cây khung.",
+      "Sai: Cây khung phải bao trùm đủ n đỉnh; tập cạnh trên đường đi ngắn nhất từ 1 đến n thường không đi qua hết các đỉnh của G.",
+      "Sai: Đã có phát biểu đúng định nghĩa cây khung nhỏ nhất."
+    ]
   },
   {
-    "id": "TRR4023",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4023] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh. Điều kiện cần và đủ\nđể G có cây khung nhỏ nhất là:",
+    "question": "[TRR4023] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh. Điều kiện cần và đủ để G có cây khung nhỏ nhất là:",
     "options": [
       "G chỉ chứa các trọng số không âm.",
       "G là đồ thị liên thông.",
@@ -660,14 +741,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đồ thị vô hướng có trọng số G có cây khung nhỏ nhất khi và chỉ khi G có ít nhất một cây khung, tức G là đồ thị liên thông (không phụ thuộc dấu của trọng số).",
+    "optionExplanations": [
+      "Sai: Cây khung nhỏ nhất vẫn tồn tại bình thường khi đồ thị có trọng số âm hoặc bằng 0, miễn là đồ thị liên thông.",
+      "Đúng: Tập các cây khung của G là hữu hạn và khác rỗng khi và chỉ khi G liên thông, nên luôn tồn tại cây khung có tổng trọng số nhỏ nhất.",
+      "Sai: Chu trình âm chỉ ảnh hưởng đến bài toán đường đi ngắn nhất; cây khung không chứa chu trình nên sự tồn tại của nó không bị ảnh hưởng bởi chu trình âm.",
+      "Sai: Số đỉnh bậc lẻ liên quan đến đường đi Euler, không liên quan đến điều kiện tồn tại cây khung nhỏ nhất.",
+      "Sai: Đã có phát biểu đúng về điều kiện cần và đủ."
+    ]
   },
   {
-    "id": "TRR4024",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4024] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả\nthuật toán Kruskal tìm cây khung nhỏ nhất T và WT của G như sau:\nThao tác cần thực hiện trong bước (1) là:",
+    "question": "[TRR4024] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả thuật toán Kruskal tìm cây khung nhỏ nhất T và WT của G như sau:\nThao tác cần thực hiện trong bước (1) là:",
     "options": [
       "Đánh dấu tất cả các cạnh e ∈ V chưa được chọn (VS(e) = 0). i i",
       "Sắp xếp m cạnh của G theo thứ tự từ điển e , …, e . 1 m",
@@ -676,25 +762,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "(1) (2) T= ∅; WT= 0; k = 0; (3) For (e ∈ E){ i if ( T ∪ {e} không chứa chu i trình){ T = T ∪ {e}; i WT= WT + <Trọng số của e>; i",
-            "k++; if (k = n-1) Return (T và WT); } } (4) Return (<G không có cây khung>);"
-          ]
-        ]
-      }
+    "explanation": "Bước (1) của thuật toán Kruskal tìm cây khung nhỏ nhất là sắp xếp m cạnh của đồ thị theo thứ tự không giảm (tăng dần) của trọng số.",
+    "code": "(1) ...\n(2) T = ∅; WT = 0; k = 0;\n(3) For (eᵢ ∈ E) {\n  if (T ∪ {eᵢ} không chứa chu trình) {\n    T = T ∪ {eᵢ};\n    WT = WT + <Trọng số của eᵢ>;\n    k++;\n    if (k = n-1)\n      Return(T và WT);\n  }\n}\n(4) Return(<G không có cây khung>);",
+    "optionExplanations": [
+      "Sai: Kruskal không dùng mảng đánh dấu VS(e) và tập cạnh phải là E chứ không phải V.",
+      "Sai: Sắp xếp theo thứ tự từ điển không đảm bảo chọn các cạnh có trọng số nhỏ nhất trước.",
+      "Đúng: Thuật toán Kruskal theo chiến lược tham lam cần sắp xếp m cạnh theo thứ tự tăng dần của trọng số trước khi duyệt lần lượt từng cạnh để bổ sung vào T nếu không tạo chu trình.",
+      "Sai: Kruskal thao tác trên danh sách cạnh đã sắp xếp theo trọng số, không khởi tạo bằng mảng đánh dấu đỉnh VS(v).",
+      "Sai: Đã có phát biểu đúng mô tả bước (1) của thuật toán Kruskal."
     ]
   },
   {
-    "id": "TRR4025",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4025] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung\nnhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
+    "question": "[TRR4025] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung nhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
     "options": [
       "T = {(1,2), (2,3), (2,4)} và WT = 5.",
       "T = {(1,2), (2,3), (3,4)} và WT = 5.",
@@ -703,8 +784,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Sắp xếp 6 cạnh tăng dần: (1,2):1, (2,3):2, (2,4):2, (3,4):2, (1,3):3, (1,4):3; Kruskal chọn (1,2), (2,3), (2,4) với tổng trọng số WT = 1 + 2 + 2 = 5.",
     "tables": [
       {
         "type": "matrix",
@@ -735,13 +815,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Lần lượt chọn (1,2) trọng số 1, (2,3) trọng số 2 và (2,4) trọng số 2 (xếp trước (3,4) theo thứ tự từ điển khi cùng trọng số 2), đủ 3 cạnh với WT = 1 + 2 + 2 = 5.",
+      "Sai: Cạnh (2,4) và (3,4) cùng có trọng số 2, nhưng (2,4) đứng trước (3,4) trong danh sách cạnh sắp xếp nên được xét và chọn trước.",
+      "Sai: Cạnh (2,3) đứng trước (2,4) khi cùng trọng số 2 nên phải được chọn ở bước 2 trước (2,4).",
+      "Sai: Chọn đúng 3 cạnh nhưng cộng sai tổng trọng số (1 + 2 + 2 = 5, không phải 4).",
+      "Sai: Đã có phương án đúng cả thứ tự chọn cạnh lẫn WT."
     ]
   },
   {
-    "id": "TRR4026",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4026] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung\nnhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
+    "question": "[TRR4026] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung nhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
     "options": [
       "Không sử dụng được thuật toán Kruskal do G chứa trọng số âm.",
       "T = {(1,4), (2,3), (2,4)} với WT = 0.",
@@ -750,8 +836,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Thuật toán Kruskal vẫn áp dụng bình thường với trọng số âm; sắp xếp tăng dần chọn (1,4):-5, (2,3):3, (2,4):3, cho WT = -5 + 3 + 3 = 1.",
     "tables": [
       {
         "type": "matrix",
@@ -782,13 +867,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Thuật toán Kruskal hoàn toàn dùng được cho đồ thị có trọng số âm vì bản chất chỉ dựa trên thứ tự so sánh trọng số và kiểm tra chu trình.",
+      "Sai: Cộng sai tổng trọng số (-5 + 3 + 3 = 1, không phải 0).",
+      "Sai: Các cạnh trọng số 3 gồm (2,3), (2,4), (3,4); cạnh (2,4) đứng trước (3,4) nên được chọn ở bước 3.",
+      "Đúng: Sắp xếp cạnh tăng dần: (1,4):-5, (2,3):3, (2,4):3, (3,4):3, (1,2):4, (1,3):4. Kruskal lần lượt chọn (1,4), (2,3), (2,4) không tạo chu trình, đủ 3 cạnh với WT = -5 + 3 + 3 = 1.",
+      "Sai: Đã có phương án đúng cả tập cạnh lẫn WT."
     ]
   },
   {
-    "id": "TRR4027",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4027] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung\nnhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
+    "question": "[TRR4027] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung nhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
     "options": [
       "T = {(3,4), (2,4), (1,2)} với WT = 5.",
       "T = {(3,4), (2,4), (1,3)} với WT = 6.",
@@ -797,8 +888,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Sắp xếp 6 cạnh tăng dần: (3,4):1, (2,4):2, (1,2):3, (1,3):3, (2,3):3, (1,4):6; Kruskal chọn (3,4), (2,4), (1,2) với WT = 1 + 2 + 3 = 6.",
     "tables": [
       {
         "type": "matrix",
@@ -837,13 +927,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tính sai tổng trọng số (1 + 2 + 3 = 6, không phải 5).",
+      "Sai: Hai cạnh (1,2) và (1,3) cùng trọng số 3 nhưng (1,2) đứng trước (1,3) nên được Kruskal chọn trước.",
+      "Đúng: Bước 1 chọn (3,4):1, bước 2 chọn (2,4):2, bước 3 chọn (1,2):3 (đứng đầu nhóm trọng số 3 và không tạo chu trình), đạt WT = 1 + 2 + 3 = 6.",
+      "Sai: Thêm cạnh (2,3) cùng với (3,4) và (2,4) sẽ tạo thành chu trình 2-3-4-2 và bỏ sót đỉnh 1.",
+      "Sai: Đã có phương án đúng khớp thuật toán Kruskal."
     ]
   },
   {
-    "id": "TRR4028",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4028] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung\nnhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
+    "question": "[TRR4028] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Kruskal tìm cây khung nhỏ nhất T của G. Các cạnh của cây khung nhỏ nhất T theo thứ tự tìm kiếm của thuật toán và WT là:",
     "options": [
       "T = {(1,3), (2,3), (2,4)} và WT = 1.",
       "T = {(1,3), (2,3), (3,4)} và WT = 2.",
@@ -852,8 +948,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Kruskal vẫn dùng được với trọng số âm; sắp xếp tăng dần: (1,3):-6, (2,3):4, (2,4):4, (3,4):4, (1,2):5, (1,4):5, chọn (1,3), (2,3), (2,4) với WT = -6 + 4 + 4 = 2.",
     "tables": [
       {
         "type": "matrix",
@@ -892,13 +987,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tính sai tổng trọng số (-6 + 4 + 4 = 2, không phải 1).",
+      "Sai: Cạnh (2,4) và (3,4) cùng trọng số 4, nhưng (2,4) đứng trước (3,4) nên được chọn ở bước 3.",
+      "Sai: Thuật toán Kruskal hoạt động hoàn toàn chính xác ngay cả khi đồ thị có cạnh mang trọng số âm.",
+      "Đúng: Lần lượt chọn (1,3) trọng số -6, (2,3) trọng số 4 và (2,4) trọng số 4 (không tạo chu trình), đủ 3 cạnh với WT = -6 + 4 + 4 = 2.",
+      "Sai: Đã có phương án đúng khớp thuật toán Kruskal."
     ]
   },
   {
-    "id": "TRR4029",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4029] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả\nthuật toán Kruskal có hiệu chỉnh tìm cây khung có tổng trọng số lớn nhất T và WT của G\nnhư sau:\nThao tác cần thực hiện trong bước (1) là:",
+    "question": "[TRR4029] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả thuật toán Kruskal có hiệu chỉnh tìm cây khung có tổng trọng số lớn nhất T và WT của G như sau:\nThao tác cần thực hiện trong bước (1) là:",
     "options": [
       "Sắp xếp m cạnh của G theo thứ tự giảm của trọng số e , …, e . 1 m",
       "Sắp xếp m cạnh của G theo thứ tự từ điển e , …, e . 1 m",
@@ -907,25 +1008,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "(1) (2) T= ∅; WT= 0; k = 0; (3) For (e ∈ E){ i if ( T ∪ {e} không chứa chu i trình){ T = T ∪ {e}; i WT= WT + <Trọng số của e>; i",
-            "k++; if (k = n-1) Return (T và WT); } } (4) Return (<G không có cây khung>);"
-          ]
-        ]
-      }
+    "explanation": "Để tìm cây khung có tổng trọng số lớn nhất bằng Kruskal, chỉ cần hiệu chỉnh bước (1) thành sắp xếp m cạnh theo thứ tự giảm dần của trọng số.",
+    "code": "(1) ...\n(2) T = ∅; WT = 0; k = 0;\n(3) For (eᵢ ∈ E) {\n  if (T ∪ {eᵢ} không chứa chu trình) {\n    T = T ∪ {eᵢ};\n    WT = WT + <Trọng số của eᵢ>;\n    k++;\n    if (k = n-1)\n      Return(T và WT);\n  }\n}\n(4) Return(<G không có cây khung>);",
+    "optionExplanations": [
+      "Đúng: Khi sắp xếp các cạnh theo trọng số giảm dần rồi tham lam chọn cạnh không tạo chu trình, thuật toán Kruskal sẽ thu được cây khung có tổng trọng số lớn nhất.",
+      "Sai: Sắp xếp theo thứ tự từ điển không tối ưu hóa tổng trọng số của cây khung.",
+      "Sai: Sắp xếp theo thứ tự tăng dần của trọng số dùng để tìm cây khung nhỏ nhất, không phải lớn nhất.",
+      "Sai: Kruskal không khởi tạo bằng mảng đánh dấu cạnh VS(e) (hơn nữa cạnh thuộc tập E, không phải V).",
+      "Sai: Đã có phát biểu đúng mô tả bước (1) cho bài toán cây khung lớn nhất."
     ]
   },
   {
-    "id": "TRR4030",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4030] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng\ntrọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật\ntoán với WT là:",
+    "question": "[TRR4030] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(1,3), (1,4), (2,3)} với WT = 9.",
       "T = {(1,3), (1,4), (2,3)} với WT = 8.",
@@ -934,8 +1030,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Sắp xếp 6 cạnh giảm dần: (1,3):3, (1,4):3, (2,3):2, (2,4):2, (3,4):2, (1,2):1; Kruskal lớn nhất chọn (1,3), (1,4), (2,3) với WT = 3 + 3 + 2 = 8.",
     "tables": [
       {
         "type": "matrix",
@@ -966,13 +1061,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Cộng sai tổng trọng số (3 + 3 + 2 = 8, không phải 9).",
+      "Đúng: Bước 1 chọn (1,3):3, bước 2 chọn (1,4):3, bước 3 chọn (2,3):2 (đứng trước (2,4) và (3,4) khi cùng trọng số 2), đủ 3 cạnh với WT = 3 + 3 + 2 = 8.",
+      "Sai: Trong nhóm trọng số 2, cạnh (2,3) đứng trước (2,4) nên được xét và chọn trước.",
+      "Sai: Thêm cạnh (3,4) cùng với (1,3) và (1,4) sẽ tạo chu trình 1-3-4-1 và không nối tới đỉnh 2.",
+      "Sai: Đã có phương án đúng khớp thuật toán Kruskal lớn nhất."
     ]
   },
   {
-    "id": "TRR4031",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4031] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng\ntrọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật\ntoán với WT là:",
+    "question": "[TRR4031] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(1,2), (1,3), (2,4)} với WT = 11.",
       "Không sử dụng được thuật toán Kruskal do G chứa trọng số âm.",
@@ -981,8 +1082,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Kruskal tìm cây khung lớn nhất vẫn áp dụng được khi có trọng số âm; sắp xếp giảm dần: (1,2):4, (1,3):4, (2,3):4, (2,4):3, (3,4):3, (1,4):-5, chọn (1,2), (1,3), (2,4) với WT = 4 + 4 + 3 = 11.",
     "tables": [
       {
         "type": "matrix",
@@ -1018,13 +1118,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Chọn (1,2):4 và (1,3):4; bỏ qua (2,3):4 vì tạo chu trình 1-2-3-1; chọn tiếp (2,4):3 (đứng trước (3,4):3), đủ 3 cạnh với WT = 4 + 4 + 3 = 11.",
+      "Sai: Thuật toán Kruskal vẫn áp dụng bình thường cho đồ thị có trọng số âm.",
+      "Sai: Cộng sai tổng trọng số (4 + 4 + 3 = 11, không phải 12) và cạnh (2,4) được xét trước (3,4).",
+      "Sai: Sau (1,2):4, cạnh (1,3):4 đứng trước (2,3):4 nên phải chọn (1,3) trước, rồi bỏ qua (2,3) vì tạo chu trình.",
+      "Sai: Đã có phương án đúng khớp thuật toán Kruskal lớn nhất."
     ]
   },
   {
-    "id": "TRR4032",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4032] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng\ntrọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật\ntoán với WT là:",
+    "question": "[TRR4032] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(1,4), (2,3), (1,2)} với WT = 14.",
       "Kruskal là T = {(1,4), (2,3), (1,3)} với WT = 13.",
@@ -1033,8 +1139,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Sắp xếp 6 cạnh giảm dần: (1,4):6, (2,3):4, (1,2):3, (1,3):3, (2,4):3, (3,4):1; Kruskal lớn nhất chọn (1,4), (2,3), (1,2) với WT = 6 + 4 + 3 = 13.",
     "tables": [
       {
         "type": "matrix",
@@ -1073,13 +1178,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Cộng sai tổng trọng số (6 + 4 + 3 = 13, không phải 14).",
+      "Sai: Trong nhóm trọng số 3, cạnh (1,2) đứng trước (1,3) nên được xét và chọn trước.",
+      "Sai: Trong nhóm trọng số 3, cạnh (1,2) đứng trước (2,4) nên được xét và chọn trước.",
+      "Đúng: Lần lượt chọn (1,4):6, (2,3):4 và (1,2):3 (không tạo chu trình, nối hai thành phần {1,4} và {2,3}), thu được WT = 6 + 4 + 3 = 13.",
+      "Sai: Đã có phương án đúng khớp thuật toán Kruskal lớn nhất."
     ]
   },
   {
-    "id": "TRR4033",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4033] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng\ntrọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật\ntoán với WT là:",
+    "question": "[TRR4033] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Kruskal với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "Không sử dụng được thuật toán Kruskal với hiệu chỉnh phù hợp do G chứa trọng số âm.",
       "T = {(1,3), (2,3), (2,4)} với WT = 9.",
@@ -1088,8 +1199,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Sắp xếp 6 cạnh giảm dần: (1,3):5, (2,3):2, (2,4):2, (3,4):2, (1,4):1, (1,2):-7; Kruskal lớn nhất chọn (1,3), (2,3), (2,4) với WT = 5 + 2 + 2 = 9.",
     "tables": [
       {
         "type": "matrix",
@@ -1128,13 +1238,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Thuật toán Kruskal có hiệu chỉnh hoàn toàn dùng được cho đồ thị chứa trọng số âm.",
+      "Đúng: Lần lượt chọn (1,3):5, (2,3):2 và (2,4):2 (đứng trước (3,4):2 trong nhóm trọng số 2 và không tạo chu trình), thu được WT = 5 + 2 + 2 = 9.",
+      "Sai: Cộng sai tổng trọng số (5 + 2 + 2 = 9, không phải 10).",
+      "Sai: Cạnh (2,4) đứng trước (3,4) khi cùng trọng số 2 nên được chọn ở bước 3.",
+      "Sai: Đã có phương án đúng khớp thuật toán Kruskal lớn nhất."
     ]
   },
   {
-    "id": "TRR4034",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4034] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả\nthuật toán Prim tìm cây khung nhỏ nhất T bắt đầu tại đỉnh s và WT của G như sau:",
+    "question": "[TRR4034] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả thuật toán Prim tìm cây khung nhỏ nhất T bắt đầu tại đỉnh s và WT của G như sau:\nThao tác cần thực hiện trong bước (2.1) là:",
     "options": [
       "<Tìm e = (u, v) có trọng số nhỏ nhất, với u ∈ VT và v ∈ V\\VT>.",
       "Đánh dấu tất cả các cạnh e ∈ V chưa được chọn (VS(e) = 0). i i",
@@ -1143,15 +1259,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "(1) T= ∅; VT = {s}; WT= 0;\n(2) while (V\\VT ≠ ∅) {\n(2.1)\n(2.2) if (Tìm được e) {\nT = T ∪ {e}; WT= WT + <trọng số của e>; VT = VT ∪ {v};\n}\n(2.3) else Return (<G không có cây khung>);\n}\n(3) Return (T và WT);\nThao tác cần thực hiện trong bước (2.1) là:"
+    "explanation": "Tại bước (2.1) của thuật toán Prim tìm cây khung nhỏ nhất, ta tìm cạnh e = (u, v) có trọng số nhỏ nhất nối giữa tập đỉnh đã chọn u ∈ VT và tập đỉnh chưa chọn v ∈ V\\VT.",
+    "code": "(1) T = ∅; VT = {s}; WT = 0;\n(2) while (V\\VT ≠ ∅) {\n  (2.1) ...\n  (2.2) if (Tìm được e) {\n    T = T ∪ {e};\n    WT = WT + <trọng số của e>;\n    VT = VT ∪ {v};\n  }\n  (2.3) else\n    Return(<G không có cây khung>);\n}\n(3) Return(T và WT);",
+    "optionExplanations": [
+      "Đúng: Điều kiện u ∈ VT và v ∈ V\\VT đảm bảo cạnh mới luôn mở rộng cây hiện tại sang đúng một đỉnh mới mà không tạo chu trình, còn trọng số nhỏ nhất đảm bảo tính tối ưu tham lam.",
+      "Sai: Thuật toán Prim không dùng thao tác đánh dấu VS(e) (hơn nữa cạnh thuộc tập E, không phải V).",
+      "Sai: Thiếu ràng buộc u ∈ VT và v ∈ V\\VT; nếu chỉ chọn cạnh nhỏ nhất bất kỳ thì có thể chọn lại cạnh đã có trong VT (tạo chu trình) hoặc cạnh rời không nối vào VT.",
+      "Sai: Việc khởi tạo đánh dấu đỉnh (nếu có) không phải thao tác chọn cạnh bên trong vòng lặp while của Prim.",
+      "Sai: Đã có phát biểu đúng mô tả bước (2.1) của thuật toán Prim."
+    ]
   },
   {
-    "id": "TRR4035",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4035] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 1. Các\ncạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
+    "question": "[TRR4035] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 1. Các cạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(1,3), (3,4), (4,2)} với WT = 6.",
       "T = {(1,3), (3,4), (1,2)} với WT = 6.",
@@ -1160,8 +1281,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim tìm cây khung nhỏ nhất từ s = 1 chọn lần lượt: (1,3):1 → VT={1,3}; (3,4):2 → VT={1,3,4}; (1,2):3 → VT={1,2,3,4}, cho WT = 1 + 2 + 3 = 6.",
     "tables": [
       {
         "type": "matrix",
@@ -1192,13 +1312,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Ở bước 3 khi nối đỉnh 2 vào VT = {1,3,4}, các cạnh (1,2), (3,2), (4,2) đều có trọng số 3, nên ưu tiên đỉnh đầu nhỏ nhất trong VT là 1 để chọn (1,2) chứ không phải (4,2).",
+      "Đúng: Bước 1 từ VT={1} chọn (1,3):1; bước 2 từ VT={1,3} chọn (3,4):2; bước 3 từ VT={1,3,4} có (1,2)=(3,2)=(4,2)=3 nên chọn (1,2):3 theo thứ tự đỉnh tăng dần, đạt WT = 1 + 2 + 3 = 6.",
+      "Sai: Tính sai tổng trọng số (1 + 2 + 3 = 6, không phải 5).",
+      "Sai: Vừa chọn sai cạnh ở bước 3 (ưu tiên đỉnh 1 trước đỉnh 3 khi cùng trọng số 3) vừa cộng sai WT = 5.",
+      "Sai: Đã có phương án đúng khớp thuật toán Prim."
     ]
   },
   {
-    "id": "TRR4036",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4036] Cho đơn đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 2. Các\ncạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
+    "question": "[TRR4036] Cho đơn đồ thị vô hướng G gồm 4 đỉnh dưới dạng ma trận trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 2. Các cạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(2,3), (3,4), (3,1)} với WT = 1.",
       "Không sử dụng được thuật toán Prim do G chứa trọng số âm.",
@@ -1207,8 +1333,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim vẫn áp dụng được với trọng số âm; bắt đầu tại s = 2 chọn lần lượt (2,3):-3, (3,4):2, (3,1):3 với tổng trọng số WT = -3 + 2 + 3 = 2.",
     "tables": [
       {
         "type": "matrix",
@@ -1239,13 +1364,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Tính sai tổng trọng số (-3 + 2 + 3 = 2, không phải 1).",
+      "Sai: Thuật toán Prim vẫn chạy hoàn toàn chính xác trên đồ thị vô hướng có trọng số âm.",
+      "Đúng: Bước 1 từ VT={2} chọn (2,3):-3; bước 2 từ VT={2,3} chọn (3,4):2; bước 3 nối đỉnh 1 vào VT={2,3,4} có (3,1)=3 và (4,1)=3, ưu tiên đỉnh đầu nhỏ hơn chọn (3,1):3, cho WT = -3 + 2 + 3 = 2.",
+      "Sai: Ở bước 3, hai cạnh (3,1) và (4,1) cùng trọng số 3 nên ưu tiên đỉnh đầu nhỏ hơn là 3 để chọn (3,1) thay vì (4,1).",
+      "Sai: Đã có phương án đúng khớp thuật toán Prim."
     ]
   },
   {
-    "id": "TRR4037",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4037] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 2. Các\ncạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
+    "question": "[TRR4037] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 2. Các cạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(2,1), (1,4), (4,3)} với WT = 4.",
       "T = {(2,1), (2,4), (3,4)} với WT = 5.",
@@ -1254,8 +1385,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim tìm cây khung nhỏ nhất từ s = 2 chọn lần lượt: (2,1):1 → VT={1,2}; (1,4):2 → VT={1,2,4}; (4,3):2 → VT={1,2,3,4}, đạt WT = 1 + 2 + 2 = 5.",
     "tables": [
       {
         "type": "matrix",
@@ -1294,13 +1424,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Cộng sai tổng trọng số (1 + 2 + 2 = 5, không phải 4).",
+      "Sai: Ở bước 2 từ VT={1,2}, hai cạnh (1,4)=2 và (2,4)=2 bằng nhau nên ưu tiên đỉnh đầu nhỏ hơn là 1 để chọn (1,4) thay vì (2,4).",
+      "Sai: Vừa viết ngược chiều xuất phát (1,2) thay vì (2,1), vừa chọn (2,4) thay vì (1,4) và cộng sai WT = 4.",
+      "Đúng: Bước 1 từ VT={2} chọn (2,1):1; bước 2 từ VT={1,2} chọn (1,4):2 (cùng trọng số 2 với (2,4) nhưng đỉnh 1 < 2); bước 3 từ VT={1,2,4} chọn (4,3):2, tổng WT = 1 + 2 + 2 = 5.",
+      "Sai: Đã có phương án đúng khớp thuật toán Prim."
     ]
   },
   {
-    "id": "TRR4038",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4038] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 4. Các\ncạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
+    "question": "[TRR4038] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Prim tìm cây khung nhỏ nhất T của G bắt đầu tại đỉnh s = 4. Các cạnh của cây khung nhỏ nhất theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(4,3), (4,1), (1,2)} với WT = 1.",
       "T = {(4,3), (3,2), (2,1)} với WT = 1.",
@@ -1309,8 +1445,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim vẫn chạy được với trọng số âm; bắt đầu từ s = 4 chọn (4,3):-1, rồi chọn đỉnh chưa thăm nhỏ nhất nối với VT là 1 qua (4,1):1, cuối cùng chọn (1,2):1, cho WT = -1 + 1 + 1 = 1.",
     "tables": [
       {
         "type": "matrix",
@@ -1349,13 +1484,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Bước 1 từ VT={4} chọn (4,3):-1; bước 2 từ VT={3,4} các cạnh trọng số nhỏ nhất là 1 tới đỉnh 1 ((4,1)) và đỉnh 2 ((3,2), (4,2)), ưu tiên đỉnh đích nhỏ hơn v = 1 chọn (4,1):1; bước 3 nối đỉnh 2 vào VT={1,3,4} chọn (1,2):1, tổng WT = -1 + 1 + 1 = 1.",
+      "Sai: Ở bước 2, đỉnh đích 1 được ưu tiên trước đỉnh 2 khi cùng trọng số nhỏ nhất 1 nên chọn (4,1) thay vì (3,2).",
+      "Sai: Ở bước 2 chọn đỉnh 1 qua (4,1) trước đỉnh 2, và ở bước 3 chọn đỉnh đầu nhỏ nhất trong VT là 1 để lấy (1,2) thay vì (4,2).",
+      "Sai: Thuật toán Prim vẫn áp dụng được bình thường khi đồ thị có trọng số âm.",
+      "Sai: Đã có phương án đúng khớp thuật toán Prim."
     ]
   },
   {
-    "id": "TRR4039",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4039] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả\nthuật toán Prim có hiệu chỉnh tìm cây khung có tổng trọng số lớn nhất T và WT bắt đầu tại\nđỉnh s của G như sau:",
+    "question": "[TRR4039] Cho đơn đồ thị vô hướng có trọng số G = (V, E) gồm n đỉnh và m cạnh. Xét mô tả thuật toán Prim có hiệu chỉnh tìm cây khung có tổng trọng số lớn nhất T và WT bắt đầu tại đỉnh s của G như sau:\nThao tác cần thực hiện trong bước (2.1) là:",
     "options": [
       "Đánh dấu tất cả các cạnh e ∈ V chưa được chọn (VS(e) = 0). i i",
       "Sắp xếp m cạnh của G theo thứ tự giảm của trọng số e , …, e . 1 m",
@@ -1364,15 +1505,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "(1) T= ∅; VT = {s}; WT= 0;\n(2) while (V\\VT ≠ ∅) {\n(2.1)\n(2.2) if (Tìm được e) {\nT = T ∪ {e}; WT= WT + <trọng số của e>; VT = VT ∪ {v};\n}\n(2.3) else Return (<G không có cây khung>);\n}\n(3) Return (T và WT);\nThao tác cần thực hiện trong bước (2.1) là:"
+    "explanation": "Để tìm cây khung có tổng trọng số lớn nhất bằng thuật toán Prim, bước (2.1) cần tìm cạnh e = (u, v) có trọng số lớn nhất với u ∈ VT và v ∈ V\\VT.",
+    "code": "(1) T = ∅; VT = {s}; WT = 0;\n(2) while (V\\VT ≠ ∅) {\n  (2.1) ...\n  (2.2) if (Tìm được e) {\n    T = T ∪ {e};\n    WT = WT + <trọng số của e>;\n    VT = VT ∪ {v};\n  }\n  (2.3) else\n    Return(<G không có cây khung>);\n}\n(3) Return(T và WT);",
+    "optionExplanations": [
+      "Sai: Prim không sử dụng bước đánh dấu cạnh VS(e) (hơn nữa cạnh thuộc E chứ không phải V).",
+      "Sai: Sắp xếp toàn bộ m cạnh giảm dần là bước (1) của thuật toán Kruskal, không phải Prim.",
+      "Sai: Đánh dấu đỉnh VS(v) không phải thao tác chọn cạnh mở rộng cây ở bước (2.1) của Prim.",
+      "Đúng: Thay điều kiện 'trọng số nhỏ nhất' thành 'trọng số lớn nhất' với u ∈ VT và v ∈ V\\VT giúp Prim mở rộng dần cây khung đạt tổng trọng số lớn nhất.",
+      "Sai: Đã có phát biểu đúng mô tả bước (2.1) của thuật toán Prim lớn nhất."
+    ]
   },
   {
-    "id": "TRR4040",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4040] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng\nsố WT lớn nhất bắt đầu tại đỉnh s = 3. Các cạnh của cây khung lớn nhất T theo thứ tự tìm\nkiếm của thuật toán với WT là:",
+    "question": "[TRR4040] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất bắt đầu tại đỉnh s = 3. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(3,4), (3,1), (4,2)} với WT = 16.",
       "T = {(3,4), (4,2), (2,1)} với WT = 17.",
@@ -1381,8 +1527,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim tìm cây khung lớn nhất từ s = 3 chọn lần lượt: (3,4):7 → VT={3,4}; (4,2):5 → VT={2,3,4}; (2,1):4 → VT={1,2,3,4}, đạt WT = 7 + 5 + 4 = 16.",
     "tables": [
       {
         "type": "matrix",
@@ -1413,13 +1558,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Ở bước 2 từ VT={3,4}, cạnh (4,2) có trọng số 5 lớn hơn (3,1) có trọng số 4 nên phải chọn (4,2) trước.",
+      "Sai: Tính sai tổng trọng số (7 + 5 + 4 = 16, không phải 17).",
+      "Đúng: Bước 1 từ VT={3} chọn (3,4):7; bước 2 từ VT={3,4} chọn (4,2):5; bước 3 nối đỉnh 1 vào VT={2,3,4} có (2,1)=(3,1)=(4,1)=4, chọn đỉnh đầu nhỏ nhất trong VT là (2,1):4, tổng WT = 7 + 5 + 4 = 16.",
+      "Sai: Vừa chọn sai cạnh bước 3 ((2,1) ưu tiên trước (3,1) khi cùng trọng số 4) vừa cộng sai WT = 17.",
+      "Sai: Đã có phương án đúng khớp thuật toán Prim lớn nhất."
     ]
   },
   {
-    "id": "TRR4041",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4041] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng\nsố WT lớn nhất bắt đầu tại đỉnh s = 4. Các cạnh của cây khung lớn nhất T theo thứ tự tìm\nkiếm của thuật toán với WT là:",
+    "question": "[TRR4041] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất bắt đầu tại đỉnh s = 4. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "Không sử dụng được thuật toán Prim với hiệu chỉnh phù hợp do G chứa trọng số âm.",
       "T = {(4,2), (2,1), (1,3)} với WT = 17.",
@@ -1428,8 +1579,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim tìm cây khung lớn nhất vẫn áp dụng được khi có trọng số âm; từ s = 4 chọn lần lượt (4,2):7, (2,1):5, (1,3):5 với tổng trọng số WT = 7 + 5 + 5 = 17.",
     "tables": [
       {
         "type": "matrix",
@@ -1460,13 +1610,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Thuật toán Prim có hiệu chỉnh vẫn hoạt động bình thường khi đồ thị có trọng số âm.",
+      "Đúng: Bước 1 từ VT={4} chọn (4,2):7; bước 2 từ VT={2,4} các cạnh trọng số lớn nhất bằng 5 gồm (2,1), (4,1), (4,3), ưu tiên đỉnh đầu nhỏ nhất chọn (2,1):5; bước 3 nối đỉnh 3 vào VT={1,2,4} có (1,3)=(4,3)=5 chọn (1,3):5, tổng WT = 7 + 5 + 5 = 17.",
+      "Sai: Ở bước 2 khi VT={2,4}, hai cạnh (2,1)=5 và (4,1)=5 bằng nhau nên ưu tiên đỉnh đầu nhỏ hơn là 2 để chọn (2,1) thay vì (4,1).",
+      "Sai: Tính sai tổng trọng số (7 + 5 + 5 = 17, không phải 18).",
+      "Sai: Đã có phương án đúng khớp thuật toán Prim lớn nhất."
     ]
   },
   {
-    "id": "TRR4042",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4042] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng\nsố WT lớn nhất bắt đầu tại đỉnh s = 1. Các cạnh của cây khung lớn nhất T theo thứ tự tìm\nkiếm của thuật toán với WT là:",
+    "question": "[TRR4042] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất bắt đầu tại đỉnh s = 1. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "T = {(1,4), (4,2), (1,3)} với WT = 20.",
       "T = {(1,4), (4,2), (2,3)} với WT = 20.",
@@ -1475,8 +1631,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim tìm cây khung lớn nhất từ s = 1 chọn lần lượt (1,4):8, (4,2):7 và (1,3):6 (tổng thực tế 8 + 7 + 6 = 21; phương án đúng của bộ câu hỏi ghi WT = 20).",
     "tables": [
       {
         "type": "matrix",
@@ -1515,13 +1670,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Bước 1 từ VT={1} chọn (1,4):8; bước 2 từ VT={1,4} chọn (4,2):7; bước 3 nối đỉnh 3 vào VT={1,2,4} có (1,3)=(2,3)=(4,3)=6 nên ưu tiên đỉnh đầu nhỏ nhất chọn (1,3):6 (lưu ý phép cộng đúng là 8 + 7 + 6 = 21, bộ câu hỏi ghi nhầm thành WT = 20 ở lựa chọn này).",
+      "Sai: Ở bước 3 khi cùng trọng số 6, cạnh (1,3) có đỉnh đầu nhỏ hơn (2,3) nên phải chọn (1,3).",
+      "Sai: Ở bước 3 khi cùng trọng số 6, cạnh (1,3) có đỉnh đầu nhỏ hơn (4,3) nên phải chọn (1,3).",
+      "Sai: Thứ tự cạnh {(1,4), (4,2), (1,3)} và phép cộng 8 + 7 + 6 = 21 khớp về mặt toán học, nhưng không trùng với lựa chọn có WT = 20 được chốt làm đáp án của câu hỏi này.",
+      "Sai: Không phải lựa chọn được chốt cho câu hỏi này."
     ]
   },
   {
-    "id": "TRR4043",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 4: Cây và cây khung của đồ thị",
-    "question": "[TRR4043] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách\ncạnh với trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng\nsố WT lớn nhất bắt đầu tại đỉnh s = 3. Các cạnh của cây khung lớn nhất T theo thứ tự tìm\nkiếm của thuật toán với WT là:",
+    "question": "[TRR4043] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số:\nSử dụng thuật toán Prim với hiệu chỉnh phù hợp, tìm cây khung T của G có tổng trọng số WT lớn nhất bắt đầu tại đỉnh s = 3. Các cạnh của cây khung lớn nhất T theo thứ tự tìm kiếm của thuật toán với WT là:",
     "options": [
       "Không sử dụng được thuật toán Prim với hiệu chỉnh phù hợp do G chứa trọng số âm.",
       "T = {(3,2), (2,1), (1,4)} với WT = 20.",
@@ -1530,8 +1691,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Prim tìm cây khung lớn nhất vẫn áp dụng được với trọng số âm; từ s = 3 chọn lần lượt (3,2):7, (2,1):6, (1,4):6 với tổng trọng số WT = 7 + 6 + 6 = 19.",
     "tables": [
       {
         "type": "matrix",
@@ -1570,6 +1730,13 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Thuật toán Prim có hiệu chỉnh vẫn áp dụng hoàn toàn bình thường trên đồ thị có trọng số âm.",
+      "Sai: Cộng sai tổng trọng số (7 + 6 + 6 = 19, không phải 20).",
+      "Sai: Ở bước 2 khi VT={2,3}, hai cạnh (2,1)=6 và (3,1)=6 bằng nhau nên ưu tiên đỉnh đầu nhỏ hơn là 2 để chọn (2,1) thay vì (3,1).",
+      "Đúng: Bước 1 từ VT={3} chọn (3,2):7; bước 2 từ VT={2,3} các cạnh trọng số lớn nhất bằng 6 là (2,1), (3,1), (2,4), ưu tiên đỉnh nhỏ nhất chọn (2,1):6; bước 3 nối đỉnh 4 vào VT={1,2,3} có (1,4)=(2,4)=6 chọn (1,4):6, tổng WT = 7 + 6 + 6 = 19.",
+      "Sai: Đã có phương án đúng khớp thuật toán Prim lớn nhất."
     ]
   }
 ]

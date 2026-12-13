@@ -1,6 +1,5 @@
 [
   {
-    "id": "TRR2001",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2001] Sắp xếp theo thứ tự để thu được đoạn giả mã của thuật toán DFS:",
@@ -12,22 +11,17 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Begin 1. EndIf; 2. EndFor; 3. DFS(v); 4. <Thăm đỉnh u>; // Duyệt đỉnh u",
-            "5. chuaxet[u]:= FALSE; 6. if (chuaxet[v]) then 7. for each v ∈ ke(u) do End."
-          ]
-        ]
-      }
+    "explanation": "Thuật toán DFS đệ quy thăm đỉnh u, đánh dấu đã xét (chuaxet[u] := FALSE), sau đó duyệt các đỉnh kề v ∈ ke(u), nếu v chưa xét thì gọi đệ quy DFS(v) rồi lần lượt đóng EndIf và EndFor (4 → 5 → 7 → 6 → 3 → 1 → 2).",
+    "code": "Begin\n  1. EndIf;\n  2. EndFor;\n  3. DFS(v);\n  4. <Thăm đỉnh u>; // Duyệt đỉnh u\n  5. chuaxet[u]:= FALSE;\n  6. if (chuaxet[v]) then\n  7. for each v ∈ ke(u) do\nEnd.",
+    "optionExplanations": [
+      "Sai: Thứ tự này gọi đệ quy DFS(v) và đóng EndFor trước khi kiểm tra if (chuaxet[v]) và đánh dấu chuaxet[u] := FALSE, sai hoàn toàn cấu trúc lồng khối.",
+      "Sai: Lặp lại dòng 4 hai lần, thiếu lệnh gọi đệ quy DFS(v) (dòng 3) và đặt chuaxet[u] := FALSE bên trong vòng lặp thay vì trước vòng lặp.",
+      "Sai: Đặt lệnh đánh dấu chuaxet[u] := FALSE và DFS(v) trước câu lệnh điều kiện if (chuaxet[v]), đồng thời đóng EndFor trước EndIf.",
+      "Đúng: Quy trình DFS chuẩn là thăm đỉnh u (4), đánh dấu chuaxet[u] := FALSE (5), lặp qua các đỉnh kề v ∈ ke(u) (7), kiểm tra if (chuaxet[v]) (6), gọi đệ quy DFS(v) (3), rồi đóng EndIf (1) và EndFor (2).",
+      "Sai: Đã có một thứ tự khớp chính xác hoàn toàn với giả mã DFS đệ quy (4 → 5 → 7 → 6 → 3 → 1 → 2)."
     ]
   },
   {
-    "id": "TRR2002",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2002] Đoạn giả mã của thuật toán Depth First Search được mô tả dưới đây.\nCần sửa lại dòng mã nào để thu được giả mã chính xác?",
@@ -39,25 +33,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Begin 1. <Thăm đỉnh u>; 2. chuaxet[u]: = TRUE; 3. for each v ∈ ke(u) do 4. if (chuaxet[v]) then",
-            "5. DFS(u); 6. End If; 7. End For; End."
-          ]
-        ]
-      }
+    "explanation": "Trong giả mã DFS đệ quy, cần sửa dòng 2 thành chuaxet[u] := FALSE để đánh dấu u đã thăm và sửa dòng 5 thành DFS(v) để đi sâu sang đỉnh kề v.",
+    "code": "Begin\n  1. <Thăm đỉnh u>;\n  2. chuaxet[u]: = TRUE;\n  3. for each v ∈ ke(u) do\n    4. if (chuaxet[v]) then\n      5. DFS(u);\n    6. End If;\n  7. End For;\nEnd.",
+    "optionExplanations": [
+      "Sai: Đoạn giả mã có hai lỗi nghiêm trọng ở dòng 2 (không đánh dấu u đã thăm) và dòng 5 (gọi lại DFS(u) gây lặp vô hạn).",
+      "Sai: Chỉ sửa dòng 2 là chưa đủ vì dòng 5 vẫn gọi đệ quy DFS(u) thay vì DFS(v), khiến thuật toán không tiến sang đỉnh kề v.",
+      "Đúng: Dòng 2 phải gán chuaxet[u] := FALSE để đánh dấu đỉnh u đã xét, và dòng 5 phải gọi đệ quy DFS(v) để tiếp tục duyệt từ đỉnh kề v.",
+      "Sai: Dòng 3 (duyệt từng đỉnh kề v ∈ ke(u)) và dòng 4 (kiểm tra chuaxet[v]) đều đã viết đúng logic của DFS.",
+      "Sai: Chỉ cần chỉnh sửa đúng hai dòng 2 và 5 là thu được giả mã DFS hoàn chỉnh."
     ]
   },
   {
-    "id": "TRR2003",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2003] Trường hợp đồ thị được biểu diễn dưới dạng danh sách cạnh có n đỉnh, m cạnh, độ phức\ntạp của thuật toán Depth First Search có giá trị là bao nhiêu?",
+    "question": "[TRR2003] Trường hợp đồ thị được biểu diễn dưới dạng danh sách cạnh có n đỉnh, m cạnh, độ phức tạp của thuật toán Depth First Search có giá trị là bao nhiêu?",
     "options": [
       "O(n2)",
       "O(n.m)",
@@ -66,14 +55,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Với đồ thị biểu diễn bằng danh sách cạnh gồm n đỉnh và m cạnh, mỗi đỉnh khi duyệt phải quét toàn bộ m cạnh để tìm các đỉnh kề nên độ phức tạp của DFS là O(n.m).",
+    "optionExplanations": [
+      "Sai: O(n²) là độ phức tạp của DFS khi đồ thị biểu diễn bằng ma trận kề, không phải danh sách cạnh.",
+      "Đúng: Khi dùng danh sách cạnh, tại mỗi đỉnh trong tối đa n đỉnh, thuật toán cần duyệt qua toàn bộ m cạnh để tìm các đỉnh kề nên tổng độ phức tạp là O(n.m).",
+      "Sai: O(n².m) ước lượng quá lớn vì mỗi đỉnh chỉ quét danh sách m cạnh một lần, cho chi phí O(n.m).",
+      "Sai: O(max(n, m)) là độ phức tạp của DFS khi dùng danh sách kề, không phải danh sách cạnh.",
+      "Sai: Giá trị đúng O(n.m) đã xuất hiện trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2004",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2004] Trường hợp đồ thị được biểu diễn dưới dạng danh sách kề có n đỉnh m cạnh, độ phức tạp\ncủa thuật toán Depth First Search có giá trị là bao nhiêu?",
+    "question": "[TRR2004] Trường hợp đồ thị được biểu diễn dưới dạng danh sách kề có n đỉnh m cạnh, độ phức tạp của thuật toán Depth First Search có giá trị là bao nhiêu?",
     "options": [
       "O(n2)",
       "O(n)",
@@ -82,14 +76,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Khi đồ thị biểu diễn bằng danh sách kề gồm n đỉnh và m cạnh, DFS thăm mỗi đỉnh và mỗi cung/cạnh kề đúng số lần hằng số nên có độ phức tạp O(max(n, m)) (tương đương O(n + m)).",
+    "optionExplanations": [
+      "Sai: O(n²) là độ phức tạp khi biểu diễn bằng ma trận kề, không phải danh sách kề.",
+      "Sai: O(n) bỏ qua chi phí duyệt qua toàn bộ các cạnh trong danh sách kề khi m lớn hơn n.",
+      "Sai: O(n.m) là độ phức tạp khi đồ thị biểu diễn bằng danh sách cạnh.",
+      "Đúng: Với danh sách kề, mỗi đỉnh được thăm một lần và mỗi cạnh được xét tối đa hai lần nên độ phức tạp là O(n + m) = O(max(n, m)).",
+      "Sai: Giá trị đúng O(max(n, m)) đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2005",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2005] Trường hợp đồ thị được biểu diễn dưới dạng ma trận kề, độ phức tạp của thuật toán\nDepth First Search có giá trị là bao nhiêu?",
+    "question": "[TRR2005] Trường hợp đồ thị được biểu diễn dưới dạng ma trận kề, độ phức tạp của thuật toán Depth First Search có giá trị là bao nhiêu?",
     "options": [
       "O(n2)",
       "O(n)",
@@ -98,47 +97,38 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Khi đồ thị biểu diễn bằng ma trận kề kích thước n × n, tại mỗi đỉnh DFS phải duyệt cả hàng gồm n phần tử để tìm đỉnh kề nên tổng độ phức tạp là O(n²).",
+    "optionExplanations": [
+      "Đúng: Với ma trận kề cỡ n × n, mỗi đỉnh trong n đỉnh cần quét n cột để xác định các đỉnh kề nên độ phức tạp của DFS là O(n²).",
+      "Sai: O(n) quá nhỏ vì riêng việc tìm đỉnh kề cho một đỉnh trên ma trận kề đã tốn O(n).",
+      "Sai: O(n.m) là độ phức tạp của DFS khi dùng danh sách cạnh.",
+      "Sai: O(max(n, m)) là độ phức tạp của DFS khi dùng danh sách kề.",
+      "Sai: Giá trị đúng O(n²) đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2006",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2006] Sắp xếp theo thứ tự để thu được đoạn giả mã của thuật toán BFS",
     "options": [
-      "8 ->4 → 7 → 6 → 5 → 1 → 2 → 3",
+      "8 → 4 → 7 → 6 → 5 → 1 → 2 → 3",
       "8 → 4 → 6 → 7 → 5 → 2 → 1 → 3",
       "4 → 8 → 7 → 6 → 5 → 1 → 2 → 3",
       "4 → 8 → 6 → 7 → 5 → 2 → 1 → 3",
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Begin (Khởi tạo): Queue = ∅; Push(Queue, u);",
-            "4. s = Pop(Queue); 5. Push(Queue, t); chuaxet[t] = False; 6. if (chuaxet[t]) then 7. for each t ∈ Ke(s) do"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "chuaxet[u] = False; (Lặp): 1. EndIf; 2. EndFor; 3. EndWhile;",
-            "8. while (Queue ≠ ∅) do (Trả kết quả): Return(<Tập đỉnh được duyệt>); End."
-          ]
-        ]
-      }
+    "explanation": "Phần lặp của BFS bắt đầu bằng while (Queue ≠ ∅) (8), lấy đỉnh s = Pop(Queue) (4), duyệt các đỉnh kề t ∈ Ke(s) (7), nếu chuaxet[t] (6) thì đưa t vào hàng đợi và đánh dấu (5), rồi đóng EndIf (1), EndFor (2), EndWhile (3).",
+    "code": "Begin\n  (Khởi tạo):\n    Queue = ∅;\n    Push(Queue, u);\n    chuaxet[u] = False;\n  (Lặp):\n    1. EndIf;\n    2. EndFor;\n    3. EndWhile;\n    4. s = Pop(Queue);\n    5. Push(Queue, t); chuaxet[t] = False;\n    6. if (chuaxet[t]) then\n    7. for each t ∈ Ke(s) do\n    8. while (Queue ≠ ∅) do\n  (Trả kết quả):\n    Return(<Tập đỉnh được duyệt>);\nEnd.",
+    "optionExplanations": [
+      "Đúng: Thứ tự 8 → 4 → 7 → 6 → 5 → 1 → 2 → 3 mở đúng cấu trúc while → Pop → for → if → Push/đánh dấu và đóng lồng nhau theo đúng nguyên tắc trong ra ngoài (EndIf → EndFor → EndWhile).",
+      "Sai: Đặt kiểm tra if (chuaxet[t]) (6) trước vòng lặp for each t ∈ Ke(s) (7) khi biến t chưa xác định, và đóng EndFor (2) trước EndIf (1).",
+      "Sai: Gọi s = Pop(Queue) (4) bên ngoài trước vòng lặp while (8), khiến hàng đợi không được rút phần tử trong các lần lặp sau.",
+      "Sai: Vừa đặt Pop(Queue) trước vòng while, vừa đặt if trước for và đóng EndFor trước EndIf.",
+      "Sai: Thứ tự chính xác 8 → 4 → 7 → 6 → 5 → 1 → 2 → 3 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2007",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2007] Đoạn giả mã của thuật toán Breadth First Search được mô tả dưới đây.\nCần sửa lại dòng mã nào để thu được giả mã chính xác?",
@@ -150,25 +140,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Begin (Khởi tạo): 1. Queue = ∅; 2. Push(Queue, u); 3. chuaxet[u] = False; (Lặp): 4. while (Queue ≠ ∅) do 5. s = Push(Queue); 6. for each t ∈ Ke(s) do",
-            "7. if (chuaxet[t]) then 8. Pop(Queue, t); chuaxet[t] = False; EndIf; EndFor; EndWhile; (Trả kết quả): Return(<Tập đỉnh được duyệt>); End."
-          ]
-        ]
-      }
+    "explanation": "Trong giả mã BFS, thao tác lấy đỉnh đầu hàng đợi ở dòng 5 phải là s = Pop(Queue) và thao tác thêm đỉnh kề vào cuối hàng đợi ở dòng 8 phải là Push(Queue, t).",
+    "code": "Begin\n  (Khởi tạo):\n    1. Queue = ∅;\n    2. Push(Queue, u);\n    3. chuaxet[u] = False;\n  (Lặp):\n    4. while (Queue ≠ ∅) do\n      5. s = Push(Queue);\n      6. for each t ∈ Ke(s) do\n        7. if (chuaxet[t]) then\n          8. Pop(Queue, t); chuaxet[t] = False;\n        EndIf;\n      EndFor;\n    EndWhile;\n  (Trả kết quả):\n    Return(<Tập đỉnh được duyệt>);\nEnd.",
+    "optionExplanations": [
+      "Sai: Hai thao tác hàng đợi Push và Pop ở dòng 5 và dòng 8 đang bị hoán đổi ngược nhau.",
+      "Sai: Dòng 2 (Push(Queue, u)) dùng để đưa đỉnh xuất phát vào hàng đợi là hoàn toàn chính xác.",
+      "Sai: Dòng 2 đã đúng, trong khi lỗi ở dòng 8 (dùng nhầm Pop thay vì Push) lại chưa được sửa.",
+      "Đúng: Dòng 5 cần sửa thành s = Pop(Queue) để lấy đỉnh ra xét, và dòng 8 cần sửa thành Push(Queue, t) để đẩy đỉnh kề chưa xét vào hàng đợi.",
+      "Sai: Chỉ cần sửa đúng hai dòng 5 và 8 là thu được giả mã BFS chuẩn."
     ]
   },
   {
-    "id": "TRR2008",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2008] Trường hợp đồ thị được biểu diễn dưới dạng danh sách cạnh có n đỉnh m cạnh, độ phức\ntạp của thuật toán Breadth First Search có giá trị là bao nhiêu?",
+    "question": "[TRR2008] Trường hợp đồ thị được biểu diễn dưới dạng danh sách cạnh có n đỉnh m cạnh, độ phức tạp của thuật toán Breadth First Search có giá trị là bao nhiêu?",
     "options": [
       "O(n2)",
       "O(n3)",
@@ -177,14 +162,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Khi biểu diễn bằng danh sách cạnh gồm n đỉnh và m cạnh, độ phức tạp của BFS là O(n.m); giá trị này không có trong các lựa chọn cụ thể nên chọn phương án còn lại đều sai.",
+    "optionExplanations": [
+      "Sai: O(n²) là độ phức tạp của BFS khi dùng ma trận kề, không phải danh sách cạnh.",
+      "Sai: O(n³) là đánh giá quá lớn so với chi phí duyệt danh sách cạnh O(n.m).",
+      "Sai: O(n².m) là ước lượng thừa một thừa số n vì mỗi đỉnh chỉ duyệt qua m cạnh một lần.",
+      "Sai: O(max(n, m)) là độ phức tạp của BFS khi dùng danh sách kề.",
+      "Đúng: Độ phức tạp của BFS trên danh sách cạnh là O(n.m), nhưng không có lựa chọn cụ thể nào ghi O(n.m) nên các phương án khác đều sai."
+    ]
   },
   {
-    "id": "TRR2009",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2009] Trường hợp đồ thị được biểu diễn dưới dạng danh sách kề có n đỉnh m cạnh, độ phức tạp\ncủa thuật toán Breadth First Search có giá trị là bao nhiêu?",
+    "question": "[TRR2009] Trường hợp đồ thị được biểu diễn dưới dạng danh sách kề có n đỉnh m cạnh, độ phức tạp của thuật toán Breadth First Search có giá trị là bao nhiêu?",
     "options": [
       "O(n2)",
       "O(n)",
@@ -193,14 +183,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Khi đồ thị biểu diễn bằng danh sách kề gồm n đỉnh và m cạnh, độ phức tạp của BFS là O(max(n, m)) (tức O(n + m)), không trùng với bất kỳ công thức nào được liệt kê.",
+    "optionExplanations": [
+      "Sai: O(n²) là độ phức tạp của BFS trên ma trận kề, không phải danh sách kề.",
+      "Sai: O(n) thiếu thành phần chi phí duyệt qua các cạnh trong danh sách kề.",
+      "Sai: O(n².m) lớn hơn rất nhiều so với độ phức tạp tuyến tính O(n + m) của danh sách kề.",
+      "Sai: O(n.m) là độ phức tạp của BFS trên danh sách cạnh.",
+      "Đúng: Với danh sách kề, BFS có độ phức tạp O(max(n, m)) (tương đương O(n + m)); vì không có lựa chọn nào nêu giá trị này nên các phương án khác đều sai."
+    ]
   },
   {
-    "id": "TRR2010",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2010] Trường hợp đồ thị được biểu diễn dưới dạng ma trận kề, độ phức tạp của thuật toán\nBreadth First Search có giá trị là bao nhiêu?",
+    "question": "[TRR2010] Trường hợp đồ thị được biểu diễn dưới dạng ma trận kề, độ phức tạp của thuật toán Breadth First Search có giá trị là bao nhiêu?",
     "options": [
       "O(n2) (Đ)",
       "O(n)",
@@ -209,14 +204,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Khi đồ thị biểu diễn bằng ma trận kề kích thước n × n, mỗi đỉnh được lấy ra khỏi hàng đợi phải duyệt hết n phần tử trên hàng tương ứng nên độ phức tạp của BFS là O(n²).",
+    "optionExplanations": [
+      "Đúng: Với ma trận kề cỡ n × n, mỗi đỉnh trong n đỉnh phải kiểm tra n cột để tìm các đỉnh kề chưa xét nên tổng độ phức tạp của BFS là O(n²).",
+      "Sai: O(n) chỉ đủ duyệt một hàng của ma trận kề, không đủ cho toàn bộ n đỉnh.",
+      "Sai: O(n².m) quá lớn vì ma trận kề không phụ thuộc vào hệ số nhân m.",
+      "Sai: O(n.m) là độ phức tạp khi biểu diễn bằng danh sách cạnh.",
+      "Sai: Đáp án đúng O(n²) đã xuất hiện trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2011",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2011] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên\ndưới. Đâu là thứ tự duyệt các đỉnh của thuật toán DFS?\n0 1 1 1 1\n1 0 0 0 1\n1 0 0 1 0\n1 0 1 0 1\n1 1 0 1 0",
+    "question": "[TRR2011] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán DFS?\n0 1 1 1 1\n1 0 0 0 1\n1 0 0 1 0\n1 0 1 0 1\n1 1 0 1 0",
     "options": [
       "{1, 2, 5, 4, 3}",
       "{5, 4, 3, 2, 1}",
@@ -225,14 +225,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Từ ma trận kề có Ke(1)={2,3,4,5}, Ke(2)={1,5}, Ke(3)={1,4}, Ke(4)={1,3,5}, Ke(5)={1,2,4}; duyệt DFS từ đỉnh 1 theo thứ tự tăng dần cho kết quả {1, 2, 5, 4, 3}.",
+    "optionExplanations": [
+      "Đúng: Bắt đầu từ 1, chọn đỉnh kề nhỏ nhất là 2; từ 2 đi tới 5 (vì 1 đã thăm); từ 5 đi tới 4; từ 4 đi tới 3, thu được thứ tự DFS là {1, 2, 5, 4, 3}.",
+      "Sai: Thứ tự này bắt đầu từ đỉnh 5 và giảm dần, không phải thứ tự DFS chuẩn xuất phát từ đỉnh 1.",
+      "Sai: Từ đỉnh 1 có đỉnh kề nhỏ nhất là 2 chứ không đi thẳng tới 5 trước.",
+      "Sai: Đỉnh xuất phát mặc định là 1, hơn nữa giữa 2 và 3 không hề có cạnh nối trực tiếp (a[2][3] = 0).",
+      "Sai: Thứ tự DFS đúng {1, 2, 5, 4, 3} đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2012",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2012] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên\ndưới. Đâu là thứ tự duyệt các đỉnh của thuật toán BFS?\n0 0 1 1 1\n0 0 0 1 1\n1 0 0 0 0\n1 1 0 0 1\n1 1 0 1 0",
+    "question": "[TRR2012] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán BFS?\n0 0 1 1 1\n0 0 0 1 1\n1 0 0 0 0\n1 1 0 0 1\n1 1 0 1 0",
     "options": [
       "{1, 2, 3, 4, 5}",
       "{1, 3, 4, 5, 2}",
@@ -241,11 +246,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Từ ma trận kề có Ke(1)={3,4,5}, Ke(2)={4,5}, Ke(3)={1}, Ke(4)={1,2,5}, Ke(5)={1,2,4}; duyệt BFS từ đỉnh 1 theo thứ tự tăng dần cho kết quả {1, 3, 4, 5, 2}.",
+    "optionExplanations": [
+      "Sai: Đỉnh 2 không kề trực tiếp với đỉnh 1 (a[1][2] = 0) nên không thể được thăm ngay sau đỉnh 1.",
+      "Đúng: Bắt đầu từ 1, đưa các đỉnh kề {3, 4, 5} vào hàng đợi; xét 3 không có đỉnh mới; xét 4 đưa đỉnh 2 vào hàng đợi; kết quả duyệt BFS là {1, 3, 4, 5, 2}.",
+      "Sai: Đây là thứ tự duyệt DFS (1 → 3, quay lui 1 → 4 → 2 → 5), không phải BFS vì 5 kề trực tiếp với 1 nên phải được thăm trước 2.",
+      "Sai: Khi duyệt các đỉnh kề của 1 theo thứ tự tăng dần, đỉnh 3 và 4 phải được đưa vào hàng đợi trước đỉnh 5.",
+      "Sai: Thứ tự BFS đúng {1, 3, 4, 5, 2} đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2013",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2013] Cho đồ thị vô hướng G = (V, E) gồm 5 đỉnh dưới dạng danh sách cạnh như bên dưới.\nĐâu là thứ tự duyệt các đỉnh của thuật toán DFS?",
@@ -257,8 +267,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách cạnh thu được Ke(1)={3,4,5}, Ke(2)={4}, Ke(3)={1,4}, Ke(4)={1,2,3,5}, Ke(5)={1,4}; duyệt DFS từ đỉnh 1 theo thứ tự tăng dần cho kết quả {1, 3, 4, 2, 5}.",
     "tables": [
       {
         "type": "matrix",
@@ -289,10 +298,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đỉnh 1 không kề với đỉnh 2 nên không thể đi trực tiếp từ 1 sang 2.",
+      "Sai: Đây là thứ tự duyệt BFS (1 → 3, 4, 5 → 2), không phải DFS vì từ 4 phải đi sâu sang đỉnh kề nhỏ nhất chưa thăm là 2 trước khi sang 5.",
+      "Đúng: Bắt đầu từ 1 chọn đỉnh kề nhỏ nhất là 3; từ 3 đi tới 4; từ 4 chọn đỉnh kề nhỏ nhất chưa thăm là 2; quay lui về 4 đi tới 5, thu được {1, 3, 4, 2, 5}.",
+      "Sai: Từ 1 phải ưu tiên đỉnh kề nhỏ nhất là 3 thay vì 5, và đỉnh 2 không kề với đỉnh 3.",
+      "Sai: Thứ tự DFS đúng {1, 3, 4, 2, 5} đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2014",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2014] Cho đồ thị vô hướng G = (V, E) gồm 5 đỉnh dưới dạng danh sách cạnh như bên dưới.\nĐâu là thứ tự duyệt các đỉnh của thuật toán BFS?",
@@ -304,8 +319,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách cạnh thu được Ke(1)={3,4}, Ke(2)={3,5}, Ke(3)={1,2,4,5}, Ke(4)={1,3}, Ke(5)={2,3}; duyệt BFS từ đỉnh 1 theo thứ tự tăng dần cho kết quả {1, 3, 4, 2, 5}.",
     "tables": [
       {
         "type": "matrix",
@@ -336,13 +350,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đỉnh 2 không kề với đỉnh 1 nên không thể được thăm ngay sau đỉnh 1.",
+      "Sai: Khi xét đỉnh 3, đỉnh kề 2 nhỏ hơn 5 nên 2 phải được đưa vào hàng đợi và duyệt trước 5.",
+      "Sai: Đỉnh 1 chỉ kề với 3 và 4 (không kề với 2) nên 2 không thể đứng ngay sau 1.",
+      "Đúng: Xuất phát từ 1, đưa các đỉnh kề 3 và 4 vào hàng đợi; tiếp theo lấy 3 ra và đưa hai đỉnh kề chưa xét là 2 và 5 vào hàng đợi, cho thứ tự BFS là {1, 3, 4, 2, 5}.",
+      "Sai: Thứ tự BFS đúng {1, 3, 4, 2, 5} đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2015",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2015] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng danh sách kề như bên\ndưới. Đâu là thứ tự duyệt các đỉnh của thuật toán DFS?",
+    "question": "[TRR2015] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng danh sách kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán DFS?",
     "options": [
       "{1, 2, 4, 3, 5}",
       "{5, 3, 4, 2, 1}",
@@ -351,8 +371,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Với Ke(1)={2,4}, Ke(2)={1,3,5}, Ke(3)={2,4}, Ke(4)={1,3}, Ke(5)={2}, duyệt DFS từ đỉnh 1 đi theo nhánh 1 → 2 → 3 → 4 rồi quay lui về 2 để thăm 5, cho thứ tự {1, 2, 3, 4, 5}.",
     "tables": [
       {
         "type": "table",
@@ -372,13 +391,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: {1, 2, 4, 3, 5} là thứ tự duyệt BFS từ đỉnh 1, không phải DFS vì từ 2 phải đi sâu tới 3 trước khi quay lại 4.",
+      "Sai: Thứ tự này xuất phát từ 5 và từ 5 chỉ kề với 2 chứ không kề với 3.",
+      "Sai: Từ 3 có đỉnh kề chưa xét là 4 nên DFS phải đi từ 3 sang 4 trước khi quay lui về 2 để thăm 5.",
+      "Sai: Từ 2 không có cạnh nối trực tiếp với 4 nên sau 2 không thể đi ngay sang 4 theo DFS.",
+      "Đúng: Thứ tự duyệt DFS chính xác từ đỉnh 1 là {1, 2, 3, 4, 5} (1 → 2 → 3 → 4, quay lui 2 → 5), không trùng với bất kỳ phương án liệt kê nào."
     ]
   },
   {
-    "id": "TRR2016",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2016] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng danh sách kề như bên\ndưới. Đâu là thứ tự duyệt các đỉnh của thuật toán BFS?",
+    "question": "[TRR2016] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng danh sách kề như bên dưới. Đâu là thứ tự duyệt các đỉnh của thuật toán BFS?",
     "options": [
       "{1, 2, 4, 3, 5}",
       "{1, 2, 3, 4, 5}",
@@ -387,8 +412,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Với Ke(1)={2,4}, Ke(2)={1,3,5}, Ke(3)={2,4}, Ke(4)={1,3}, Ke(5)={2}, duyệt BFS từ đỉnh 1 thăm lớp 1 gồm {2, 4}, sau đó từ 2 thăm tiếp lớp 2 gồm {3, 5}, thu được {1, 2, 4, 3, 5}.",
     "tables": [
       {
         "type": "table",
@@ -403,13 +427,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Xuất phát từ 1, hàng đợi nhận {2, 4}; lấy 2 ra, đưa các đỉnh kề chưa xét của 2 theo thứ tự tăng dần là 3 rồi 5 vào hàng đợi, thu được thứ tự BFS là {1, 2, 4, 3, 5}.",
+      "Sai: {1, 2, 3, 4, 5} là thứ tự duyệt DFS; theo BFS đỉnh 4 kề trực tiếp với 1 phải được thăm trước đỉnh 3.",
+      "Sai: Đỉnh 5 không kề với 1 và khi xét đỉnh 2, đỉnh 3 phải được đưa vào hàng đợi trước 5.",
+      "Sai: Khi xét đỉnh 2, đỉnh kề 3 nhỏ hơn 5 nên phải duyệt 3 trước 5.",
+      "Sai: Thứ tự BFS đúng {1, 2, 4, 3, 5} đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2017",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2017] Đoạn giả mã dưới đây mô tả ứng dụng thuật toán Breadth First Search để tìm đường đi\ntừ đỉnh nào đến đỉnh nào?",
+    "question": "[TRR2017] Đoạn giả mã dưới đây mô tả ứng dụng thuật toán Breadth First Search để tìm đường đi từ đỉnh nào đến đỉnh nào?",
     "options": [
       "Đỉnh u đến đỉnh v",
       "Đỉnh v đến đỉnh u",
@@ -418,41 +448,41 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "Begin (Khởi tạo): Queue = ∅; Push(Queue, s); chuaxet[s] = False; (Lặp): while (Queue ≠ ∅) do u = Pop(Queue); for each v ∈ Ke(u) do if (chuaxet[v]) then",
-            "Push(Queue, v); chuaxet[v] = False; truoc[v]=u; EndIf; EndFor; EndWhile; (Trả kết quả): Return(<Tập đỉnh được duyệt>); End."
-          ]
-        ]
-      }
+    "explanation": "Đoạn giả mã khởi tạo hàng đợi từ đỉnh s và cập nhật mảng truoc[v] = u mỗi khi mở rộng sang đỉnh v, dùng để tìm đường đi từ đỉnh xuất phát s đến đỉnh đích t bất kỳ (thường là s đến t).",
+    "code": "Begin\n  (Khởi tạo):\n    Queue = ∅; Push(Queue, s);\n    chuaxet[s] = False;\n  (Lặp):\n    while (Queue ≠ ∅) do\n      u = Pop(Queue);\n      for each v ∈ Ke(u) do\n        if (chuaxet[v]) then\n          Push(Queue, v); chuaxet[v] = False;\n          truoc[v] = u;\n        EndIf;\n      EndFor;\n    EndWhile;\n  (Trả kết quả):\n    Return(<Tập đỉnh được duyệt>);\nEnd.",
+    "optionExplanations": [
+      "Sai: u và v chỉ là hai biến cục bộ chạy trong vòng lặp (u lấy từ hàng đợi, v là đỉnh kề của u), không phải cặp đỉnh đầu–cuối của đường đi cần tìm.",
+      "Sai: v và u chỉ là các đỉnh trung gian trong quá trình loang, không phải đỉnh xuất phát và đỉnh đích.",
+      "Sai: s là đỉnh xuất phát (được Push vào Queue ở bước khởi tạo), không phải đỉnh đích.",
+      "Sai: s là đỉnh bắt đầu duyệt BFS, không phải đích đến của đường đi.",
+      "Đúng: Giả mã tìm đường đi từ đỉnh xuất phát s đến đỉnh đích t (nhờ mảng truy vết truoc[v] = u), không khớp với các cặp đỉnh đầu–cuối nêu trong các lựa chọn còn lại."
     ]
   },
   {
-    "id": "TRR2018",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2018] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng ma trận kề như bên dưới.\nSử dụng thuật toán BFS để tìm kiếm đường đi từ đỉnh 1 đến đỉnh 8?\n0 1 1 1 0 0 0 0\n1 0 1 1 0 1 0 0\n1 1 0 1 1 0 0 0\n1 1 1 0 0 0 1 0\n0 0 1 0 0 1 1 1\n0 1 0 0 1 0 1 0\n0 0 0 1 1 1 0 1\n0 0 0 0 1 0 1 0",
     "options": [
-      "1 → 2 → 3-> 4 → 7 → 5 → 8",
+      "1 → 2 → 3 → 4 → 7 → 5 → 8",
       "1 → 4 → 7 → 8",
       "1 → 3 → 5 → 8",
       "1 → 2 → 6 → 5 → 8",
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Duyệt BFS từ đỉnh 1 theo thứ tự tăng dần: lớp 1 là {2, 3, 4}, lớp 2 từ 2→{6}, từ 3→{5}, từ 4→{7}; khi xét 5 (đứng trước 7 trong hàng đợi) tìm thấy 8 nên truoc[8]=5, truoc[5]=3, truoc[3]=1, cho đường đi 1 → 3 → 5 → 8.",
+    "optionExplanations": [
+      "Sai: 1 → 2 → 3 → 4 → 7 → 5 → 8 là đường đi DFS đi sâu theo nhánh, không phải đường đi ngắn nhất theo số cạnh của BFS.",
+      "Sai: Tuy 1 → 4 → 7 → 8 cũng có độ dài 3 cạnh, nhưng trong hàng đợi BFS đỉnh 3 được xét trước 4 nên 5 được thăm trước 7, do đó 8 được gán truoc[8] = 5 thay vì 7.",
+      "Đúng: BFS từ 1 đưa {2, 3, 4} vào hàng đợi, tiếp theo mở rộng 2→6, 3→5, 4→7; vì 5 đứng trước 7 trong hàng đợi nên 8 được thăm từ 5, truy vết mảng truoc cho đường đi 1 → 3 → 5 → 8.",
+      "Sai: Đường đi này dài 4 cạnh, không phải đường đi ngắn nhất mà BFS tìm được (chỉ 3 cạnh).",
+      "Sai: Đường đi đúng theo BFS là 1 → 3 → 5 → 8 đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2019",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2019] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng danh sách cạnh như bên\ndưới. Sử dụng thuật toán BFS tìm kiếm đường đi từ đỉnh 1 đến đỉnh 6?",
+    "question": "[TRR2019] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng danh sách cạnh như bên dưới. Sử dụng thuật toán BFS tìm kiếm đường đi từ đỉnh 1 đến đỉnh 6?",
     "options": [
       "1 → 2 → 7 → 5 → 3 → 6",
       "1 → 6",
@@ -461,8 +491,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Trong danh sách cạnh có trực tiếp cạnh (1, 6), nên ngay ở lớp kề đầu tiên của BFS từ đỉnh 1, đỉnh 6 được thăm trực tiếp từ 1 với đường đi ngắn nhất 1 → 6.",
     "tables": [
       {
         "type": "matrix",
@@ -510,10 +539,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: 1 → 2 → 7 → 5 → 3 → 6 là đường đi dài 5 cạnh theo nhánh DFS, không phải đường đi ngắn nhất của BFS.",
+      "Đúng: Vì tồn tại cạnh trực tiếp (1, 6) trong danh sách cạnh, BFS từ đỉnh 1 đưa {2, 3, 6} vào hàng đợi ngay ở bước đầu tiên và gán truoc[6] = 1, cho đường đi 1 → 6.",
+      "Sai: Đường đi dài 5 cạnh này đi vòng qua 2, 7, 5, 8 thay vì dùng cạnh trực tiếp (1, 6).",
+      "Sai: Đường đi dài 4 cạnh này không phải đường đi ít cạnh nhất từ 1 đến 6.",
+      "Sai: Đường đi BFS đúng 1 → 6 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2020",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2020] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng ma trận kề như bên dưới.\nSử dụng thuật toán DFS để tìm kiếm đường đi từ đỉnh 1 đến đỉnh 8?\n0 1 1 1 0 0 0 0\n1 0 1 1 0 1 0 0\n1 1 0 1 1 0 0 0\n1 1 1 0 0 0 1 0\n0 0 1 0 0 1 1 1\n0 1 0 0 1 0 1 0\n0 0 0 1 1 1 0 1\n0 0 0 0 1 0 1 0",
@@ -525,11 +560,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Duyệt DFS từ đỉnh 1 theo thứ tự tăng dần trên ma trận kề đi theo nhánh 1 → 2 → 3 → 4 → 7 → 5 → 8 (vì từ 3 ưu tiên 4 trước 5, từ 4 đi 7, từ 7 đi 5 trước 6 và 8, từ 5 đi 6 rồi quay lui sang 8), không có trong các lựa chọn liệt kê.",
+    "optionExplanations": [
+      "Sai: Từ 3 có đỉnh kề chưa thăm là 4 và 5, DFS ưu tiên đỉnh nhỏ hơn là 4 trước nên không đi thẳng 3 → 5.",
+      "Sai: Từ 1 có đỉnh kề nhỏ nhất là 2, DFS không bỏ qua 2 và 3 để đi thẳng 1 → 4.",
+      "Sai: 1 → 3 → 5 → 8 là đường đi của BFS, không phải đường đi DFS từ đỉnh 1.",
+      "Sai: Từ 2 có đỉnh kề chưa thăm nhỏ nhất là 3 nên DFS đi sang 3 thay vì sang 6.",
+      "Đúng: Theo DFS ưu tiên đỉnh nhỏ nhất, đường đi tìm được là 1 → 2 → 3 → 4 → 7 → 5 → 8 (3→4→7→5→8), không trùng với bất kỳ phương án liệt kê nào."
+    ]
   },
   {
-    "id": "TRR2021",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2021] Đồ thị vô hướng G = (V, E) gồm 8 đỉnh biểu diễn dưới dạng danh sách kề như bên dưới.\nSử dụng thuật toán DFS tìm kiếm đường đi từ đỉnh 1 đến đỉnh 8?",
@@ -541,8 +581,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Duyệt DFS từ đỉnh 1 theo thứ tự tăng dần: 1 → 2 → 4 (ngõ cụt, quay lui về 2) → 7 → 5 → 3 → 6 → 8, nên đường đi từ 1 đến 8 là 1 → 2 → 7 → 5 → 3 → 6 → 8.",
     "tables": [
       {
         "type": "table",
@@ -557,13 +596,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ 1 đi 2; từ 2 thăm 4 (cụt) rồi quay lui đi 7; từ 7 đi 5; từ 5 chọn đỉnh kề nhỏ nhất là 3; từ 3 đi 6; từ 6 đi 8, thu được đường đi 1 → 2 → 7 → 5 → 3 → 6 → 8.",
+      "Sai: 1 → 6 → 8 là đường đi ngắn nhất theo BFS, không phải đường đi DFS vì từ 1 phải đi sang đỉnh kề nhỏ nhất là 2 trước.",
+      "Sai: Tại đỉnh 5 có các đỉnh kề chưa thăm là {3, 8}, DFS chọn đỉnh nhỏ hơn là 3 trước thay vì đi thẳng sang 8.",
+      "Sai: Từ 1 phải ưu tiên đỉnh kề nhỏ nhất là 2 trước khi xét đỉnh 3.",
+      "Sai: Đường đi DFS đúng 1 → 2 → 7 → 5 → 3 → 6 → 8 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2022",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2022] Đoạn giả mã dưới đây mô tả thuật toán duyệt các thành phần liên thông của đồ thị vô\nhướng G có n đỉnh. Giá trị của X là bao nhiêu?",
+    "question": "[TRR2022] Đoạn giả mã dưới đây mô tả thuật toán duyệt các thành phần liên thông của đồ thị vô hướng G có n đỉnh. Giá trị của X là bao nhiêu?",
     "options": [
       "n",
       "n+1",
@@ -572,15 +617,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "solt =0; //Khởi tạo giá trị số thành phần liên thông\nfor(u=1; u<=X; u++)\nif(chuaxet[u]) then\nsolt = solt+1;\nBFS(u);\nendif;\nendfor;\nReturn(solt);"
+    "explanation": "Để đếm toàn bộ số thành phần liên thông của đồ thị có n đỉnh (đánh số từ 1 đến n), vòng lặp ngoài phải duyệt u từ 1 đến n, do đó X = n.",
+    "code": "solt = 0; // Khởi tạo giá trị số thành phần liên thông\nfor (u = 1; u <= X; u++)\n  if (chuaxet[u]) then\n    solt = solt + 1;\n    BFS(u);\n  endif;\nendfor;\nReturn(solt);",
+    "optionExplanations": [
+      "Đúng: Đồ thị có n đỉnh đánh số từ 1 đến n, nên vòng lặp for (u = 1; u <= n; u++) đảm bảo kiểm tra đủ mọi đỉnh để không bỏ sót thành phần liên thông nào.",
+      "Sai: Nếu X = n + 1, vòng lặp sẽ truy cập vượt quá số đỉnh của đồ thị (đỉnh n + 1 không tồn tại).",
+      "Sai: Nếu X = n - 1, thuật toán sẽ bỏ sót đỉnh n trong trường hợp đỉnh n nằm ở một thành phần liên thông riêng (ví dụ đỉnh cô lập).",
+      "Sai: Nếu X = n - 2, thuật toán sẽ bỏ sót hai đỉnh cuối cùng là n - 1 và n.",
+      "Sai: Giá trị đúng X = n đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2023",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2023] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề\nnhư dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 0 0\n1 0 0 0 0 0\n0 0 1 0 0 0",
+    "question": "[TRR2023] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 0 0\n1 0 0 0 0 0\n0 0 1 0 0 0",
     "options": [
       "0",
       "1",
@@ -589,14 +639,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Từ ma trận kề, đồ thị gồm các cạnh (1, 5), (2, 3), (3, 6) và đỉnh 4 cô lập, chia thành đúng 3 thành phần liên thông: {1, 5}, {2, 3, 6} và {4}.",
+    "optionExplanations": [
+      "Sai: Một đồ thị có 6 đỉnh (tập đỉnh khác rỗng) luôn có ít nhất 1 thành phần liên thông, không thể bằng 0.",
+      "Sai: Đồ thị không liên thông vì chẳng hạn không có đường đi giữa đỉnh 1 và đỉnh 2.",
+      "Sai: Ngoài hai thành phần {1, 5} và {2, 3, 6}, đỉnh 4 có hàng và cột toàn số 0 tạo thành thành phần liên thông thứ 3.",
+      "Đúng: Đồ thị có 3 thành phần liên thông rời nhau là {1, 5}, {2, 3, 6} và đỉnh cô lập {4}.",
+      "Sai: Số thành phần liên thông đúng bằng 3 đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2024",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2024] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề\nnhư dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 1 1\n1 0 0 1 0 0\n0 0 1 1 0 0",
+    "question": "[TRR2024] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 1 1\n1 0 0 1 0 0\n0 0 1 1 0 0",
     "options": [
       "0",
       "1",
@@ -605,14 +660,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Từ ma trận kề có các cạnh (1, 5), (5, 4), (4, 6), (6, 3), (3, 2) tạo thành một đường đi qua cả 6 đỉnh nên đồ thị liên thông và có đúng 1 thành phần liên thông.",
+    "optionExplanations": [
+      "Sai: Đồ thị có 6 đỉnh không thể có 0 thành phần liên thông.",
+      "Đúng: Đường đi 1 – 5 – 4 – 6 – 3 – 2 kết nối toàn bộ 6 đỉnh, do đó đồ thị có đúng 1 thành phần liên thông.",
+      "Sai: Cạnh (4, 5) và (4, 6) đã nối cụm {1, 5} với cụm {2, 3, 6} thành một khối liên thông duy nhất.",
+      "Sai: Tất cả 6 đỉnh đều nối thông với nhau, không tách thành 3 thành phần rời nhau.",
+      "Sai: Giá trị đúng bằng 1 đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2025",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2025] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề\nnhư dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 0 1\n1 0 0 0 0 0\n0 0 1 1 0 0",
+    "question": "[TRR2025] Cho đơn đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng ma trận kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?\n0 0 0 0 1 0\n0 0 1 0 0 0\n0 1 0 0 0 1\n0 0 0 0 0 1\n1 0 0 0 0 0\n0 0 1 1 0 0",
     "options": [
       "0",
       "1",
@@ -621,14 +681,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Từ ma trận kề có các cạnh (1, 5) và (2, 3), (3, 6), (6, 4), chia đồ thị thành 2 thành phần liên thông rời nhau là {1, 5} và {2, 3, 4, 6}.",
+    "optionExplanations": [
+      "Sai: Đồ thị khác rỗng luôn có ít nhất 1 thành phần liên thông.",
+      "Sai: Không có cạnh nào nối giữa nhóm {1, 5} và nhóm {2, 3, 4, 6} nên đồ thị không liên thông.",
+      "Đúng: Đồ thị phân hoạch thành đúng 2 thành phần liên thông là {1, 5} (cạnh (1, 5)) và {2, 3, 4, 6} (đường đi 2 – 3 – 6 – 4).",
+      "Sai: Đỉnh 4 nối với đỉnh 6 nên gộp chung vào thành phần {2, 3, 4, 6}, không phải đỉnh cô lập.",
+      "Sai: Số thành phần liên thông đúng bằng 2 đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2026",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2026] Đồ thị vô hướng G = (V, E) gồm 10 đỉnh và 10 cạnh được biểu diễn dưới dạng danh sách\ncạnh như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
+    "question": "[TRR2026] Đồ thị vô hướng G = (V, E) gồm 10 đỉnh và 10 cạnh được biểu diễn dưới dạng danh sách cạnh như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "1",
       "2",
@@ -637,8 +702,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Các cạnh chia 10 đỉnh thành cụm {1, 2, 3, 4}, cụm {6, 7, 8, 9, 10} và đỉnh 5 không xuất hiện trong cạnh nào (đỉnh cô lập), nên có 3 thành phần liên thông.",
     "tables": [
       {
         "type": "matrix",
@@ -681,13 +745,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không có cạnh nối giữa {1, 2, 3, 4}, {5} và {6, 7, 8, 9, 10} nên đồ thị không liên thông.",
+      "Sai: Đỉnh 5 là đỉnh cô lập (bậc 0), tạo thành thành phần liên thông thứ 3 bên cạnh hai cụm lớn.",
+      "Đúng: Đồ thị gồm đúng 3 thành phần liên thông: {1, 2, 3, 4}, đỉnh cô lập {5} và {6, 7, 8, 9, 10}.",
+      "Sai: Trong cụm {6, 7, 8, 9, 10} mọi đỉnh đều nối thông nhau qua đỉnh 7 và chu trình 7–8–10–9–7 nên tổng cộng chỉ có 3 thành phần.",
+      "Sai: Giá trị đúng bằng 3 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2027",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2027] Đồ thị vô hướng G = (V, E) gồm 10 đỉnh và 10 cạnh được biểu diễn dưới dạng danh sách\ncạnh như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
+    "question": "[TRR2027] Đồ thị vô hướng G = (V, E) gồm 10 đỉnh và 10 cạnh được biểu diễn dưới dạng danh sách cạnh như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "1",
       "2",
@@ -696,8 +766,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Cạnh (3, 5) nối đỉnh 5 vào cụm {1, 2, 3, 4}, nên 10 đỉnh chia thành đúng 2 thành phần liên thông: {1, 2, 3, 4, 5} và {6, 7, 8, 9, 10}.",
     "tables": [
       {
         "type": "matrix",
@@ -740,13 +809,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không có cạnh nào nối giữa tập {1, 2, 3, 4, 5} và tập {6, 7, 8, 9, 10} nên đồ thị không thể có 1 thành phần liên thông.",
+      "Đúng: Đồ thị gồm 2 thành phần liên thông rời nhau là {1, 2, 3, 4, 5} và {6, 7, 8, 9, 10}.",
+      "Sai: Đỉnh 5 đã nối với đỉnh 3 bằng cạnh (3, 5) nên không còn là đỉnh cô lập.",
+      "Sai: Cả hai cụm {1..5} và {6..10} đều liên thông bên trong nên không tách thành 4 thành phần.",
+      "Sai: Giá trị đúng bằng 2 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2028",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2028] Đồ thị vô hướng G = (V, E) gồm 10 đỉnh và 10 cạnh được biểu diễn dưới dạng danh sách\ncạnh như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
+    "question": "[TRR2028] Đồ thị vô hướng G = (V, E) gồm 10 đỉnh và 10 cạnh được biểu diễn dưới dạng danh sách cạnh như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "1",
       "2",
@@ -755,8 +830,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Cạnh (2, 6) kết nối cụm {1, 2, 3, 4, 5} với cụm {6, 7, 8, 9, 10}, giúp toàn bộ 10 đỉnh liên thông với nhau nên chỉ có 1 thành phần liên thông.",
     "tables": [
       {
         "type": "matrix",
@@ -799,10 +873,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Nhờ cạnh cầu (2, 6), hai nhóm đỉnh {1, 2, 3, 4, 5} và {6, 7, 8, 9, 10} nối liền thành 1 thành phần liên thông duy nhất.",
+      "Sai: Cạnh (2, 6) đã ghép hai nhóm đỉnh thành một khối duy nhất nên không còn 2 thành phần rời nhau.",
+      "Sai: Không có đỉnh cô lập hay cụm tách rời nào trong đồ thị.",
+      "Sai: Toàn bộ 10 đỉnh đều đi được tới nhau nên số thành phần liên thông là 1, không phải 4.",
+      "Sai: Giá trị đúng bằng 1 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2029",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2029] Đồ thị vô hướng G = (V,E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách kề như dưới.\nSố thành phần liên thông của đồ thị là bao nhiêu?",
@@ -814,8 +894,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách kề, mọi đỉnh từ 1 đến 6 đều nối thông nhau (ví dụ 1–2–4–6 và 1–3–4–5) nên đồ thị chỉ có 1 thành phần liên thông, không có trong các lựa chọn {2, 3, 4, 5}.",
     "tables": [
       {
         "type": "table",
@@ -834,13 +913,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đồ thị liên thông toàn bộ 6 đỉnh, không bị tách thành 2 thành phần.",
+      "Sai: Tất cả 6 đỉnh đều thuộc cùng một thành phần liên thông duy nhất.",
+      "Sai: Số thành phần liên thông là 1 chứ không phải 4.",
+      "Sai: Số thành phần liên thông là 1 chứ không phải 5.",
+      "Đúng: Đồ thị liên thông gồm duy nhất 1 thành phần liên thông {1, 2, 3, 4, 5, 6}, trong khi các lựa chọn số chỉ gồm 2, 3, 4, 5 nên các phương án khác đều sai."
     ]
   },
   {
-    "id": "TRR2030",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2030] Đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng danh sách kề như dưới. Số thành\nphần liên thông của đồ thị là bao nhiêu?",
+    "question": "[TRR2030] Đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng danh sách kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "2",
       "3",
@@ -849,8 +934,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Danh sách kề chia 6 đỉnh thành hai tập không có cạnh nối với nhau là {1, 2, 3, 4} và {5, 6}, nên đồ thị có đúng 2 thành phần liên thông.",
     "tables": [
       {
         "type": "table",
@@ -869,13 +953,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Nhóm {1, 2, 3, 4} liên thông với nhau và nhóm {5, 6} chỉ nối với nhau qua cạnh (5, 6), tạo thành đúng 2 thành phần liên thông.",
+      "Sai: Không có đỉnh cô lập nào tách riêng nên không có tới 3 thành phần liên thông.",
+      "Sai: Các đỉnh 1, 2, 3, 4 đều nối thông nhau và 5 nối với 6 nên chỉ có 2 thành phần.",
+      "Sai: Số thành phần liên thông là 2 chứ không phải 5.",
+      "Sai: Giá trị đúng bằng 2 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2031",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2031] Đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng danh sách kề như dưới. Số thành\nphần liên thông của đồ thị là bao nhiêu?",
+    "question": "[TRR2031] Đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng danh sách kề như dưới. Số thành phần liên thông của đồ thị là bao nhiêu?",
     "options": [
       "1",
       "2",
@@ -884,8 +974,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Danh sách kề cho tam giác {1, 2, 3}, đỉnh cô lập {4} (Ke(4) = ∅) và cạnh rời {5, 6}, nên đồ thị có đúng 3 thành phần liên thông.",
     "tables": [
       {
         "type": "table",
@@ -904,13 +993,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đỉnh 4 cô lập và cặp {5, 6} tách rời với {1, 2, 3} nên đồ thị không liên thông.",
+      "Sai: Ngoài {1, 2, 3} và {5, 6}, đỉnh cô lập {4} cũng là một thành phần liên thông riêng.",
+      "Đúng: Đồ thị gồm 3 thành phần liên thông là {1, 2, 3}, đỉnh cô lập {4} và {5, 6}.",
+      "Sai: Ba đỉnh 1, 2, 3 tạo thành một thành phần và hai đỉnh 5, 6 tạo thành một thành phần nên tổng cộng chỉ có 3 thành phần.",
+      "Sai: Giá trị đúng bằng 3 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2032",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2032] Sắp xếp theo thứ tự để thu được đoạn giả mã mô tả thuật toán duyệt các cạnh cầu của\nđồ thị:",
+    "question": "[TRR2032] Sắp xếp theo thứ tự để thu được đoạn giả mã mô tả thuật toán duyệt các cạnh cầu của đồ thị:",
     "options": [
       "1 → 6 → 4 → 3 → 5 → 2",
       "2 → 1 → 6 → 5 → 4 → 3",
@@ -919,25 +1014,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "// Duyet_Cau G=<V, E> ReInit(); //∀u ∈ V: chuaxet[u] = True; for each e ∈ E do 1. E = E ∪{e};",
-            "2. ReInit(); 3. endif; 4. <e là cầu>; 5. E = E\\{e}; 6. if(DFS(1) ≠ V) then endfor"
-          ]
-        ]
-      }
+    "explanation": "Để kiểm tra cạnh e có phải cạnh cầu không, cần loại e khỏi E (5), kiểm tra if(DFS(1) ≠ V) (6), kết luận e là cầu (4), đóng endif (3), khôi phục cạnh e vào E (1) và gọi ReInit() cho lượt tiếp theo (2): 5 → 6 → 4 → 3 → 1 → 2.",
+    "code": "// Duyet_Cau G=<V, E>\nReInit(); // ∀u ∈ V: chuaxet[u] = True;\nfor each e ∈ E do\n  1. E = E ∪ {e};\n  2. ReInit();\n  3. endif;\n  4. <e là cầu>;\n  5. E = E \\ {e};\n  6. if (DFS(1) ≠ V) then\nendfor",
+    "optionExplanations": [
+      "Sai: Dòng 1 (thêm lại cạnh e vào E) phải thực hiện sau khi kiểm tra xong, không thể làm trước khi loại cạnh e (dòng 5).",
+      "Sai: Đặt ReInit() và E = E ∪ {e} ở đầu vòng lặp, đồng thời đặt lệnh loại cạnh (5) bên trong nhánh if sau khi đã gọi DFS(1).",
+      "Sai: Đặt ReInit() (2) vào giữa nhánh if trước khi kết luận e là cầu, trong khi mảng chuaxet cần được reset ở cuối mỗi lượt lặp sau khi khôi phục E.",
+      "Đúng: Quy trình chuẩn cho mỗi cạnh e ∈ E là xóa tạm e (5), kiểm tra tính liên thông bằng DFS(1) ≠ V (6), báo e là cầu (4), đóng endif (3), thêm lại e vào E (1) và khởi tạo lại mảng chuaxet (2).",
+      "Sai: Thứ tự đúng 5 → 6 → 4 → 3 → 1 → 2 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2033",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2033] Đồ thị G = (V, E) gồm 13 đỉnh được biểu diễn dưới dạng danh sách kề như dưới. Cạnh\nnào dưới đây không phải là cạnh cầu?",
+    "question": "[TRR2033] Đồ thị G = (V, E) gồm 13 đỉnh được biểu diễn dưới dạng danh sách kề như dưới. Cạnh nào dưới đây không phải là cạnh cầu?",
     "options": [
       "Cạnh (3, 4)",
       "Cạnh (11, 12)",
@@ -946,8 +1036,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Cạnh (3, 4) nằm trên chu trình 1 – 3 – 4 – 2 – 1 nên khi bỏ (3, 4) đồ thị vẫn giữ nguyên số thành phần liên thông, do đó (3, 4) không phải là cạnh cầu.",
     "tables": [
       {
         "type": "table",
@@ -966,13 +1055,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Cạnh (3, 4) thuộc chu trình 1 – 3 – 4 – 2 – 1 nên việc xóa cạnh này không làm tăng số thành phần liên thông; nó không phải cạnh cầu.",
+      "Sai: Đỉnh 12 có bậc 1 (chỉ kề với 11) nên (11, 12) là cạnh cầu (xóa đi làm cô lập đỉnh 12).",
+      "Sai: Bỏ cạnh (5, 10) tách thành phần {5, 9, 10, 8} thành hai phần {5, 9} và {10, 8} nên (5, 10) là cạnh cầu.",
+      "Sai: Đỉnh 7 có bậc 1 (chỉ kề với 6) nên (6, 7) là cạnh cầu.",
+      "Sai: Đã có đúng một cạnh không phải cạnh cầu trong các lựa chọn là cạnh (3, 4)."
     ]
   },
   {
-    "id": "TRR2034",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2034] Đồ thị G=<V, E> gồm 13 đỉnh được biểu diễn ở hình dưới. Đồ thị có bao nhiêu cạnh\ncầu?",
+    "question": "[TRR2034] Đồ thị G=<V, E> gồm 13 đỉnh được biểu diễn ở hình dưới. Đồ thị có bao nhiêu cạnh cầu?",
     "options": [
       "3",
       "4",
@@ -981,15 +1076,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 445 232\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"129.4\" y1=\"118.3\" x2=\"198.6\" y2=\"95.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"107.3\" y1=\"116.5\" x2=\"58.7\" y2=\"91.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"121.2\" y1=\"133.6\" x2=\"128.8\" y2=\"160.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"200.6\" y1=\"84.5\" x2=\"144.4\" y2=\"39.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"214.9\" y1=\"81.0\" x2=\"230.1\" y2=\"47.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"58.2\" y1=\"79.7\" x2=\"124.8\" y2=\"38.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"147.0\" y1=\"32.5\" x2=\"223.0\" y2=\"35.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"246.1\" y1=\"40.5\" x2=\"298.9\" y2=\"61.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"143.7\" y1=\"174.5\" x2=\"194.3\" y2=\"185.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"122.3\" y1=\"179.0\" x2=\"94.7\" y2=\"199.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"306.1\" y1=\"119.9\" x2=\"253.9\" y2=\"128.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"324.1\" y1=\"128.4\" x2=\"345.9\" y2=\"165.6\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"359.3\" y1=\"166.5\" x2=\"390.7\" y2=\"125.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"135\" cy=\"32\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"36.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"235\" cy=\"36\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"235\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"310\" cy=\"66\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"310\" y=\"70.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"48\" cy=\"86\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"48\" y=\"90.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"210\" cy=\"92\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"210\" y=\"96.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"118\" cy=\"122\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"118\" y=\"126.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"132\" cy=\"172\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"132\" y=\"176.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">11</text><circle cx=\"85\" cy=\"206\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"85\" y=\"210.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">13</text><circle cx=\"206\" cy=\"188\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"206\" y=\"192.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">12</text><circle cx=\"242\" cy=\"130\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"242\" y=\"134.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"318\" cy=\"118\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"318\" y=\"122.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"352\" cy=\"176\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"352\" y=\"180.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text><circle cx=\"398\" cy=\"116\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"398\" y=\"120.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text></svg>"
+    "explanation": "Đồ thị trên hình có 13 cạnh, trong đó 6 cạnh thuộc hai chu trình (1-2-4-3-1 và 2-4-6-2) không phải cạnh cầu, còn lại 7 cạnh cầu là (1, 11), (11, 12), (11, 13), (6, 7), (5, 9), (5, 10), (8, 10).",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 445 232\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"129.4\" y1=\"118.3\" x2=\"198.6\" y2=\"95.7\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"107.3\" y1=\"116.5\" x2=\"58.7\" y2=\"91.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"121.2\" y1=\"133.6\" x2=\"128.8\" y2=\"160.4\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"200.6\" y1=\"84.5\" x2=\"144.4\" y2=\"39.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"214.9\" y1=\"81.0\" x2=\"230.1\" y2=\"47.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"58.2\" y1=\"79.7\" x2=\"124.8\" y2=\"38.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"147.0\" y1=\"32.5\" x2=\"223.0\" y2=\"35.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"246.1\" y1=\"40.5\" x2=\"298.9\" y2=\"61.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"143.7\" y1=\"174.5\" x2=\"194.3\" y2=\"185.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"122.3\" y1=\"179.0\" x2=\"94.7\" y2=\"199.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"306.1\" y1=\"119.9\" x2=\"253.9\" y2=\"128.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"324.1\" y1=\"128.4\" x2=\"345.9\" y2=\"165.6\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"359.3\" y1=\"166.5\" x2=\"390.7\" y2=\"125.5\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"135\" cy=\"32\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"135\" y=\"36.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"235\" cy=\"36\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"235\" y=\"40.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"310\" cy=\"66\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"310\" y=\"70.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"48\" cy=\"86\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"48\" y=\"90.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"210\" cy=\"92\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"210\" y=\"96.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"118\" cy=\"122\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"118\" y=\"126.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"132\" cy=\"172\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"132\" y=\"176.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">11</text><circle cx=\"85\" cy=\"206\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"85\" y=\"210.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">13</text><circle cx=\"206\" cy=\"188\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"206\" y=\"192.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">12</text><circle cx=\"242\" cy=\"130\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"242\" y=\"134.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"318\" cy=\"118\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"318\" y=\"122.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"352\" cy=\"176\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"352\" y=\"180.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text><circle cx=\"398\" cy=\"116\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"398\" y=\"120.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text></svg>",
+    "optionExplanations": [
+      "Sai: Chỉ riêng nhánh treo quanh đỉnh 11 và 6 đã có 4 cạnh cầu (1,11), (11,12), (11,13), (6,7), chưa kể 3 cạnh cầu ở thành phần {5, 8, 9, 10}.",
+      "Sai: 4 cạnh cầu là thiếu 3 cạnh cầu thuộc cây {9 – 5 – 10 – 8}.",
+      "Sai: Tổng số cạnh cầu của đồ thị là 7 chứ không phải 5.",
+      "Sai: 6 là số cạnh không phải cạnh cầu (nằm trong các chu trình của khối {1, 2, 3, 4, 6}), còn số cạnh cầu thực tế là 7.",
+      "Đúng: Đồ thị có tất cả 7 cạnh cầu gồm (1, 11), (11, 12), (11, 13), (6, 7), (5, 9), (5, 10) và (8, 10); vì 7 không có trong các lựa chọn {3, 4, 5, 6} nên các phương án khác đều sai."
+    ]
   },
   {
-    "id": "TRR2035",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2035] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như hình\ndưới. Cạnh nào dưới đây là cạnh cầu?",
+    "question": "[TRR2035] Đồ thị vô hướng G = (V, E) gồm 5 đỉnh được biểu diễn dưới dạng ma trận kề như hình dưới. Cạnh nào dưới đây là cạnh cầu?",
     "options": [
       "Cạnh (1, 3)",
       "Cạnh (1, 5)",
@@ -998,8 +1098,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề, đồ thị gồm chu trình 1 – 3 – 4 – 5 – 1 và nhánh treo 4 – 2 (đỉnh 2 bậc 1), nên cạnh cầu duy nhất là (2, 4).",
     "tables": [
       {
         "type": "matrix",
@@ -1041,10 +1140,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Cạnh (1, 3) nằm trên chu trình 1 – 3 – 4 – 5 – 1 nên không phải cạnh cầu.",
+      "Sai: Cạnh (1, 5) nằm trên chu trình 1 – 3 – 4 – 5 – 1 nên không phải cạnh cầu.",
+      "Đúng: Đỉnh 2 chỉ nối với đỉnh 4 (bậc 1), nên xóa cạnh (2, 4) sẽ tách đỉnh 2 thành thành phần liên thông riêng; đây là cạnh cầu duy nhất.",
+      "Sai: Cạnh (4, 5) nằm trên chu trình 1 – 3 – 4 – 5 – 1 nên không phải cạnh cầu.",
+      "Sai: Cạnh cầu đúng là (2, 4) đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2036",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2036] Đồ thị G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách cạnh như bảng dưới.\nĐồ thị có bao nhiêu cạnh cầu?",
@@ -1056,8 +1161,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Mọi cạnh của đồ thị 6 đỉnh đều nằm trên ít nhất một chu trình (1–2–3–1, 2–3–4–2, 2–4–5–2, 4–5–6–4) nên đồ thị không có cạnh cầu nào (0 cạnh cầu).",
     "tables": [
       {
         "type": "matrix",
@@ -1100,10 +1204,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không tồn tại cạnh nào khi xóa đi làm mất tính liên thông vì mọi cạnh đều thuộc ít nhất một chu trình tam giác.",
+      "Sai: Đồ thị 2-liên thông cạnh nên có 0 cạnh cầu, không phải 2.",
+      "Sai: Đồ thị không có bất kỳ cạnh cầu nào nên giá trị 3 là sai.",
+      "Sai: Đồ thị có 0 cạnh cầu chứ không phải 4.",
+      "Đúng: Tất cả 9 cạnh đều nằm trong các chu trình (như 1–2–3–1, 2–3–4–2, 2–4–5–2, 4–5–6–4) nên đồ thị có 0 cạnh cầu; vì 0 không xuất hiện trong {1, 2, 3, 4} nên các phương án khác đều sai."
     ]
   },
   {
-    "id": "TRR2037",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2037] Đoạn giả mã dưới đây mô tả thuật toán duyệt các đỉnh trụ của đồ thị.\nCần sửa lại dòng mã nào để thu được giả mã chính xác?",
@@ -1115,12 +1225,17 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "// Duyet_Tru G=<V, E>\nReInit(); //∀u ∈ V: chuaxet[u] = True;\nfor each v ∈ V do\n1. endif;\n2. <v là trụ>;\n3. if(DFS(u) ≠ V\\{v}) then // Duyệt đỉnh u ≠ v\n4. ReInit();\n5. chuaxet[v] = False;\nendfor;"
+    "explanation": "Để kiểm tra đỉnh v có phải đỉnh trụ hay không, trong vòng lặp for each v ∈ V phải đánh dấu chuaxet[v] = False (5), kiểm tra if(DFS(u) ≠ V\\{v}) (3), báo v là trụ (2), đóng endif (1) rồi gọi ReInit() (4): 5 → 3 → 2 → 1 → 4.",
+    "code": "// Duyet_Tru G=<V, E>\nReInit(); // ∀u ∈ V: chuaxet[u] = True;\nfor each v ∈ V do\n  1. endif;\n  2. <v là trụ>;\n  3. if (DFS(u) ≠ V \\ {v}) then // Duyệt đỉnh u ≠ v\n  4. ReInit();\n  5. chuaxet[v] = False;\nendfor;",
+    "optionExplanations": [
+      "Sai: Gọi DFS(u) (3) trước khi loại bỏ đỉnh v bằng chuaxet[v] = False (5), và đặt ReInit() vào bên trong nhánh if.",
+      "Sai: Đặt chuaxet[v] = False (5) sau lệnh if (3) nên lúc gọi DFS(u) đỉnh v chưa bị loại khỏi đồ thị.",
+      "Sai: Vẫn đặt dòng 5 ở cuối cùng sau khi đã gọi DFS(u) và đóng endif.",
+      "Sai: Đặt ReInit() (4) vào bên trong nhánh if (trước endif), nên nếu v không phải đỉnh trụ thì mảng chuaxet sẽ không được khởi tạo lại cho đỉnh tiếp theo.",
+      "Đúng: Thứ tự chính xác phải là 5 → 3 → 2 → 1 → 4 (loại v bằng chuaxet[v] = False, kiểm tra DFS(u) ≠ V\\{v}, kết luận v là trụ, đóng endif rồi ReInit() cho lượt lặp kế tiếp), không trùng với các phương án liệt kê."
+    ]
   },
   {
-    "id": "TRR2038",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2038] Đồ thị vô hướng biểu diễn ở hình dưới. Đỉnh nào là đỉnh trụ của đồ thị?",
@@ -1132,15 +1247,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 210\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"126.7\" y1=\"45.4\" x2=\"193.3\" y2=\"30.6\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"107.2\" y1=\"57.1\" x2=\"71.8\" y2=\"98.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"123.0\" y1=\"56.9\" x2=\"170.0\" y2=\"109.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"109.0\" x2=\"166.0\" y2=\"117.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"61.8\" y1=\"119.8\" x2=\"54.2\" y2=\"160.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"173.0\" x2=\"156.0\" y2=\"181.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"169.9\" y1=\"170.1\" x2=\"176.1\" y2=\"129.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"279.3\" y1=\"65.9\" x2=\"254.7\" y2=\"102.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"253.4\" y1=\"122.7\" x2=\"270.6\" y2=\"157.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"288.0\" y1=\"167.7\" x2=\"350.0\" y2=\"166.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"48\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"115\" y=\"52.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"205\" cy=\"28\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"205\" y=\"32.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"64\" cy=\"108\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"64\" y=\"112.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"178\" cy=\"118\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"178\" y=\"122.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"52\" cy=\"172\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"52\" y=\"176.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"168\" cy=\"182\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"168\" y=\"186.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"286\" cy=\"56\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"286\" y=\"60.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"248\" cy=\"112\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"248\" y=\"116.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"276\" cy=\"168\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"276\" y=\"172.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text><circle cx=\"362\" cy=\"166\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"362\" y=\"170.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text></svg>"
+    "explanation": "Đồ thị trên hình có 2 thành phần liên thông là {1, 2, 3, 4, 6, 7} và {5, 8, 9, 10}; các đỉnh trụ gồm đỉnh 6 (tách đỉnh 7), đỉnh 5 (tách đỉnh 9) và đỉnh 10 (tách đỉnh 8), nên cặp đỉnh trụ đúng là đỉnh 5 và đỉnh 6.",
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 410 210\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"126.7\" y1=\"45.4\" x2=\"193.3\" y2=\"30.6\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"107.2\" y1=\"57.1\" x2=\"71.8\" y2=\"98.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"123.0\" y1=\"56.9\" x2=\"170.0\" y2=\"109.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"76.0\" y1=\"109.0\" x2=\"166.0\" y2=\"117.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"61.8\" y1=\"119.8\" x2=\"54.2\" y2=\"160.2\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"64.0\" y1=\"173.0\" x2=\"156.0\" y2=\"181.0\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"169.9\" y1=\"170.1\" x2=\"176.1\" y2=\"129.9\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"279.3\" y1=\"65.9\" x2=\"254.7\" y2=\"102.1\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"253.4\" y1=\"122.7\" x2=\"270.6\" y2=\"157.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"288.0\" y1=\"167.7\" x2=\"350.0\" y2=\"166.3\" stroke=\"currentColor\" stroke-opacity=\"0.52\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"115\" cy=\"48\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"115\" y=\"52.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">6</text><circle cx=\"205\" cy=\"28\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"205\" y=\"32.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">7</text><circle cx=\"64\" cy=\"108\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"64\" y=\"112.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text><circle cx=\"178\" cy=\"118\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"178\" y=\"122.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"52\" cy=\"172\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"52\" y=\"176.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"168\" cy=\"182\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"168\" y=\"186.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"286\" cy=\"56\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"286\" y=\"60.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">9</text><circle cx=\"248\" cy=\"112\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"248\" y=\"116.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"276\" cy=\"168\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"276\" y=\"172.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">10</text><circle cx=\"362\" cy=\"166\" r=\"12\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"362\" y=\"170.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">8</text></svg>",
+    "optionExplanations": [
+      "Sai: Đỉnh 5 là đỉnh trụ, nhưng đỉnh 4 không phải đỉnh trụ vì khi bỏ 4, các đỉnh còn lại trong khối {1, 2, 3, 6, 7} vẫn liên thông qua đường 3 – 1 – 2 – 6 – 7.",
+      "Đúng: Bỏ đỉnh 5 làm tách rời đỉnh 9 khỏi {8, 10}, còn bỏ đỉnh 6 làm tách rời đỉnh 7 khỏi {1, 2, 3, 4}; cả đỉnh 5 và đỉnh 6 đều là đỉnh trụ của đồ thị.",
+      "Sai: Đỉnh 6 là đỉnh trụ, nhưng đỉnh 7 là đỉnh treo (bậc 1) nên khi bỏ 7 số thành phần liên thông không tăng.",
+      "Sai: Đỉnh 10 là đỉnh trụ, nhưng đỉnh 8 là đỉnh treo (bậc 1) nên không phải đỉnh trụ.",
+      "Sai: Cặp đỉnh trụ đúng (đỉnh 5, đỉnh 6) đã có trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2039",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2039] Đồ thị vô hướng G = (V, E) được biểu diễn dưới dạng ma trận kề như hình dưới. Đỉnh\nnào dưới đây là đỉnh trụ của đồ thị?",
+    "question": "[TRR2039] Đồ thị vô hướng G = (V, E) được biểu diễn dưới dạng ma trận kề như hình dưới. Đỉnh nào dưới đây là đỉnh trụ của đồ thị?",
     "options": [
       "Đỉnh 2",
       "Đỉnh 3",
@@ -1149,8 +1269,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề, đỉnh 5 chỉ nối duy nhất với đỉnh 1 trong khi {1, 2, 3, 4} liên thông chặt (2, 3, 4 đều nối với 1 và 4 nối với 2, 3), nên đỉnh trụ duy nhất là đỉnh 1.",
     "tables": [
       {
         "type": "matrix",
@@ -1192,13 +1311,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Khi bỏ đỉnh 2, các đỉnh còn lại vẫn liên thông qua đường 5 – 1 – 3 – 4 nên đỉnh 2 không phải đỉnh trụ.",
+      "Sai: Khi bỏ đỉnh 3, các đỉnh còn lại vẫn liên thông qua đường 5 – 1 – 2 – 4 nên đỉnh 3 không phải đỉnh trụ.",
+      "Sai: Khi bỏ đỉnh 4, các đỉnh 2, 3, 5 vẫn nối trực tiếp với đỉnh 1 nên đồ thị vẫn liên thông.",
+      "Sai: Đỉnh 5 là đỉnh treo (bậc 1), bỏ đỉnh 5 không làm tăng số thành phần liên thông.",
+      "Đúng: Đỉnh trụ duy nhất của đồ thị là đỉnh 1 (bỏ đỉnh 1 sẽ cô lập đỉnh 5 khỏi khối {2, 3, 4}); vì đỉnh 1 không có trong các lựa chọn liệt kê nên các phương án khác đều sai."
     ]
   },
   {
-    "id": "TRR2040",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2040] Đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách cạnh như\nbảng dưới. Đồ thị này có bao nhiêu đỉnh trụ?",
+    "question": "[TRR2040] Đồ thị vô hướng G = (V, E) gồm 6 đỉnh được biểu diễn dưới dạng danh sách cạnh như bảng dưới. Đồ thị này có bao nhiêu đỉnh trụ?",
     "options": [
       "0",
       "2",
@@ -1207,8 +1332,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Mọi cặp đỉnh trong đồ thị 6 đỉnh này đều có ít nhất 2 đường đi độc lập đỉnh (đồ thị 2-liên thông đỉnh), nên khi bỏ bất kỳ đỉnh nào phần còn lại vẫn liên thông — số đỉnh trụ bằng 0.",
     "tables": [
       {
         "type": "matrix",
@@ -1251,13 +1375,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Thử loại bỏ từng đỉnh từ 1 đến 6, đồ thị con 5 đỉnh còn lại đều liên thông (ví dụ bỏ đỉnh 2 còn 1–3–4–5–6; bỏ đỉnh 4 còn 1–2–3 và 2–5–6), do đó đồ thị có 0 đỉnh trụ.",
+      "Sai: Không có đỉnh nào làm ngắt kết nối đồ thị khi bị xóa nên số đỉnh trụ không thể bằng 2.",
+      "Sai: Đồ thị không tồn tại đỉnh trụ nào nên giá trị 3 là sai.",
+      "Sai: Đồ thị 2-liên thông đỉnh có 0 đỉnh trụ chứ không phải 4.",
+      "Sai: Giá trị đúng bằng 0 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2041",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2041] Đồ thị G = (V, E) gồm 13 đỉnh được biểu diễn dưới dạng danh sách kề như dưới. Đỉnh\nnào dưới đây không phải là đỉnh trụ?",
+    "question": "[TRR2041] Đồ thị G = (V, E) gồm 13 đỉnh được biểu diễn dưới dạng danh sách kề như dưới. Đỉnh nào dưới đây không phải là đỉnh trụ?",
     "options": [
       "Đỉnh 5",
       "Đỉnh 6",
@@ -1266,8 +1396,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị gồm 2 thành phần {1, 2, 3, 4, 6, 7, 11, 12, 13} và {5, 8, 9, 10}; tập tất cả các đỉnh trụ là {1, 5, 6, 10, 11}, nên cả 4 đỉnh được liệt kê (5, 6, 10, 11) đều là đỉnh trụ.",
     "tables": [
       {
         "type": "table",
@@ -1286,13 +1415,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đỉnh 5 là đỉnh trụ vì bỏ đỉnh 5 sẽ tách đỉnh 9 ra khỏi cụm {8, 10}.",
+      "Sai: Đỉnh 6 là đỉnh trụ vì bỏ đỉnh 6 sẽ cô lập đỉnh 7 khỏi khối {1, 2, 3, 4, 11, 12, 13}.",
+      "Sai: Đỉnh 10 là đỉnh trụ vì bỏ đỉnh 10 sẽ tách đỉnh 8 ra khỏi cụm {5, 9}.",
+      "Sai: Đỉnh 11 là đỉnh trụ vì bỏ đỉnh 11 sẽ cô lập hai đỉnh 12 và 13.",
+      "Đúng: Cả bốn đỉnh 5, 6, 10 và 11 đều là đỉnh trụ của đồ thị (tập đỉnh trụ là {1, 5, 6, 10, 11}), nên không đỉnh nào trong các lựa chọn liệt kê thỏa mãn điều kiện \"không phải là đỉnh trụ\"."
     ]
   },
   {
-    "id": "TRR2042",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2042] Trong các mô tả dưới đây, mô tả nào là chính xác?",
+    "question": "[TRR2042] Trong các mô tả dưới đây, mô tả nào là chính xác?\n1. Nếu DFS(u) = V, với đồ thị vô hướng, ta chưa thể kết luận đồ thị liên thông\n2. Nếu BFS(u) = V, với đồ thị vô hướng, ta chưa thể kết luận đồ thị liên thông\n3. Nếu DFS(u) = V, với đồ thị có hướng, ta có thể kết luận tồn tại đường đi từ tất cả các đỉnh đến đỉnh u\n4. Nếu BFS(u) = V, với đồ thị có hướng, ta có thể kết luận tồn tại đường đi từ tất cả các đỉnh đến đỉnh u",
     "options": [
       "1, 2",
       "3, 4",
@@ -1301,12 +1436,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "1. Nếu DFS(u) = V, với đồ thị vô hướng, ta chưa thể kết luận đồ thị liên thông\n2. Nếu BFS(u) = V, với đồ thị vô hướng, ta chưa thể kết luận đồ thị liên thông\n3. Nếu DFS(u) = V, với đồ thị có hướng, ta có thể kết luận tồn tại đường đi từ tất cả các đỉnh đến\nđỉnh u\n4. Nếu BFS(u) = V, với đồ thị có hướng, ta có thể kết luận tồn tại đường đi từ tất cả các đỉnh đến\nđỉnh u"
+    "explanation": "Cả 4 phát biểu đều sai: với đồ thị vô hướng, DFS(u) = V hoặc BFS(u) = V là điều kiện đủ để kết luận liên thông; còn với đồ thị có hướng, điều đó chỉ chứng tỏ có đường đi từ u đến mọi đỉnh chứ không phải từ mọi đỉnh đến u.",
+    "optionExplanations": [
+      "Sai: Cả phát biểu 1 và 2 đều sai vì trên đồ thị vô hướng, chỉ cần DFS(u) = V hoặc BFS(u) = V từ một đỉnh u bất kỳ là đủ kết luận đồ thị liên thông.",
+      "Sai: Cả phát biểu 3 và 4 đều sai vì trên đồ thị có hướng, DFS(u) = V hay BFS(u) = V chỉ suy ra tồn tại đường đi từ u đến mọi đỉnh khác, không đảm bảo chiều ngược lại.",
+      "Sai: Phát biểu 2 sai vì với đồ thị vô hướng, BFS(u) = V khẳng định chắc chắn đồ thị liên thông.",
+      "Sai: Phát biểu 3 sai vì DFS(u) = V chỉ chứng minh có đường đi từ u tới mọi đỉnh, không suy ra có đường đi từ mọi đỉnh về u.",
+      "Đúng: Không có mô tả nào trong 4 phát biểu là chính xác, do đó các phương án khác đều sai."
+    ]
   },
   {
-    "id": "TRR2043",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2043] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nChọn phương án đúng trong các phương án:",
@@ -1318,8 +1457,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề tồn tại chu trình có hướng đi qua tất cả 5 đỉnh là 1 → 3 → 2 → 4 → 5 → 1, nên giữa mọi cặp đỉnh đều có đường đi có hướng qua lại: G là đồ thị liên thông mạnh.",
     "tables": [
       {
         "type": "matrix",
@@ -1361,10 +1499,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Đồ thị chứa chu trình có hướng 1 → 3 → 2 → 4 → 5 → 1 đi qua cả 5 đỉnh, đảm bảo từ bất kỳ đỉnh nào cũng đi được tới mọi đỉnh còn lại nên G liên thông mạnh.",
+      "Sai: Khái niệm \"liên thông\" đơn thuần dùng cho đồ thị vô hướng; với đồ thị có hướng cần phân biệt liên thông mạnh và liên thông yếu, và ở đây G đạt mức liên thông mạnh.",
+      "Sai: Điều kiện deg-(u) = deg+(u) là điều kiện của đồ thị Euler có hướng, không phải điều kiện cần để liên thông mạnh (mọi đỉnh ở đây đều nằm trên chu trình 1 → 3 → 2 → 4 → 5 → 1).",
+      "Sai: Tính liên thông mạnh không phụ thuộc vào tính chẵn lẻ của số đỉnh.",
+      "Sai: Kết luận đúng \"G là đồ thị liên thông mạnh\" đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2044",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2044] Cho đơn đồ thị có hướng G gồm 5 đỉnh dưới dạng ma trận kề:\nChọn phương án đúng trong các phương án:",
@@ -1376,8 +1520,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề, đồ thị tách thành hai khối rời nhau hoàn toàn là {1, 2, 3} và {4, 5} (không có cung nối giữa hai khối), nên kể cả khi bỏ hướng vẫn không liên thông: G không liên thông mạnh và không liên thông yếu.",
     "tables": [
       {
         "type": "matrix",
@@ -1419,10 +1562,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không có đường đi nào từ nhóm {1, 2, 3} sang nhóm {4, 5} nên G không liên thông mạnh.",
+      "Sai: Khi bỏ hướng các cung, đồ thị vô hướng nền vẫn bị tách thành 2 thành phần {1, 2, 3} và {4, 5} nên G cũng không liên thông yếu.",
+      "Đúng: Vì tồn tại hai khối tách rời hoàn toàn {1, 2, 3} và {4, 5} không có cung nối giữa chúng, G vừa không liên thông mạnh vừa không liên thông yếu.",
+      "Sai: G là đồ thị có hướng và ngay cả đồ thị vô hướng nền của nó cũng không liên thông.",
+      "Sai: Kết luận chính xác đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2045",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2045] Cho đồ thị có hướng G = (V, E) gồm 6 đỉnh dưới dạng danh sách cạnh:\nChọn phương án đúng trong các phương án:",
@@ -1434,8 +1583,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đỉnh 1 có bán bậc vào bằng 0 và đỉnh 6 có bán bậc ra bằng 0 nên G không liên thông mạnh; tuy nhiên đồ thị vô hướng nền nối thông cả 6 đỉnh nên G liên thông yếu.",
     "tables": [
       {
         "type": "matrix",
@@ -1472,13 +1620,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không có cung nào đi vào đỉnh 1 và không có cung nào đi ra từ đỉnh 6 nên không thể đi từ 6 về 1; G không liên thông mạnh.",
+      "Đúng: G không liên thông mạnh (vì deg-(1) = 0, deg+(6) = 0), nhưng khi bỏ hướng thì cả 6 đỉnh tạo thành 1 thành phần liên thông duy nhất nên G liên thông yếu.",
+      "Sai: Với đồ thị có hướng, ta dùng thuật ngữ liên thông mạnh/yếu, hơn nữa đồ thị vô hướng nền của G vẫn liên thông (G liên thông yếu).",
+      "Sai: Đồ thị vô hướng nền của G liên thông qua các cạnh (1,3), (3,2), (2,4), (4,5), (5,6) nên G vẫn liên thông yếu.",
+      "Sai: Kết luận đúng đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2046",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2046] Đồ thị có hướng G gồm 5 đỉnh được biểu diễn dưới dạng dạnh sách cạnh như dưới đây.\nBổ sung cạnh nào để G trở thành đồ thị có tính liên thông mạnh?",
+    "question": "[TRR2046] Đồ thị có hướng G gồm 5 đỉnh được biểu diễn dưới dạng danh sách cạnh như dưới đây.\nBổ sung cạnh nào để G trở thành đồ thị có tính liên thông mạnh?",
     "options": [
       "Không cần bổ sung thêm cạnh, G là đồ thị liên thông mạnh",
       "Cạnh (1, 3)",
@@ -1487,8 +1641,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 4,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Trong đồ thị đã cho, đỉnh 4 có bán bậc ra bằng 0 và đỉnh 5 có bán bậc vào bằng 0; chỉ khi bổ sung cung (4, 5) mới tạo chu trình 1 → 2 → 3 → 4 → 5 → 1 giúp G liên thông mạnh, mà (4, 5) không nằm trong các lựa chọn.",
     "tables": [
       {
         "type": "matrix",
@@ -1519,10 +1672,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đỉnh 4 không có cung đi ra (deg+(4) = 0) và đỉnh 5 không có cung đi vào (deg-(5) = 0) nên G chưa liên thông mạnh.",
+      "Sai: Bổ sung cung (1, 3) vẫn để đỉnh 4 không có cung đi ra và đỉnh 5 không có cung đi vào nên G vẫn không liên thông mạnh.",
+      "Sai: Bổ sung cung (5, 4) ngược chiều cần thiết, đỉnh 4 vẫn có deg+(4) = 0 và đỉnh 5 vẫn có deg-(5) = 0.",
+      "Sai: Bổ sung cung (5, 2) vẫn khiến không có đường đi ra khỏi đỉnh 4 và không có đường đi vào đỉnh 5.",
+      "Đúng: Để G liên thông mạnh cần bổ sung cung (4, 5) tạo chu trình 1 → 2 → 3 → 4 → 5 → 1; vì cung (4, 5) không có trong các lựa chọn liệt kê nên các phương án khác đều sai."
     ]
   },
   {
-    "id": "TRR2047",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2047] Cho đơn đồ thị có hướng G gồm 6 đỉnh dưới dạng danh sách kề:\nChọn phương án đúng trong các phương án:",
@@ -1534,8 +1693,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách kề có 1 → 5 → 2 → 3 → 4 → 6 → 1 là một chu trình có hướng đi qua đủ cả 6 đỉnh, do đó G liên thông mạnh.",
     "tables": [
       {
         "type": "table",
@@ -1546,13 +1704,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Với đồ thị có hướng cần xác định rõ tính liên thông mạnh hay liên thông yếu, và ở đây G đạt tính chất liên thông mạnh.",
+      "Sai: Mọi cặp đỉnh đều có đường đi có hướng tới nhau dọc theo chu trình 1 → 5 → 2 → 3 → 4 → 6 → 1 nên G liên thông mạnh, không chỉ liên thông yếu.",
+      "Sai: Mỗi đỉnh đều có bán bậc vào bằng 1 và bán bậc ra bằng 1 (tổng bậc bằng 2 là số chẵn), và điều đó cũng không ngăn đồ thị liên thông mạnh.",
+      "Đúng: Các cung tạo thành chu trình có hướng 1 → 5 → 2 → 3 → 4 → 6 → 1 bao trùm toàn bộ 6 đỉnh, nên G liên thông mạnh.",
+      "Sai: Kết luận đúng \"G liên thông mạnh\" đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2048",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2048] Đồ thị có hướng G = (V, E) được biểu diễn dưới dạng ma trận kề như hình dưới. Đồ thị\ncó thể chia làm mấy thành phần liên thông mạnh?",
+    "question": "[TRR2048] Đồ thị có hướng G = (V, E) được biểu diễn dưới dạng ma trận kề như hình dưới. Đồ thị có thể chia làm mấy thành phần liên thông mạnh?",
     "options": [
       "0",
       "1",
@@ -1561,8 +1725,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ ma trận kề có chu trình có hướng 2 → 4 → 5 → 2, trong khi đỉnh 1 có bán bậc vào bằng 0 và đỉnh 3 chỉ đi tới 4 chứ không có đường quay lại 3, nên G có đúng 3 thành phần liên thông mạnh: {1}, {3} và {2, 4, 5}.",
     "tables": [
       {
         "type": "matrix",
@@ -1604,10 +1767,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đồ thị có 5 đỉnh không thể có 0 thành phần liên thông mạnh.",
+      "Sai: Đỉnh 1 không có cung đi vào nên đồ thị không liên thông mạnh (nhiều hơn 1 thành phần).",
+      "Sai: Cả đỉnh 1 và đỉnh 3 đều không nằm trong chu trình có hướng nào (không có đường từ {2, 4, 5} quay về 1 hoặc 3) nên mỗi đỉnh là một thành phần riêng, tổng cộng là 3.",
+      "Đúng: Ba thành phần liên thông mạnh của G gồm {1}, {3} và khối chu trình {2, 4, 5} (2 → 4 → 5 → 2).",
+      "Sai: Số thành phần liên thông mạnh đúng bằng 3 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2049",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2049] Cho đồ thị có hướng G = (V, E) gồm 5 đỉnh dưới dạng danh sách cạnh:\nĐồ thị có thể chia làm mấy thành phần liên thông mạnh?",
@@ -1619,8 +1788,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Nhóm {1, 2, 3} có đầy đủ cung đi qua lại giữa 1, 2, 3 và nhóm {4, 5} có cặp cung (4, 5), (5, 4) đối xứng nhau, nhưng không có cung nối giữa hai nhóm nên có đúng 2 thành phần liên thông mạnh.",
     "tables": [
       {
         "type": "matrix",
@@ -1657,10 +1825,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Không có cung nối giữa {1, 2, 3} và {4, 5} nên không thể gộp thành 1 thành phần liên thông mạnh.",
+      "Đúng: Đồ thị phân hoạch thành đúng 2 thành phần liên thông mạnh là {1, 2, 3} và {4, 5}.",
+      "Sai: Ba đỉnh 1, 2, 3 nối thông hai chiều với nhau và hai đỉnh 4, 5 nối thông hai chiều với nhau nên chỉ có 2 thành phần.",
+      "Sai: Số thành phần liên thông mạnh là 2 chứ không phải 4.",
+      "Sai: Giá trị đúng bằng 2 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2050",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2050] Cho đơn đồ thị có hướng G gồm 6 đỉnh dưới dạng danh sách kề:\nĐồ thị có thể chia làm mấy thành phần liên thông mạnh?",
@@ -1672,8 +1846,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Từ danh sách kề có các chu trình có hướng 1 → 3 → 5 → 6 → 1 và 1 → 2 → 4 → 6 → 1 giao nhau tại {1, 6}, phủ trọn cả 6 đỉnh nên đồ thị liên thông mạnh (có đúng 1 thành phần liên thông mạnh).",
     "tables": [
       {
         "type": "table",
@@ -1688,10 +1861,16 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Mọi đỉnh đều có đường đi có hướng tới nhau (nhờ hai chu trình 1 → 3 → 5 → 6 → 1 và 1 → 2 → 4 → 6 → 1 bao phủ toàn bộ 6 đỉnh), nên đồ thị có đúng 1 thành phần liên thông mạnh.",
+      "Sai: Hai chu trình cùng đi qua đỉnh 1 và đỉnh 6 nên cả 6 đỉnh gộp thành một thành phần liên thông mạnh duy nhất.",
+      "Sai: Không có đỉnh hay nhóm đỉnh nào bị cô lập một chiều nên không tách thành 3 thành phần.",
+      "Sai: Toàn bộ 6 đỉnh liên thông mạnh với nhau nên số thành phần là 1, không phải 4.",
+      "Sai: Giá trị đúng bằng 1 đã có trong các lựa chọn."
     ]
   },
   {
-    "id": "TRR2051",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
     "question": "[TRR2051] Đồ thị vô hướng G=<V, E> được gọi là định chiều được khi nào?",
@@ -1703,14 +1882,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Theo định lý Robbins, một đồ thị vô hướng liên thông định chiều được (có thể định hướng các cạnh để trở thành đồ thị liên thông mạnh) khi và chỉ khi mọi cạnh của nó đều không phải là cạnh cầu.",
+    "optionExplanations": [
+      "Sai: Nếu mọi cạnh đều là cạnh cầu (đồ thị là cây) thì sau khi định chiều luôn tồn tại đường đi một chiều không quay lại được, không thể liên thông mạnh.",
+      "Đúng: Theo định lý Robbins, đồ thị vô hướng liên thông định chiều được khi và chỉ khi nó không chứa cạnh cầu nào (tất cả các cạnh đều không phải cạnh cầu).",
+      "Sai: Chỉ cần tồn tại dù 1 cạnh cầu thì khi định hướng cạnh đó theo bất kỳ chiều nào cũng cắt đứt chiều đi ngược lại giữa hai phía.",
+      "Sai: Đỉnh treo (bậc 1) kéo theo cạnh nối với nó là cạnh cầu, làm đồ thị không thể định chiều được.",
+      "Sai: Điều kiện đúng (không có cạnh cầu) đã được nêu trong các lựa chọn."
+    ]
   },
   {
-    "id": "TRR2052",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 2: Các thuật toán tìm kiếm trên đồ thị",
-    "question": "[TRR2052] Cho đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng ma trận kề dưới đây. Cần bổ\nsung cạnh nào trong các cạnh dưới đây để đồ thị G có thể định chiều được?\n0 1 1 0 0\n1 0 1 1 0\n1 1 0 0 0\n0 1 0 0 1\n0 0 0 1 0",
+    "question": "[TRR2052] Cho đồ thị vô hướng G = (V,E) được biểu diễn dưới dạng ma trận kề dưới đây. Cần bổ sung cạnh nào trong các cạnh dưới đây để đồ thị G có thể định chiều được?\n0 1 1 0 0\n1 0 1 1 0\n1 1 0 0 0\n0 1 0 0 1\n0 0 0 1 0",
     "options": [
       "Không cần bổ sung cạnh, G có thể định chiều được",
       "Cạnh (3, 4)",
@@ -1719,7 +1903,13 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Từ ma trận kề, đồ thị gồm tam giác 1–2–3 nối với đường 2–4–5 nên có 2 cạnh cầu là (2, 4) và (4, 5); bổ sung cạnh (3, 5) tạo chu trình 2–3–5–4–2 khử toàn bộ cạnh cầu giúp đồ thị định chiều được.",
+    "optionExplanations": [
+      "Sai: Đồ thị hiện có 2 cạnh cầu là (2, 4) và (4, 5) (đỉnh 5 bậc 1) nên chưa thể định chiều được.",
+      "Sai: Bổ sung cạnh (3, 4) chỉ khử được cạnh cầu (2, 4), còn cạnh (4, 5) vẫn là cạnh cầu vì đỉnh 5 vẫn có bậc 1.",
+      "Sai: Bổ sung cạnh (1, 4) chỉ khử được cạnh cầu (2, 4), còn cạnh (4, 5) vẫn là cạnh cầu.",
+      "Đúng: Bổ sung cạnh (3, 5) đưa cả hai cạnh cầu (2, 4) và (4, 5) vào chu trình 2 – 3 – 5 – 4 – 2, làm đồ thị không còn cạnh cầu nào nên định chiều được.",
+      "Sai: Cạnh cần bổ sung là (3, 5) đã có trong các lựa chọn."
+    ]
   }
 ]

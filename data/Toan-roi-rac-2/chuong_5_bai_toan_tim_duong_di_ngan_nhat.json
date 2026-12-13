@@ -1,9 +1,8 @@
 [
   {
-    "id": "TRR5001",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5001] Cho đơn đồ thị có trọng số G = (V,E) và hai đỉnh s, t thuộc G. Độ dài đường đi từ s đến t\ntrên đồ thị G là:",
+    "question": "[TRR5001] Cho đơn đồ thị có trọng số G = (V, E) và hai đỉnh s, t thuộc G. Độ dài đường đi từ s đến t trên đồ thị G là:",
     "options": [
       "Tổng các trọng số của các cạnh nằm trên đường đi từ s đến t.",
       "Số lượng các cạnh nằm trên đường đi từ s đến t.",
@@ -12,14 +11,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Trên đồ thị có trọng số, độ dài (trọng số) của một đường đi từ s đến t được định nghĩa là tổng trọng số của tất cả các cạnh nằm trên đường đi đó.",
+    "optionExplanations": [
+      "Đúng: Trong đồ thị có trọng số, độ dài một đường đi P = (v₀, v₁, ..., vₖ) từ s đến t bằng tổng trọng số w(v₀, v₁) + w(v₁, v₂) + ... + w(vₖ₋₁, vₖ) của các cạnh thuộc đường đi.",
+      "Sai: Số lượng cạnh chỉ là độ dài đường đi trên đồ thị không có trọng số (hoặc khi mọi cạnh có trọng số bằng 1), không đúng cho đồ thị có trọng số tổng quát.",
+      "Sai: Số lượng đỉnh trên đường đi lớn hơn số cạnh 1 đơn vị và không phản ánh trọng số các cạnh của đồ thị.",
+      "Sai: Trọng số lớn nhất trong các cạnh thuộc đường đi là khái niệm nút thắt (bottleneck), không phải độ dài đường đi.",
+      "Sai: Đã có định nghĩa chính xác về độ dài đường đi là tổng trọng số các cạnh nằm trên đường đi."
+    ]
   },
   {
-    "id": "TRR5002",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5002] Cho đơn đồ thị có trọng số G = (V,E) và hai đỉnh s, t thuộc G. Đường đi ngắn nhất từ s\nđến t trên đồ thị G là:",
+    "question": "[TRR5002] Cho đơn đồ thị có trọng số G = (V, E) và hai đỉnh s, t thuộc G. Đường đi ngắn nhất từ s đến t trên đồ thị G là:",
     "options": [
       "Đường đi từ s đến t có số lượng đỉnh nhỏ nhất.",
       "Đường đi từ s đến t có số lượng cạnh nhỏ nhất.",
@@ -28,14 +32,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Đường đi ngắn nhất từ s đến t trên đồ thị có trọng số là đường đi có tổng trọng số các cạnh nhỏ nhất trong số mọi đường đi từ s đến t.",
+    "optionExplanations": [
+      "Sai: Đường đi ít đỉnh nhất chưa chắc có tổng trọng số nhỏ nhất vì một cạnh trực tiếp có thể mang trọng số rất lớn.",
+      "Sai: Đường đi ít cạnh nhất chỉ tương đương đường đi ngắn nhất trên đồ thị không trọng số (tìm bằng BFS), không đúng với đồ thị có trọng số bất kỳ.",
+      "Đúng: Theo định nghĩa bài toán đường đi ngắn nhất trên đồ thị có trọng số, đường đi ngắn nhất từ s đến t là đường đi đạt giá trị cực tiểu của tổng trọng số các cạnh trên đường đi đó.",
+      "Sai: Giá trị trọng số nhỏ nhất của một cạnh đơn lẻ không phải là một đường đi và không đại diện cho tổng độ dài đường đi.",
+      "Sai: Đã có phát biểu chính xác định nghĩa đường đi ngắn nhất là đường đi có tổng trọng số các cạnh nhỏ nhất."
+    ]
   },
   {
-    "id": "TRR5003",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5003] Cho đơn đồ thị có trọng số G = (V,E) và một đỉnh s thuộc G. Thuật toán Dijkstra được\nsử dụng tìm đường đi ngắn nhất từ s đến các đỉnh còn lại trong trường hợp:",
+    "question": "[TRR5003] Cho đơn đồ thị có trọng số G = (V, E) và một đỉnh s thuộc G. Thuật toán Dijkstra được sử dụng tìm đường đi ngắn nhất từ s đến các đỉnh còn lại trong trường hợp:",
     "options": [
       "G chỉ chứa các trọng số không âm.",
       "G là đồ thị vô hướng.",
@@ -44,14 +53,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Thuật toán Dijkstra áp dụng cho cả đồ thị vô hướng và có hướng với điều kiện bắt buộc là mọi cạnh đều có trọng số không âm.",
+    "optionExplanations": [
+      "Đúng: Chiến lược tham lam của Dijkstra cố định vĩnh viễn đỉnh u có d[u] nhỏ nhất ở mỗi bước; tính đúng đắn này chỉ được đảm bảo khi mọi trọng số cạnh đều không âm (w(u, v) ≥ 0).",
+      "Sai: Đồ thị vô hướng không phải điều kiện đủ (vẫn sai nếu có cạnh trọng số âm) và cũng không phải điều kiện cần (Dijkstra vẫn chạy đúng trên đồ thị có hướng có trọng số không âm).",
+      "Sai: Đồ thị có hướng chưa đủ điều kiện nếu tồn tại cạnh trọng số âm, đồng thời Dijkstra vẫn áp dụng được cho đồ thị vô hướng.",
+      "Sai: Trên đồ thị bất kỳ có thể chứa cạnh trọng số âm khiến nhãn đã cố định của Dijkstra không còn là ngắn nhất.",
+      "Sai: Điều kiện đúng để dùng thuật toán Dijkstra là đồ thị chỉ chứa các trọng số không âm."
+    ]
   },
   {
-    "id": "TRR5004",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5004] Cho đơn đồ thị có trọng số G = (V,E) và hai đỉnh s, t thuộc G. Thuật toán Dijkstra được\nsử dụng tìm đường đi ngắn nhất từ s đến t trong trường hợp:",
+    "question": "[TRR5004] Cho đơn đồ thị có trọng số G = (V, E) và hai đỉnh s, t thuộc G. Thuật toán Dijkstra được sử dụng tìm đường đi ngắn nhất từ s đến t trong trường hợp:",
     "options": [
       "G là đồ thị vô hướng.",
       "G chỉ chứa các trọng số không âm.",
@@ -60,14 +74,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Thuật toán Dijkstra chỉ đảm bảo tìm đúng đường đi ngắn nhất từ s đến t khi đồ thị không chứa cạnh có trọng số âm.",
+    "optionExplanations": [
+      "Sai: Chỉ biết đồ thị vô hướng là chưa đủ vì nếu có trọng số âm thuật toán Dijkstra sẽ sai, và Dijkstra cũng dùng được cho đồ thị có hướng.",
+      "Đúng: Điều kiện cần và đủ về trọng số để thuật toán Dijkstra hoạt động chính xác là mọi cạnh của đồ thị đều có trọng số không âm.",
+      "Sai: Chỉ biết đồ thị có hướng không loại trừ được cạnh trọng số âm, hơn nữa Dijkstra còn dùng được trên đồ thị vô hướng.",
+      "Sai: Ngay cả khi chỉ có đúng 1 cạnh trọng số âm, Dijkstra vẫn có thể cố định sai nhãn đường đi ngắn nhất của một đỉnh trước khi đi qua cạnh âm đó.",
+      "Sai: Đã có điều kiện chính xác là đồ thị chỉ chứa các trọng số không âm."
+    ]
   },
   {
-    "id": "TRR5005",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5005] Cho đơn đồ thị có trọng số G = (V,E) và một đỉnh s thuộc G. Sử dụng thuật toán Bellman-\nFord tìm đường đi ngắn nhất từ s đến các đỉnh còn lại chỉ khi:",
+    "question": "[TRR5005] Cho đơn đồ thị có trọng số G = (V, E) và một đỉnh s thuộc G. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ s đến các đỉnh còn lại chỉ khi:",
     "options": [
       "G là đồ thị với các trọng số không âm.",
       "G là đồ thị có hướng.",
@@ -76,14 +95,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Thuật toán Bellman-Ford cho phép đồ thị có cạnh trọng số âm nhưng yêu cầu đồ thị có hướng và không chứa chu trình âm.",
+    "optionExplanations": [
+      "Sai: Đồ thị có trọng số không âm chỉ là trường hợp riêng; Bellman-Ford vẫn hoạt động tốt khi có cạnh trọng số âm miễn là không có chu trình âm.",
+      "Sai: Đồ thị có hướng là chưa đủ vì nếu tồn tại chu trình âm (tổng trọng số chu trình < 0) thì không tồn tại đường đi ngắn nhất hữu hạn.",
+      "Đúng: Bellman-Ford giải bài toán đường đi ngắn nhất từ một nguồn trên đồ thị có hướng (cho phép trọng số âm) với điều kiện đồ thị không chứa chu trình âm (lưu ý đồ thị vô hướng có cạnh âm sẽ lập tức tạo chu trình âm độ dài 2).",
+      "Sai: Nếu chỉ nói đồ thị không chứa chu trình âm mà không phân biệt có hướng thì trong khuôn khổ giáo trình chuẩn, bài toán Bellman-Ford xét điều kiện đồ thị có hướng không chứa chu trình âm.",
+      "Sai: Đã có phát biểu chính xác về điều kiện áp dụng Bellman-Ford là đồ thị có hướng không chứa chu trình âm."
+    ]
   },
   {
-    "id": "TRR5006",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5006] Cho đơn đồ thị có trọng số G = (V,E) gồm n đỉnh và hai đỉnh s, t thuộc G. Sử dụng thuật\ntoán Bellman-Ford tìm đường đi ngắn nhất từ s đến t trong trường hợp:",
+    "question": "[TRR5006] Cho đơn đồ thị có trọng số G = (V, E) gồm n đỉnh và hai đỉnh s, t thuộc G. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ s đến t trong trường hợp:",
     "options": [
       "G là đồ thị vô hướng.",
       "G là đồ thị có hướng.",
@@ -92,14 +116,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Thuật toán Bellman-Ford tìm đúng đường đi ngắn nhất từ s đến t khi G là đồ thị có hướng không chứa chu trình âm.",
+    "optionExplanations": [
+      "Sai: Đồ thị vô hướng nếu có cạnh trọng số âm sẽ tạo thành chu trình âm khi đi qua lại cạnh đó, không đảm bảo điều kiện áp dụng Bellman-Ford.",
+      "Sai: Chỉ là đồ thị có hướng là chưa đủ vì đồ thị vẫn có thể chứa chu trình âm làm đường đi ngắn nhất không xác định.",
+      "Sai: Điều kiện đúng không phụ thuộc số lượng cạnh âm (có thể nhiều hơn hay ít hơn n cạnh âm) mà phụ thuộc việc có tồn tại chu trình âm hay không.",
+      "Đúng: Bellman-Ford cho phép cạnh có trọng số âm và tìm được đường đi ngắn nhất chính xác trên đồ thị có hướng không chứa chu trình âm.",
+      "Sai: Đã có điều kiện chính xác là đồ thị có hướng không chứa chu trình âm."
+    ]
   },
   {
-    "id": "TRR5007",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5007] Cho đơn đồ thị có trọng số G = (V,E) với các trọng số không âm và một đỉnh s thuộc G.\nĐể tìm đường đi ngắn từ s đến các đỉnh còn lại nên sử dụng thuật toán:",
+    "question": "[TRR5007] Cho đơn đồ thị có trọng số G = (V, E) với các trọng số không âm và một đỉnh s thuộc G. Để tìm đường đi ngắn nhất từ s đến các đỉnh còn lại nên sử dụng thuật toán:",
     "options": [
       "Dijkstra do thuật toán này có tốc độ tính toán nhanh hơn.",
       "Bellman-Ford do thuật toán này tổng quát hơn.",
@@ -108,14 +137,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Với đồ thị có trọng số không âm và bài toán từ một đỉnh nguồn s, nên dùng Dijkstra vì độ phức tạp thời gian thấp hơn Bellman-Ford và Floyd.",
+    "optionExplanations": [
+      "Đúng: Khi mọi trọng số đều không âm, Dijkstra đảm bảo tìm đúng nghiệm với độ phức tạp O(n²) (hoặc O((m + n) log n) với hàng đợi ưu tiên), nhanh hơn hẳn O(n·m) hay O(n³) của Bellman-Ford và Floyd.",
+      "Sai: Bellman-Ford tổng quát hơn (xử lý được trọng số âm) nhưng chậm hơn nhiều (O(n·m) hay O(n³) với ma trận trọng số), không cần thiết khi đồ thị đã có trọng số không âm.",
+      "Sai: Tốc độ tính toán mới là tiêu chí lựa chọn chính; dù Bellman-Ford có thể viết gọn nhưng độ phức tạp cao hơn đáng kể so với Dijkstra.",
+      "Sai: Floyd có độ phức tạp O(n³) và giải bài toán cho mọi cặp đỉnh, dư thừa khi chỉ cần tìm từ một đỉnh nguồn s và đồ thị đã không có trọng số âm (nên chắc chắn không có chu trình âm).",
+      "Sai: Đã có lựa chọn tối ưu là thuật toán Dijkstra nhờ tốc độ tính toán nhanh hơn."
+    ]
   },
   {
-    "id": "TRR5008",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5008] Cho đơn đồ thị có trọng số G = (V,E) với các trọng số không âm và hai đỉnh s, t thuộc G.\nĐể tìm đường đi ngắn nhất từ s đến t nên sử dụng thuật toán:",
+    "question": "[TRR5008] Cho đơn đồ thị có trọng số G = (V, E) với các trọng số không âm và hai đỉnh s, t thuộc G. Để tìm đường đi ngắn nhất từ s đến t nên sử dụng thuật toán:",
     "options": [
       "Bellman-Ford do thuật toán này dễ cài đặt hơn.",
       "Dijkstra do thuật toán này có tốc độ tính toán nhanh hơn.",
@@ -124,14 +158,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Khi đồ thị chỉ có trọng số không âm, thuật toán Dijkstra là lựa chọn hiệu quả nhất để tìm đường đi ngắn nhất từ s đến t nhờ tốc độ tính toán nhanh hơn.",
+    "optionExplanations": [
+      "Sai: Bellman-Ford có độ phức tạp O(n·m) (hoặc O(n³) với ma trận kề), chậm hơn Dijkstra và không tận dụng được giả thiết trọng số không âm.",
+      "Đúng: Với trọng số không âm, Dijkstra có độ phức tạp O(n²) (hoặc O((m + n) log n)) và còn có thể dừng sớm ngay khi đỉnh đích t được cố định nhãn, nên nhanh hơn hẳn.",
+      "Sai: Đồ thị đã có toàn bộ trọng số không âm nên chắc chắn không tồn tại chu trình âm; việc dùng Bellman-Ford để phát hiện chu trình âm là không cần thiết.",
+      "Sai: Floyd tính đường đi ngắn nhất giữa mọi cặp đỉnh với độ phức tạp O(n³), quá tốn kém khi chỉ cần tìm đường đi từ s đến t.",
+      "Sai: Đã có lựa chọn tối ưu là thuật toán Dijkstra."
+    ]
   },
   {
-    "id": "TRR5009",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5009] Cho đơn đồ thị có trọng số G = (V,E) gồm n đỉnh. Sử dụng thuật toán Floyd tìm đường\nđi ngắn nhất giữa các cặp đỉnh của G trong trường hợp:",
+    "question": "[TRR5009] Cho đơn đồ thị có trọng số G = (V, E) gồm n đỉnh. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của G trong trường hợp:",
     "options": [
       "G là đồ thị với các trọng số không âm.",
       "G là đồ thị có hướng.",
@@ -140,14 +179,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Thuật toán Floyd (Floyd-Warshall) giải bài toán đường đi ngắn nhất giữa mọi cặp đỉnh trên đồ thị có hướng (cho phép trọng số âm) không chứa chu trình âm.",
+    "optionExplanations": [
+      "Sai: Trọng số không âm chỉ là trường hợp hẹp; Floyd vẫn chạy đúng trên đồ thị có cạnh trọng số âm miễn là không có chu trình âm.",
+      "Sai: Đồ thị có hướng là chưa đủ vì nếu có chu trình âm thì đường đi ngắn nhất giữa các cặp đỉnh đi qua chu trình đó không tồn tại.",
+      "Đúng: Thuật toán Floyd áp dụng tổng quát cho đồ thị có hướng có thể chứa trọng số âm với điều kiện không chứa chu trình âm.",
+      "Sai: Khả năng áp dụng Floyd không giới hạn theo số cạnh trọng số âm (≤ n) mà quyết định bởi việc không có chu trình âm.",
+      "Sai: Đã có điều kiện chính xác là đồ thị có hướng, không chứa chu trình âm."
+    ]
   },
   {
-    "id": "TRR5010",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5010] Cho đơn đồ thị có trọng số G = (V,E) gồm n đỉnh. Cần tìm đường đi ngắn nhất giữa các\ncặp đỉnh của G. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5010] Cho đơn đồ thị có trọng số G = (V, E) gồm n đỉnh. Cần tìm đường đi ngắn nhất giữa các cặp đỉnh của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Nên sử dụng n lần thuật toán Bellman-Ford tương ứng tìm đường đi ngắn nhất từ các đỉnh 1, …, n đến các đỉnh còn lại trên đồ thị do thuật toán này dễ cài đặt hơn.",
       "Nên sử dụng n lần thuật toán Dijkstra tương ứng tìm đường đi ngắn nhất từ các đỉnh 1, …, n đến các đỉnh còn lại trên đồ thị do thuật toán này có tốc độ tính toán nhanh hơn.",
@@ -156,14 +200,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Để tìm đường đi ngắn nhất giữa tất cả các cặp đỉnh trên đồ thị tổng quát có trọng số (không chu trình âm), thuật toán Floyd với độ phức tạp O(n³) là phù hợp nhất.",
+    "optionExplanations": [
+      "Sai: Chạy n lần Bellman-Ford có độ phức tạp tới O(n²·m) (tới O(n⁴) với đồ thị dày hoặc ma trận trọng số), chậm hơn O(n³) của Floyd.",
+      "Sai: Đề bài không giả thiết trọng số không âm nên chạy n lần Dijkstra có thể cho kết quả sai nếu đồ thị có cạnh trọng số âm.",
+      "Sai: Thuật toán Floyd cũng phát hiện được chu trình âm (khi tồn tại d[u][u] < 0) trong O(n³), nhanh hơn nhiều so với chạy n lần Bellman-Ford.",
+      "Đúng: Thuật toán Floyd được thiết kế trực tiếp cho bài toán đường đi ngắn nhất mọi cặp đỉnh với 3 vòng lặp đơn giản, độ phức tạp O(n³), xử lý được trọng số âm và phát hiện chu trình âm.",
+      "Sai: Đã có phương án đúng là sử dụng thuật toán Floyd."
+    ]
   },
   {
-    "id": "TRR5011",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5011] Cho đơn đồ thị có trọng số G = (V,E) gồm n đỉnh. Sau khi thực hiện thuật toán, Floyd,\nG chứa chu trình âm nếu:",
+    "question": "[TRR5011] Cho đơn đồ thị có trọng số G = (V, E) gồm n đỉnh. Sau khi thực hiện thuật toán Floyd, G chứa chu trình âm nếu:",
     "options": [
       "Có đỉnh u sao cho độ dài đường đi ngắn nhất từ u đến chính nó có giá trị âm.",
       "Có hai đỉnh u và v sao cho độ dài đường đi ngắn nhất từ u đến v có giá trị âm.",
@@ -172,11 +221,16 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Sau khi kết thúc thuật toán Floyd, đồ thị chứa chu trình âm khi và chỉ khi tồn tại ít nhất một đỉnh u có d[u][u] < 0 trên đường chéo chính của ma trận khoảng cách.",
+    "optionExplanations": [
+      "Đúng: Ban đầu d[u][u] = 0; sau khi chạy Floyd, nếu tồn tại đỉnh u mà d[u][u] < 0 nghĩa là có một đường đi khép kín từ u quay về u với tổng trọng số âm, tức đồ thị chứa chu trình âm.",
+      "Sai: Độ dài đường đi ngắn nhất từ u đến v (u ≠ v) có thể âm chỉ vì có cạnh trọng số âm, hoàn toàn không suy ra được đồ thị có chu trình âm.",
+      "Sai: Một đường đi đơn ngắn nhất trên đồ thị n đỉnh hoàn toàn có thể đi qua tất cả n đỉnh và gồm đúng n - 1 cạnh mà không hề có chu trình âm.",
+      "Sai: Chỉ cần tồn tại ít nhất một đỉnh u thuộc một chu trình âm thì d[u][u] < 0 là đủ; không đòi hỏi mọi cặp đỉnh đều có khoảng cách âm.",
+      "Sai: Đã có điều kiện chính xác để nhận biết chu trình âm sau thuật toán Floyd là tồn tại đỉnh u có d[u][u] < 0."
+    ]
   },
   {
-    "id": "TRR5012",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
     "question": "[TRR5012] Đoạn mã dưới đây mô tả một thuật toán đồ thị, đó là thuật toán nào?",
@@ -188,25 +242,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "BƯỚC KHỞI TẠO: s là đỉnh xuất phát for v ∈ V do { d[v] = A[s,v]; truoc[v]=s; } BƯỚC LẶP: While(V≠ø){ <Chọn u là đỉnh có d[u] nhỏ nhất>; <Cố định nhãn của đỉnh u>; V=V\\{u};",
-            "for v ∈ V do { if (d[v]>d[u] + A[u,v]){ d[v]=d[u]+A[u,v]; truoc[v]=u; } } } BƯỚC TRẢ LẠI KẾT QUẢ: Return(d(s,t));"
-          ]
-        ]
-      }
+    "explanation": "Đoạn mã mô tả thuật toán Dijkstra: mỗi bước lặp chọn đỉnh u chưa cố định có nhãn d[u] nhỏ nhất, loại u khỏi tập V rồi cập nhật (relax) nhãn cho các đỉnh còn lại.",
+    "code": "BƯỚC KHỞI TẠO: s là đỉnh xuất phát\nfor v ∈ V do {\n  d[v] = A[s,v]; truoc[v] = s;\n}\nBƯỚC LẶP:\nWhile (V ≠ ø) {\n  <Chọn u là đỉnh có d[u] nhỏ nhất>;\n  <Cố định nhãn của đỉnh u>; V = V \\ {u};\n  for v ∈ V do {\n    if (d[v] > d[u] + A[u,v]) {\n      d[v] = d[u] + A[u,v];\n      truoc[v] = u;\n    }\n  }\n}\nBƯỚC TRẢ LẠI KẾT QUẢ: Return(d(s,t));",
+    "optionExplanations": [
+      "Sai: Bellman-Ford không chọn đỉnh u có d[u] nhỏ nhất để cố định nhãn mà lặp n - 1 lần việc nới lỏng trên toàn bộ các cạnh.",
+      "Sai: Floyd sử dụng 3 vòng lặp lồng nhau theo k, i, j trên ma trận khoảng cách hai chiều d[i][j] cho mọi cặp đỉnh.",
+      "Sai: Kruskal là thuật toán tìm cây khung nhỏ nhất bằng cách sắp xếp và chọn cạnh có trọng số tăng dần không tạo chu trình.",
+      "Đúng: Cơ chế khởi tạo d[v] = A[s,v], chọn tham lam đỉnh u có d[u] nhỏ nhất, cố định nhãn u và cập nhật d[v] = min(d[v], d[u] + A[u,v]) là đặc trưng của thuật toán Dijkstra.",
+      "Sai: Đoạn mã đã khớp chính xác với thuật toán Dijkstra."
     ]
   },
   {
-    "id": "TRR5013",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5013] ",
+    "question": "[TRR5013] Đoạn mã trình bày thuật toán Dijkstra dưới đây có một vài dòng chưa chính xác, đó là (các) dòng nào?",
     "options": [
       "7, 9.",
       "3, 7, 9, 11.",
@@ -215,36 +264,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "5.13 Đoạn mã trình bày thuật toán Dijkstra dưới đây có một vài dòng chưa chính xác, đó là"
-          ],
-          [
-            "(các) dòng nào?"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "1. BƯỚC KHỞI TẠO: s là đỉnh xuất phát 2. for v ∈ V do { 3. truoc[v]=s; d[v] = A[s,v] 4. } 5. BƯỚC LẶP: 6. While(V≠ø){ 7. <Chọn u là đỉnh có d[u] lớn nhất>; 8. <Cố định nhãn của u>; V=V\\{u};",
-            "9. for v ∉ V do { 10. if (d[v]>d[u] + A[u,v]){ 11. d[u]=d[v]+A[u,v]; 12. truoc[v]=u; 13. } 14. } 15. } 16. BƯỚC TRẢ LẠI KẾT QUẢ: 17. Return(d(s,t));"
-          ]
-        ]
-      }
+    "explanation": "Đoạn mã sai ở 3 dòng 7, 9 và 11: phải chọn u có d[u] nhỏ nhất (dòng 7), duyệt v ∈ V chưa cố định (dòng 9) và cập nhật d[v] = d[u] + A[u,v] (dòng 11).",
+    "code": "1. BƯỚC KHỞI TẠO: s là đỉnh xuất phát\n2. for v ∈ V do {\n3.   truoc[v] = s; d[v] = A[s,v];\n4. }\n5. BƯỚC LẶP:\n6. While (V ≠ ø) {\n7.   <Chọn u là đỉnh có d[u] lớn nhất>;\n8.   <Cố định nhãn của u>; V = V \\ {u};\n9.   for v ∉ V do {\n10.     if (d[v] > d[u] + A[u,v]) {\n11.       d[u] = d[v] + A[u,v];\n12.       truoc[v] = u;\n13.     }\n14.   }\n15. }\n16. BƯỚC TRẢ LẠI KẾT QUẢ:\n17. Return(d(s,t));",
+    "optionExplanations": [
+      "Sai: Thiếu dòng 11, vì dòng 11 viết sai thành d[u] = d[v] + A[u,v] thay vì cập nhật d[v] = d[u] + A[u,v].",
+      "Sai: Dòng 3 viết truoc[v] = s; d[v] = A[s,v] là hoàn toàn đúng (thứ tự hai phép gán độc lập không ảnh hưởng kết quả), không phải dòng sai.",
+      "Đúng: Có đúng 3 dòng sai: dòng 7 phải chọn u có d[u] nhỏ nhất (không phải lớn nhất), dòng 9 phải duyệt các đỉnh chưa cố định v ∈ V (không phải v ∉ V), và dòng 11 phải cập nhật d[v] = d[u] + A[u,v] (không phải d[u] = d[v] + A[u,v]).",
+      "Sai: Dòng 3 là đúng, đồng thời lại bỏ sót lỗi ở dòng 7 (chọn d[u] lớn nhất thay vì nhỏ nhất).",
+      "Sai: Tập đầy đủ các dòng sai đã được chỉ rõ là 7, 9, 11."
     ]
   },
   {
-    "id": "TRR5014",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5014] ",
+    "question": "[TRR5014] Thuật toán nào là thuật toán được áp dụng để giải quyết bài toán tìm đường đi ngắn nhất trên đồ thị?",
     "options": [
       "Floyd, Bellman-Ford .",
       "Kruskal, Bellman-Ford, Dijkstra.",
@@ -253,27 +286,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "5.14 Thuật toán nào là thuật toán được áp dụng để giải quyết bài toán tìm đường đi ngắn"
-          ],
-          [
-            "nhất trên đồ thị?"
-          ]
-        ]
-      }
+    "explanation": "Các thuật toán kinh điển giải bài toán tìm đường đi ngắn nhất trên đồ thị gồm Dijkstra, Bellman-Ford và Floyd.",
+    "optionExplanations": [
+      "Đúng: Cả Floyd (mọi cặp đỉnh) và Bellman-Ford (từ một nguồn, cho phép trọng số âm không chu trình âm) đều là thuật toán tìm đường đi ngắn nhất trên đồ thị.",
+      "Sai: Kruskal là thuật toán tìm cây khung nhỏ nhất (MST), không phải thuật toán tìm đường đi ngắn nhất.",
+      "Sai: DFS là thuật toán duyệt đồ thị theo chiều sâu, không đảm bảo tìm được đường đi ngắn nhất trên đồ thị có trọng số.",
+      "Sai: Prim dùng để tìm cây khung nhỏ nhất, còn Euler và Hamilton dùng để tìm chu trình/đường đi Euler và Hamilton.",
+      "Sai: Đã có phương án chỉ gồm các thuật toán tìm đường đi ngắn nhất là Floyd và Bellman-Ford."
     ]
   },
   {
-    "id": "TRR5015",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5015] ",
+    "question": "[TRR5015] Thuật toán nào không phải là thuật toán được áp dụng để giải quyết bài toán tìm đường đi ngắn nhất trên đồ thị?",
     "options": [
       "Bellman-Ford.",
       "Floyd.",
@@ -282,27 +307,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "5.15 Thuật toán nào không phải là thuật toán được áp dụng để giải quyết bài toán tìm đường"
-          ],
-          [
-            "đi ngắn nhất trên đồ thị?"
-          ]
-        ]
-      }
+    "explanation": "Kruskal là thuật toán tìm cây khung nhỏ nhất, không phải thuật toán tìm đường đi ngắn nhất.",
+    "optionExplanations": [
+      "Sai: Bellman-Ford là thuật toán tìm đường đi ngắn nhất từ một đỉnh nguồn đến các đỉnh còn lại (cho phép trọng số âm không chu trình âm).",
+      "Sai: Floyd là thuật toán tìm đường đi ngắn nhất giữa tất cả các cặp đỉnh của đồ thị.",
+      "Sai: Dijkstra là thuật toán tìm đường đi ngắn nhất từ một đỉnh nguồn trên đồ thị có trọng số không âm.",
+      "Đúng: Kruskal là thuật toán tham lam dùng để tìm cây khung nhỏ nhất (Minimum Spanning Tree) trên đồ thị vô hướng liên thông có trọng số, không dùng để tìm đường đi ngắn nhất.",
+      "Sai: Kruskal chính là thuật toán không thuộc nhóm tìm đường đi ngắn nhất."
     ]
   },
   {
-    "id": "TRR5016",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5016] Trong các mô tả dưới đây, mô tả nào là chính xác?\nBài toán tìm đường đi ngắn nhất từ đỉnh xuất phát (đỉnh s) đến đỉnh cuối (đỉnh t) trên đồ thị\n2. Với s cố định và t thay đổi, đối với đồ thị có chu trình âm, bài toán luôn có lời giải",
+    "question": "[TRR5016] Trong các mô tả dưới đây, mô tả nào là chính xác?\nBài toán tìm đường đi ngắn nhất từ đỉnh xuất phát (đỉnh s) đến đỉnh cuối (đỉnh t) trên đồ thị:\n1. Với s cố định và t thay đổi, đối với đồ thị có trọng số âm, bài toán luôn có lời giải bằng thuật toán Dijkstra.\n2. Với s cố định và t thay đổi, đối với đồ thị có chu trình âm, bài toán luôn có lời giải.\n3. Với s thay đổi và t thay đổi, bài toán được phát biểu dưới dạng tìm đường đi ngắn nhất từ đỉnh s đến tất cả các đỉnh còn lại trên đồ thị.\n4. Với s thay đổi và t thay đổi, đối với đồ thị có trọng số không âm, bài toán được giải quyết bằng cách thực hiện lặp lại n lần thuật toán Bellman-Ford.\n5. Với s thay đổi và t thay đổi, đối với đồ thị không có chu trình âm, bài toán được giải quyết bằng thuật toán Floyd hoặc Bellman-Ford.",
     "options": [
       "1, 3",
       "4, 5",
@@ -311,60 +328,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "1. Với s cố định và t thay đổi, đối với đồ thị có trọng số âm, bài toán luôn có lời giải bằng thuật"
-          ],
-          [
-            "toán Dijkstra"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "3. Với s thay đổi và t thay đổi, bài toán được phát biểu dưới dạng tìm đường đi ngắn nhất từ đỉnh"
-          ],
-          [
-            "s đến tất cả các đỉnh còn lại trên đồ thị"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "4. Với s thay đổi và t thay đổi, đối với đồ thị có trọng số không âm, bài toán được giải quyết bằng"
-          ],
-          [
-            "cách thực hiện lặp lại n lần thuật toán Bellman-Ford"
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "5. Với s thay đổi và t thay đổi, đối với đồ thị không có chu trình âm, bài toán được giải quyết bằng"
-          ],
-          [
-            "thuật toán Floyd hoặc Bellman-Ford"
-          ]
-        ]
-      }
+    "explanation": "Chỉ các mô tả 4 và 5 là chính xác; mô tả 1 sai vì Dijkstra không dùng được cho trọng số âm, mô tả 2 sai vì chu trình âm làm đường đi ngắn nhất không xác định, mô tả 3 sai vì s, t cùng thay đổi là bài toán mọi cặp đỉnh.",
+    "optionExplanations": [
+      "Sai: Cả 1 và 3 đều sai: Dijkstra không đảm bảo đúng khi có trọng số âm (1), còn khi s và t cùng thay đổi thì bài toán là tìm đường đi ngắn nhất giữa mọi cặp đỉnh chứ không phải từ một đỉnh s cố định (3).",
+      "Đúng: Mô tả 4 đúng (đồ thị trọng số không âm không có chu trình âm nên lặp n lần Bellman-Ford vẫn tìm được đường đi ngắn nhất cho mọi cặp đỉnh) và mô tả 5 đúng (đồ thị không chu trình âm giải được mọi cặp đỉnh bằng Floyd hoặc n lần Bellman-Ford); các mô tả 1, 2, 3 đều sai.",
+      "Sai: Mô tả 2 sai vì đồ thị có chu trình âm không có đường đi ngắn nhất hữu hạn qua chu trình đó, và mô tả 3 phát biểu sai bản chất bài toán mọi cặp đỉnh.",
+      "Sai: Mô tả 1 sai vì thuật toán Dijkstra yêu cầu trọng số không âm.",
+      "Sai: Đã có phương án chính xác gồm đúng hai mô tả 4 và 5."
     ]
   },
   {
-    "id": "TRR5017",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5017] Trong các mô tả dưới đây, mô tả nào là sai?\nBài toán tìm đường đi ngắn nhất từ đỉnh xuất phát (đỉnh s) đến đỉnh cuối (đỉnh t) trên đồ thị:\n2. Với s cố định và t thay đổi, đối với đồ thị có chu trình âm, bài toán luôn có lời giải.",
+    "question": "[TRR5017] Trong các mô tả dưới đây, mô tả nào là sai?\nBài toán tìm đường đi ngắn nhất từ đỉnh xuất phát (đỉnh s) đến đỉnh cuối (đỉnh t) trên đồ thị:\n1. Với s cố định và t thay đổi, đối với đồ thị có trọng số không âm, bài toán luôn có lời giải bằng thuật toán Dijkstra.\n2. Với s cố định và t thay đổi, đối với đồ thị có chu trình âm, bài toán luôn có lời giải.\n3. Với s cố định và t thay đổi, bài toán được phát biểu dưới dạng tìm đường đi ngắn nhất giữa tất cả các cặp đỉnh của đồ thị.\n4. Với s thay đổi và t thay đổi, đối với đồ thị có trọng số không âm, bài toán được giải quyết bằng cách thực hiện lặp lại n lần thuật toán Dijkstra.\n5. Với s thay đổi và t thay đổi, đối với đồ thị trọng số âm nhưng không có chu trình âm, bài toán được giải quyết bằng thuật toán Dijkstra.",
     "options": [
       "2, 3, 5",
       "1, 2, 4",
@@ -373,60 +349,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
-    "tables": [
-      {
-        "type": "table",
-        "rows": [
-          [
-            "1. Với s cố định và t thay đổi, đối với đồ thị có trọng số không âm, bài toán luôn có lời giải bằng"
-          ],
-          [
-            "thuật toán Dijkstra."
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "3. Với s cố định và t thay đổi, bài toán được phát biểu dưới dạng tìm đường đi ngắn nhất giữa tất"
-          ],
-          [
-            "cả các cặp đỉnh của đồ thị."
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "4. Với s thay đổi và t thay đổi, đối với đồ thị có trọng số không âm, bài toán được giải quyết bằng"
-          ],
-          [
-            "cách thực hiện lặp lại n lần thuật toán Dijkstra."
-          ]
-        ]
-      },
-      {
-        "type": "table",
-        "rows": [
-          [
-            "5. Với s thay đổi và t thay đổi, đối với đồ thị trọng số âm nhưng không có chu trình âm, bài toán"
-          ],
-          [
-            "được giải quyết bằng thuật toán Dijkstra."
-          ]
-        ]
-      }
+    "explanation": "Các mô tả sai là 2, 3 và 5: chu trình âm không có đường đi ngắn nhất hữu hạn (2), s cố định và t thay đổi là bài toán từ một nguồn chứ không phải mọi cặp đỉnh (3), và Dijkstra không dùng được khi có trọng số âm (5).",
+    "optionExplanations": [
+      "Đúng: Mô tả 2 sai (có chu trình âm không tìm được đường đi ngắn nhất hữu hạn), mô tả 3 sai (s cố định, t thay đổi là bài toán từ một đỉnh nguồn s đến các đỉnh còn lại), và mô tả 5 sai (Dijkstra không áp dụng cho đồ thị có cạnh trọng số âm); còn 1 và 4 đều đúng.",
+      "Sai: Mô tả 1 và 4 đều đúng vì đồ thị có trọng số không âm luôn giải được bằng Dijkstra (1 lần cho s cố định, n lần cho mọi cặp đỉnh).",
+      "Sai: Mô tả 4 đúng (lặp n lần Dijkstra giải bài toán mọi cặp đỉnh khi trọng số không âm), đồng thời thiếu mô tả 5 bị sai.",
+      "Sai: Mô tả 1 và 4 đều là phát biểu đúng, không phải mô tả sai.",
+      "Sai: Tập đầy đủ các mô tả sai là 2, 3, 5."
     ]
   },
   {
-    "id": "TRR5018",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5018] 5. 18 Xét một cách mô tả thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s đến các đỉnh\ncòn lại của đơn đồ thị có trọng số G biểu diễn dưới dạng ma trận trọng số a[][]:\n(1) Khởi tạo:\n(1.1) for v∈G do {\n(1.2) d[v]= a[s][v]; e[v]= s; vs[v]= 0; }\n(2) Bắt đầu tìm kiếm từ s: d[s]= 0; e[s]= 0; vs[s]= 1;\n(3) Tìm đỉnh u sao cho d[u]= min{d[v] | vs[v] = 0}:\n(3.1) Nếu không tìm được u thì chuyển bước (7);\n(3.2) Nếu tìm được u thì chuyển bước (4).\n(4) Cập nhật vs[u] = 1;\n(5) for v ∈ G do\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5018] Xét một cách mô tả thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s đến các đỉnh còn lại của đơn đồ thị có trọng số G biểu diễn dưới dạng ma trận trọng số a[][]. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Bước (1.2) bị sai.",
       "Bước (3.1) bị sai.",
@@ -435,15 +370,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "(5.1) if (d[v] > d[u] + a[u][v]) {\n(5.2) e[v]= u; d[v]= d[u] + a[u][v]; }\n(6) Quay lại (3).\n(7) Đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác s."
+    "explanation": "Bước (5.1) thiếu điều kiện kiểm tra đỉnh v chưa được cố định nhãn (vs[v] = 0); đúng phải là if (vs[v] = 0) & (d[v] > d[u] + a[u][v]).",
+    "code": "(1) Khởi tạo:\n  (1.1) for v ∈ G do {\n    (1.2) d[v] = a[s][v]; e[v] = s; vs[v] = 0;\n  }\n(2) Bắt đầu tìm kiếm từ s: d[s] = 0; e[s] = 0; vs[s] = 1;\n(3) Tìm đỉnh u sao cho d[u] = min{d[v] | vs[v] = 0}:\n  (3.1) Nếu không tìm được u thì chuyển bước (7);\n  (3.2) Nếu tìm được u thì chuyển bước (4).\n(4) Cập nhật vs[u] = 1;\n(5) for v ∈ G do\n  (5.1) if (d[v] > d[u] + a[u][v]) {\n    (5.2) e[v] = u; d[v] = d[u] + a[u][v];\n  }\n(6) Quay lại (3).\n(7) Đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác s.",
+    "optionExplanations": [
+      "Sai: Bước (1.2) khởi tạo khoảng cách ban đầu d[v] = a[s][v], đỉnh trước e[v] = s và đánh dấu chưa xét vs[v] = 0 là hoàn toàn đúng.",
+      "Sai: Bước (3.1) đúng vì khi không còn đỉnh u nào có vs[u] = 0 thì mọi đỉnh đã được xét xong và thuật toán chuyển sang xuất kết quả ở bước (7).",
+      "Đúng: Trong mô tả Dijkstra chuẩn theo mảng đánh dấu vs[], bước (5.1) chỉ được cập nhật nhãn cho các đỉnh chưa cố định, tức phải có thêm điều kiện (vs[v] = 0) & (d[v] > d[u] + a[u][v]).",
+      "Sai: Bước (6) quay lại bước (3) để chọn đỉnh tiếp theo có d[u] nhỏ nhất là đúng cấu trúc vòng lặp của Dijkstra.",
+      "Sai: Đã xác định chính xác lỗi thiếu điều kiện vs[v] = 0 tại bước (5.1)."
+    ]
   },
   {
-    "id": "TRR5019",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5019] Cần bổ sung nội dung thực hiện của bước (5) trong mô tả thuật toán Dijkstra tìm đường\nđi ngắn nhất từ đỉnh s đến các đỉnh còn lại của đơn đồ thị có trọng số G biểu diễn dưới dạng\nma trận trọng số a[][] với các trọng số không âm:\n(1) Khởi tạo:\n(1.1) for v∈ G do {\n(1.2) d[v]= a[s][v]; e[v]= s; vs[v]= 0; }\n(2) Bắt đầu tìm kiếm từ s: d[s]= 0; e[s]= 0; vs[s]= 1;\n(3) Tìm đỉnh u sao cho d[u]= min{d[v] | vs[v] = 0}:\n(3.1) Nếu không tìm được u thì chuyển bước (7);\n(3.2) Nếu tìm được u thì chuyển bước (4).\n(4) Cập nhật vs[u] = 1;\n(5) for v ∈ G do\n(6) Quay lại (3).\n(7) Đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác s.",
+    "question": "[TRR5019] Cần bổ sung nội dung thực hiện của bước (5) trong mô tả thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s đến các đỉnh còn lại của đơn đồ thị có trọng số G biểu diễn dưới dạng ma trận trọng số a[][] với các trọng số không âm:\n(1) Khởi tạo:\n  (1.1) for v ∈ G do {\n    (1.2) d[v] = a[s][v]; e[v] = s; vs[v] = 0;\n  }\n(2) Bắt đầu tìm kiếm từ s: d[s] = 0; e[s] = 0; vs[s] = 1;\n(3) Tìm đỉnh u sao cho d[u] = min{d[v] | vs[v] = 0}:\n  (3.1) Nếu không tìm được u thì chuyển bước (7);\n  (3.2) Nếu tìm được u thì chuyển bước (4).\n(4) Cập nhật vs[u] = 1;\n(5) for v ∈ G do ...\n(6) Quay lại (3).\n(7) Đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác s.",
     "options": [
       "if (vs[v] = 0) & (d[v] > d[u] + a[u][v]){ e[v]= u; d[v]= d[u] + a[u][v]; }",
       "if (d[v] > d[u] + a[u][v]){ e[v]= u; d[v]= d[u] + a[u][v]; }",
@@ -452,14 +392,19 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true
+    "explanation": "Tại bước (5), thuật toán Dijkstra chỉ cập nhật lại nhãn cho những đỉnh v chưa cố định (vs[v] = 0) thỏa mãn d[v] > d[u] + a[u][v].",
+    "optionExplanations": [
+      "Đúng: Biểu thức if (vs[v] = 0) & (d[v] > d[u] + a[u][v]) { e[v] = u; d[v] = d[u] + a[u][v]; } kiểm tra đúng hai điều kiện: v chưa được cố định nhãn và đường đi qua u ngắn hơn nhãn hiện tại.",
+      "Sai: Thiếu điều kiện kiểm tra vs[v] = 0 để giới hạn việc cập nhật trong tập các đỉnh chưa cố định nhãn.",
+      "Sai: Thiếu điều kiện so sánh d[v] > d[u] + a[u][v], sẽ ghi đè cả những đường đi ngắn hơn bằng đường đi dài hơn.",
+      "Sai: Điều kiện vs[v] = 1 lại xét nhầm sang các đỉnh đã cố định nhãn thay vì các đỉnh chưa cố định (vs[v] = 0).",
+      "Sai: Đã có câu lệnh bổ sung đầy đủ và chính xác cho bước (5)."
+    ]
   },
   {
-    "id": "TRR5020",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5020] Xét một cách mô tả thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s đến các\nđỉnh còn lại của đơn đồ thị có trọng số G gồm n đỉnh biểu diễn dưới dạng ma trận trọng số\na[][]:\n(1) Khởi tạo:\n(1.1) for v∈ G do {\n(1.2) d[v]= a[s][v]; e[v]= s; }\n(2) Bắt đầu tìm kiếm từ s:\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5020] Xét một cách mô tả thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s đến các đỉnh còn lại của đơn đồ thị có trọng số G gồm n đỉnh biểu diễn dưới dạng ma trận trọng số a[][]. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Bước (1.2) bị sai.",
       "Bước (3.4) bị sai.",
@@ -468,15 +413,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "(2.1) d[s] = 0; e[s] = 0;\n(2.2) ok = 0;\n(3) Thực hiện n-1 lần lặp:\n(3.1) ok= 1;\n(3.2) for v ∈ G do\n(3.3) for u ∈ G do\n(3.4) if (d[u] > d[v] + a[v][u]) {\ne[u] = v; d[u] = d[v] + a[v][u]; ok = 0; }\n(3.5) Nếu (ok = 1) thì chuyển bước (4);\n(4) Nếu (ok = 1) thì đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác\ns;\n(5) Nếu (ok = 0) thì đưa ra thông báo G chứa chu trình âm;"
+    "explanation": "Bước (3.4) bị viết ngược vai trò của u và v so với hai vòng lặp (3.2)–(3.3); cần cập nhật d[v] qua đỉnh u theo công thức if (d[v] > d[u] + a[u][v]) { e[v] = u; d[v] = d[u] + a[u][v]; ok = 0; }.",
+    "code": "(1) Khởi tạo:\n  (1.1) for v ∈ G do {\n    (1.2) d[v] = a[s][v]; e[v] = s;\n  }\n(2) Bắt đầu tìm kiếm từ s:\n  (2.1) d[s] = 0; e[s] = 0;\n  (2.2) ok = 0;\n(3) Thực hiện n - 1 lần lặp:\n  (3.1) ok = 1;\n  (3.2) for v ∈ G do\n    (3.3) for u ∈ G do\n      (3.4) if (d[u] > d[v] + a[v][u]) {\n        e[u] = v; d[u] = d[v] + a[v][u]; ok = 0;\n      }\n  (3.5) Nếu (ok = 1) thì chuyển bước (4);\n(4) Nếu (ok = 1) thì đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác s;\n(5) Nếu (ok = 0) thì đưa ra thông báo G chứa chu trình âm;",
+    "optionExplanations": [
+      "Sai: Bước (1.2) khởi tạo d[v] = a[s][v] và e[v] = s cho mọi đỉnh v ∈ G là chính xác.",
+      "Đúng: Với vòng lặp ngoài duyệt đỉnh đích v và vòng lặp trong duyệt đỉnh trung gian u, bước (3.4) phải nới lỏng cạnh (u, v) để cập nhật d[v] = d[u] + a[u][v] và e[v] = u, chứ không viết ngược thành d[u] > d[v] + a[v][u].",
+      "Sai: Bước (3.5) dừng sớm khi không còn nhãn nào được cải thiện trong một lượt lặp (ok = 1) là kỹ thuật tối ưu hợp lệ của Bellman-Ford.",
+      "Sai: Bước (5) kết luận đồ thị có chu trình âm khi sau toàn bộ các lượt lặp vẫn xảy ra cập nhật (ok = 0) là đúng logic kiểm tra của thuật toán.",
+      "Sai: Đã xác định chính xác lỗi nằm tại bước (3.4)."
+    ]
   },
   {
-    "id": "TRR5021",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5021] Cần bổ sung nội dung thực hiện của bước (3.4) trong mô tả thuật toán Bellman-Ford\ntìm đường đi ngắn nhất từ đỉnh s đến các đỉnh còn lại của đơn đồ thị có trọng số G gồm n\nđỉnh biểu diễn dưới dạng ma trận trọng số a[][]:\n(1) Khởi tạo:\n(1.1) for v∈ G do {\n(1.2) d[v]= a[s][v]; e[v]= s; }\n(2) Bắt đầu tìm kiếm từ s:\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5021] Cần bổ sung nội dung thực hiện của bước (3.4) trong mô tả thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s đến các đỉnh còn lại của đơn đồ thị có trọng số G gồm n đỉnh biểu diễn dưới dạng ma trận trọng số a[][]. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "if (d[u] > d[v] + a[v][u]) { e[u] = v; d[u] = d[v] + a[v][u]; ok = 0; }",
       "if (vs[u] = 0) & (d[u] > d[v] + a[v][u]) { e[u] = v; d[u] = d[v] + a[v][u]; ok = 0; }",
@@ -485,15 +435,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "(2.1) d[s] = 0; e[s] = 0;\n(2.2) ok = 0;\n(3) Thực hiện n-1 lần lặp:\n(3.1) ok= 1;\n(3.2) for v ∈ G do\n(3.3) for u ∈ G do\n(3.4)\n(3.5) Nếu (ok = 1) thì chuyển bước (4);\n(4) Nếu (ok = 1) thì đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác\ns;\n(5) Nếu (ok = 0) thì đưa ra thông báo G chứa chu trình âm;"
+    "explanation": "Với vòng lặp ngoài duyệt v và vòng lặp trong duyệt u, phép nới lỏng chuẩn ở bước (3.4) của Bellman-Ford là if (d[v] > d[u] + a[u][v]) { e[v] = u; d[v] = d[u] + a[u][v]; ok = 0; }.",
+    "code": "(1) Khởi tạo:\n  (1.1) for v ∈ G do {\n    (1.2) d[v] = a[s][v]; e[v] = s;\n  }\n(2) Bắt đầu tìm kiếm từ s:\n  (2.1) d[s] = 0; e[s] = 0;\n  (2.2) ok = 0;\n(3) Thực hiện n - 1 lần lặp:\n  (3.1) ok = 1;\n  (3.2) for v ∈ G do\n    (3.3) for u ∈ G do\n      (3.4) ...\n  (3.5) Nếu (ok = 1) thì chuyển bước (4);\n(4) Nếu (ok = 1) thì đưa ra d[v] và đường đi từ s đến v với mọi v ∈ G, v khác s;\n(5) Nếu (ok = 0) thì đưa ra thông báo G chứa chu trình âm;",
+    "optionExplanations": [
+      "Sai: Công thức này đảo ngược vai trò biến lặp v (đỉnh đích ở vòng ngoài) và u (đỉnh trung gian ở vòng trong).",
+      "Sai: Thuật toán Bellman-Ford không dùng mảng cố định nhãn vs[] (đó là của Dijkstra), đồng thời còn đảo ngược u và v.",
+      "Sai: Bellman-Ford không cố định nhãn đỉnh bằng mảng vs[]; mỗi đỉnh có thể được cập nhật lại nhiều lần qua các lượt lặp.",
+      "Đúng: Câu lệnh if (d[v] > d[u] + a[u][v]) { e[v] = u; d[v] = d[u] + a[u][v]; ok = 0; } cập nhật đúng khoảng cách ngắn nhất đến đỉnh v qua cạnh (u, v) và đánh dấu có sự thay đổi bằng ok = 0.",
+      "Sai: Đã có câu lệnh bổ sung chính xác cho bước (3.4)."
+    ]
   },
   {
-    "id": "TRR5022",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5022] Xét một cách mô tả thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của đơn\nđồ thị có trọng số G gồm n đỉnh biểu diễn dưới dạng ma trận trọng số a[][]:\n(1) Khởi tạo:\n(1.1) d[i][j]= a[i][j];\n(1.2) e[i][j]= i;\n(2) Thực hiện 3 vòng lặp lồng nhau:\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5022] Xét một cách mô tả thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của đơn đồ thị có trọng số G gồm n đỉnh biểu diễn dưới dạng ma trận trọng số a[][]. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Bước (1.1) bị sai.",
       "Bước (1.2) bị sai.",
@@ -502,15 +457,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "(2.1) for k ∈ G do\n(2.2) for i ∈ G do\n(2.3) for j ∈ G do\n(2.4) if (d[k][j]> d[k][i] + d[i][j]) {\ne[k][j]= i; d[k][j]= d[k][i] + d[i][j]; }\n(3) Xuất kết quả:\n(3.1) Nếu có đỉnh u mà d[u][u] < 0 thì xuất thông báo G chứa chu trình\nâm;\n(3.2) Ngược lại xuất d[i][j] và e[i][j]."
+    "explanation": "Bước (2.4) sai vì vòng lặp ngoài cùng k phải đóng vai trò đỉnh trung gian: cần so sánh d[i][j] > d[i][k] + d[k][j] và cập nhật e[i][j] = e[k][j], d[i][j] = d[i][k] + d[k][j].",
+    "code": "(1) Khởi tạo:\n  (1.1) d[i][j] = a[i][j];\n  (1.2) e[i][j] = i;\n(2) Thực hiện 3 vòng lặp lồng nhau:\n  (2.1) for k ∈ G do\n    (2.2) for i ∈ G do\n      (2.3) for j ∈ G do\n        (2.4) if (d[k][j] > d[k][i] + d[i][j]) {\n          e[k][j] = i; d[k][j] = d[k][i] + d[i][j];\n        }\n(3) Xuất kết quả:\n  (3.1) Nếu có đỉnh u mà d[u][u] < 0 thì xuất thông báo G chứa chu trình âm;\n  (3.2) Ngược lại xuất d[i][j] và e[i][j].",
+    "optionExplanations": [
+      "Sai: Bước (1.1) khởi tạo ma trận khoảng cách ban đầu bằng ma trận trọng số d[i][j] = a[i][j] là hoàn toàn đúng.",
+      "Sai: Bước (1.2) khởi tạo đỉnh đứng trước j trên đường đi từ i đến j là e[i][j] = i là đúng theo quy ước truy vết.",
+      "Đúng: Trong thuật toán Floyd, biến vòng lặp ngoài k phải là đỉnh trung gian; bước (2.4) lại dùng i làm đỉnh trung gian và gán sai e[k][j] = i thay vì cập nhật d[i][j] = d[i][k] + d[k][j] và e[i][j] = e[k][j].",
+      "Sai: Bước (3.1) kiểm tra d[u][u] < 0 để phát hiện chu trình âm là tiêu chuẩn chính xác của thuật toán Floyd.",
+      "Sai: Đã chỉ rõ bước sai là bước (2.4)."
+    ]
   },
   {
-    "id": "TRR5023",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5023] Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5023] Cần bổ sung nội dung thực hiện của bước (2.4) trong mô tả thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của đơn đồ thị có trọng số G biểu diễn dưới dạng ma trận trọng số a[][]. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "if (d[i][k]> d[i][j] + d[j][k]) { e[i][k]= e[k][j]; d[i][k]= d[i][j] + d[j][k]; }",
       "if (d[j][k]> d[j][i] + d[i][k]) { e[j][k]= e[k][i]; d[j][k]= d[j][i] + d[i][k]; }",
@@ -519,15 +479,20 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
-    "code": "Cần bổ sung nội dung thực hiện của bước (2.4) trong mô tả thuật toán Floyd tìm đường\nđi ngắn nhất giữa các cặp đỉnh của đơn đồ thị có trọng số G biểu diễn dưới dạng ma trận\ntrọng số a[][]:\n(1) Khởi tạo:\n(1.1) d[i][j]= a[i][j];\n(1.2) e[i][j]= i;\n(2) Thực hiện 3 vòng lặp lồng nhau:\n(2.1) for k ∈ G do\n(2.2) for i ∈ G do\n(2.3) for j ∈ G do\n(2.4)\n(3) Xuất kết quả:\n(3.1) Nếu có đỉnh u mà d[u][u] < 0 thì xuất thông báo G chứa chu trình\nâm;\n(3.2) Ngược lại xuất d[i][j] và e[i][j]."
+    "explanation": "Trong bước quy hoạch động của thuật toán Floyd với đỉnh trung gian k ở vòng lặp ngoài, ta kiểm tra d[i][j] > d[i][k] + d[k][j] để cập nhật d[i][j] = d[i][k] + d[k][j] và đỉnh trước j là e[i][j] = e[k][j].",
+    "code": "(1) Khởi tạo:\n  (1.1) d[i][j] = a[i][j];\n  (1.2) e[i][j] = i;\n(2) Thực hiện 3 vòng lặp lồng nhau:\n  (2.1) for k ∈ G do\n    (2.2) for i ∈ G do\n      (2.3) for j ∈ G do\n        (2.4) ...\n(3) Xuất kết quả:\n  (3.1) Nếu có đỉnh u mà d[u][u] < 0 thì xuất thông báo G chứa chu trình âm;\n  (3.2) Ngược lại xuất d[i][j] và e[i][j].",
+    "optionExplanations": [
+      "Sai: Dùng j làm đỉnh trung gian cho cặp (i, k) là sai vì biến vòng lặp ngoài cùng là k, không phải j.",
+      "Sai: Dùng i làm đỉnh trung gian cho cặp (j, k) là sai thứ tự quy hoạch động theo biến ngoài k.",
+      "Sai: Dùng i làm đỉnh trung gian cho cặp (k, j) là sai quy tắc cập nhật của thuật toán Floyd.",
+      "Đúng: Với đỉnh trung gian k ở vòng lặp ngoài, khi đường đi i → k → j ngắn hơn d[i][j] thì cập nhật d[i][j] = d[i][k] + d[k][j] và đỉnh trước j trên đường đi mới chính là đỉnh trước j trên đoạn k → j, tức e[i][j] = e[k][j].",
+      "Sai: Đã có công thức quy hoạch động chính xác của thuật toán Floyd cho bước (2.4)."
+    ]
   },
   {
-    "id": "TRR5024",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5024] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5024] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 2 là 1→4→2 với độ dài d[2] = 4.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→4→2→3 với độ dài d[3] = 6.",
@@ -536,8 +501,7 @@
       "Các phương án đưa ra đường đi ngắn nhất và độ dài tương ứng đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 1 trên đồ thị vô hướng thu được d[4] = 1 (1→4), d[2] = 4 (1→4→2) và d[3] = 6 (1→4→2→3), nên cả ba đường đi nêu ra đều đúng.",
     "tables": [
       {
         "type": "matrix",
@@ -568,13 +532,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường đi 1→4→2 với d[2] = 1 + 3 = 4 là đúng, nhưng đây chưa phải kết luận đầy đủ vì cả hai đường đi đến đỉnh 3 và đỉnh 4 cũng đều chính xác.",
+      "Sai: Đường đi 1→4→2→3 với d[3] = 1 + 3 + 2 = 6 là đúng, nhưng chưa đầy đủ vì hai đường đi còn lại cũng đều đúng.",
+      "Sai: Đường đi 1→4 với d[4] = 1 là đúng, nhưng chưa bao quát việc cả ba đường đi đưa ra đều chính xác.",
+      "Đúng: Thứ tự cố định nhãn Dijkstra từ s = 1 là 1 (0) → 4 (1, đường 1→4) → 2 (4, đường 1→4→2) → 3 (6, đường 1→4→2→3); tất cả các đường đi và độ dài nêu ra đều đúng.",
+      "Sai: Cả ba đường đi và độ dài đều khớp chính xác với kết quả thuật toán Dijkstra, không sai."
     ]
   },
   {
-    "id": "TRR5025",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5025] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến các đỉnh còn lại của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5025] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Không sử dụng được thuật toán Dijkstra do G chứa trọng số âm.",
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 1 là 2→3→4→1 với độ dài d[1] = 1.",
@@ -583,8 +553,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Ma trận trọng số có cạnh (2, 3) mang trọng số âm a[2][3] = -2, nên không đủ điều kiện áp dụng thuật toán Dijkstra.",
     "tables": [
       {
         "type": "table",
@@ -620,13 +589,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Thuật toán Dijkstra chỉ áp dụng khi mọi cạnh đều có trọng số không âm; ở đây đồ thị có cạnh (2, 3) với trọng số -2 < 0 nên không sử dụng được Dijkstra.",
+      "Sai: Tuy độ dài thực tế từ 2 đến 1 bằng -2 + 1 + 2 = 1 (hoặc 2→3→1 = -2 + 3 = 1), không thể kết luận bằng thuật toán Dijkstra vì vi phạm điều kiện trọng số không âm.",
+      "Sai: Không được phép áp dụng thuật toán Dijkstra khi đồ thị có cạnh trọng số âm a[2][3] = -2.",
+      "Sai: Không được phép áp dụng thuật toán Dijkstra trên đồ thị có trọng số âm dù đường đi 2→3→4 có tổng bằng -1.",
+      "Sai: Lý do không sử dụng được thuật toán Dijkstra do có trọng số âm đã được nêu chính xác."
     ]
   },
   {
-    "id": "TRR5026",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5026] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 4 của G.\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5026] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 4 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là 1→4 với độ dài d[4] = 6.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là 1→3→2→4 với độ dài d[4] = 6.",
@@ -635,8 +610,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 1: cố định u = 3 (d[3] = 1) cập nhật d[2] = 3 và d[4] = 6 (e[4] = 3); khi cố định u = 2 (d[2] = 3) thì 3 + 3 = 6 không nhỏ hơn d[4] = 6 nên thuật toán giữ nguyên đường đi 1→3→4 với d[4] = 6.",
     "tables": [
       {
         "type": "matrix",
@@ -667,13 +641,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Cạnh trực tiếp 1→4 có trọng số a[1][4] = 9, không phải 6.",
+      "Sai: Đường đi 1→3→2→4 cũng có tổng trọng số 1 + 2 + 3 = 6, nhưng trong Dijkstra chuẩn với phép so sánh nghiêm ngặt d[v] > d[u] + a[u][v], nhãn d[4] = 6 với e[4] = 3 đã được cập nhật trước khi xét u = 2 nên không bị ghi đè.",
+      "Đúng: Từ s = 1, khởi tạo d = [0, 6, 1, 9]; bước 1 chọn u = 3 (d[3] = 1) cập nhật d[2] = 3 (e[2] = 3) và d[4] = 1 + 5 = 6 (e[4] = 3); bước 2 chọn u = 2 có d[2] + a[2][4] = 6 không nhỏ hơn 6 nên giữ nguyên đường đi 1→3→4 với d[4] = 6.",
+      "Sai: Độ dài đường đi 1→3→4 là 1 + 5 = 6, không phải 5.",
+      "Sai: Đã có kết quả chính xác từ thuật toán Dijkstra là 1→3→4 với d[4] = 6."
     ]
   },
   {
-    "id": "TRR5027",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5027] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến đỉnh t = 3 của G.\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5027] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến đỉnh t = 3 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 3 là 2→1→4→3 với độ dài d[3] = 4.",
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 3 là 2→3 với độ dài d[3] = 4.",
@@ -682,8 +662,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 2 trên đồ thị có hướng: 2→1 (1), 2→1→4 (1 + 2 = 3), 2→1→4→3 (3 + 1 = 4), cho đường đi ngắn nhất 2→1→4→3 với d[3] = 4.",
     "tables": [
       {
         "type": "matrix",
@@ -714,13 +693,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Khởi tạo từ s = 2 có d = [1, 0, ∞, 9]; chọn u = 1 cập nhật d[3] = 1 + 5 = 6 và d[4] = 1 + 2 = 3; chọn u = 4 cập nhật d[3] = 3 + 1 = 4 qua e[3] = 4, thu được đường đi ngắn nhất 2→1→4→3 dài 4.",
+      "Sai: Không có cạnh trực tiếp từ 2 đến 3 (a[2][3] = ∞).",
+      "Sai: Đường đi 2→1→3 có tổng trọng số a[2][1] + a[1][3] = 1 + 5 = 6, dài hơn 4.",
+      "Sai: Đồ thị có đường đi từ 2 đến 3 (như 2→1→3 dài 6 và 2→1→4→3 dài 4).",
+      "Sai: Đã có phương án đúng là đường đi 2→1→4→3 với độ dài d[3] = 4."
     ]
   },
   {
-    "id": "TRR5028",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5028] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5028] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 1 là 1→4 với độ dài d[1] = 8.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→2 với độ dài d[2] = 2.",
@@ -729,8 +714,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 4 trên đồ thị vô hướng thu được d[2] = 2 (4→2), d[3] = 3 (4→2→3) và d[1] = 6 (4→2→1 hoặc 4→2→3→1); do đó chỉ phương án 4→2 với d[2] = 2 là đúng.",
     "tables": [
       {
         "type": "matrix",
@@ -769,13 +753,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường đi từ 4 đến 1 phải xuất phát từ 4 (không viết ngược 1→4), hơn nữa cạnh (4, 1) dài 8 còn đường đi ngắn nhất là 4→2→1 dài 2 + 4 = 6.",
+      "Đúng: Cạnh (2, 4) có trọng số 2 và mọi đường đi khác từ 4 đều có trọng số lớn hơn, nên đường đi ngắn nhất từ 4 đến 2 là 4→2 với d[2] = 2.",
+      "Sai: Đường đi 4→3 có độ dài 5, không phải ngắn nhất vì đường đi 4→2→3 chỉ có độ dài 2 + 1 = 3.",
+      "Sai: Đường đi từ đỉnh 4 đến đỉnh 2 phải viết theo chiều 4→2, không viết ngược thành 2→4.",
+      "Sai: Đã có phương án đúng là đường đi 4→2 với độ dài d[2] = 2."
     ]
   },
   {
-    "id": "TRR5029",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5029] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 3 đến các đỉnh còn lại của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5029] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 3 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 3 đến đỉnh 1 là 3→1 với độ dài d[1] = 3.",
       "Không có đường đi từ đỉnh 3 đến đỉnh 2.",
@@ -784,8 +774,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Trong danh sách cung đã cho không có cung nào đi ra từ đỉnh 3 (bán bậc ra của đỉnh 3 bằng 0), nên từ đỉnh 3 không có đường đi đến bất kỳ đỉnh nào khác, kể cả đỉnh 2.",
     "tables": [
       {
         "type": "matrix",
@@ -824,13 +813,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Chỉ có cung có hướng 1→3 (trọng số 3), không có cung 3→1 nên không đi được từ 3 đến 1.",
+      "Đúng: Danh sách 6 cung gồm (1,2), (1,3), (1,4), (2,3), (2,4), (4,3) đều không có đỉnh đầu là 3, nên đỉnh 3 không có cung đi ra và không có đường đi từ 3 đến đỉnh 2.",
+      "Sai: Chỉ có cung 2→3 (trọng số 5), không có cung ngược 3→2 trên đồ thị có hướng.",
+      "Sai: Vì không có cung nào đi ra từ đỉnh 3 nên không tồn tại đường đi 3→1→4.",
+      "Sai: Kết luận không có đường đi từ đỉnh 3 đến đỉnh 2 là hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5030",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5030] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến đỉnh t = 4 của G.\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5030] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến đỉnh t = 4 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 4 là 2→1→4 với độ dài d[4] = 4.",
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 4 là 2→1→3→4 với độ dài d[4] = 4.",
@@ -839,8 +834,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 2: khởi tạo d = [1, 0, 2, 5]; chọn u = 1 (d[1] = 1) cập nhật d[4] = 1 + 3 = 4 (e[4] = 1); khi xét u = 3 (d[3] = 2) thì 2 + 2 = 4 không nhỏ hơn 4 nên giữ nguyên đường đi 2→1→4 với d[4] = 4.",
     "tables": [
       {
         "type": "matrix",
@@ -879,13 +873,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Khởi tạo từ s = 2 có d[1] = 1, d[3] = 2, d[4] = 5; bước 1 cố định u = 1 cập nhật d[4] = d[1] + w(1,4) = 1 + 3 = 4 với e[4] = 1; bước 2 cố định u = 3 có d[3] + w(3,4) = 4 không nhỏ hơn 4 nên thuật toán cho đường đi 2→1→4 dài 4.",
+      "Sai: Đường 2→1→3→4 cũng có tổng bằng 1 + 1 + 2 = 4 nhưng khi xét u = 1 thì d[3] = 2 không lớn hơn d[1] + w(1,3) = 2 nên e[3] không đổi thành 1 và e[4] cũng không đổi qua 3.",
+      "Sai: Đường 2→3→4 cũng có tổng bằng 2 + 2 = 4 nhưng bị xét sau u = 1 (do d[1] = 1 < d[3] = 2), khi đó d[4] đã bằng 4 nên điều kiện d[4] > d[3] + w(3,4) không thỏa mãn.",
+      "Sai: Thuật toán Dijkstra áp dụng hoàn toàn bình thường cho đồ thị vô hướng miễn là các trọng số đều không âm.",
+      "Sai: Đã có kết quả chính xác từ thuật toán Dijkstra là 2→1→4 với d[4] = 4."
     ]
   },
   {
-    "id": "TRR5031",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5031] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 3 của G.\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5031] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 3 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→3 với độ dài d[3] = 4.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→2→3 với độ dài d[3] = 4.",
@@ -894,8 +894,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 1 trên đồ thị có hướng: 1→2 (1), 1→2→4 (1 + 1 = 2), 1→2→4→3 (2 + 2 = 4), cho đường đi ngắn nhất từ 1 đến 3 là 1→2→4→3 với d[3] = 4.",
     "tables": [
       {
         "type": "matrix",
@@ -934,13 +933,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Chỉ có cung 3→1 (trọng số 4), không có cung trực tiếp 1→3 trên đồ thị có hướng này.",
+      "Sai: Chỉ có cung 3→2 (trọng số 3), không có cung 2→3 nên không tồn tại đường đi 1→2→3.",
+      "Đúng: Chạy Dijkstra từ s = 1 cho d[2] = 1 (1→2), d[4] = min(3, 1 + 1) = 2 (1→2→4) và d[3] = 2 + 2 = 4 theo đường đi duy nhất ngắn nhất 1→2→4→3 (cụm 'từ đỉnh 3 đến đỉnh 4' trong câu chữ gốc là lỗi đánh máy, đường đi và độ dài d[3] = 4 khớp hoàn toàn bài toán tìm từ 1 đến 3).",
+      "Sai: Thuật toán Dijkstra áp dụng hoàn toàn hợp lệ cho đồ thị có hướng có trọng số không âm.",
+      "Sai: Đường đi ngắn nhất 1→2→4→3 với d[3] = 4 đã được nêu ra."
     ]
   },
   {
-    "id": "TRR5032",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5032] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại\ncủa G. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5032] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 2 là 1→3→2 với độ dài d[2] = 4.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→3 với độ dài d[3] = 1.",
@@ -949,8 +954,7 @@
       "Các phương án đưa ra đường đi ngắn nhất và độ dài tương ứng đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Bellman-Ford từ s = 1 trên đồ thị vô hướng có trọng số dương thu được d[3] = 1 (1→3), d[2] = 4 (1→3→2) và d[4] = 6 (1→3→2→4), nên các đường đi và độ dài nêu ra đều đúng.",
     "tables": [
       {
         "type": "matrix",
@@ -981,13 +985,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường đi 1→3→2 với d[2] = 1 + 3 = 4 là đúng, nhưng chưa đầy đủ vì hai đường đi còn lại cũng đúng.",
+      "Sai: Đường đi 1→3 với d[3] = 1 là đúng, nhưng chưa bao quát các đường đi còn lại cũng đúng.",
+      "Sai: Đường đi 1→3→2→4 với d[4] = 1 + 3 + 2 = 6 là đúng (dù chữ 'đến đỉnh 3' bị gõ nhầm thay cho 'đến đỉnh 4'), nhưng chưa đầy đủ vì tất cả các đường đi nêu ra đều đúng.",
+      "Đúng: Từ s = 1, thuật toán Bellman-Ford cho d[3] = 1 (1→3), d[2] = 4 (1→3→2) và d[4] = 6 (1→3→2→4); cả ba đường đi ngắn nhất và độ dài tương ứng đều chính xác.",
+      "Sai: Cả ba kết quả đường đi và độ dài đều đúng với ma trận trọng số đã cho."
     ]
   },
   {
-    "id": "TRR5033",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5033] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại\ncủa G. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5033] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 1 là 4→2→3→1 với độ dài d[1] = 4.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→2 với độ dài d[2] = 4.",
@@ -996,8 +1006,7 @@
       "Các phương án đưa ra đường đi ngắn nhất và độ dài tương ứng đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị có hướng không chứa chu trình âm (chu trình 4→2→3→1→4 có tổng 4 - 2 + 2 - 1 = 3 > 0; 4→3→1→4 có tổng 3 + 2 - 1 = 4 > 0). Từ s = 4 thu được d[2] = 4 (4→2), d[3] = 2 (4→2→3), d[1] = 4 (4→2→3→1).",
     "tables": [
       {
         "type": "matrix",
@@ -1028,13 +1037,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường đi 4→2→3→1 có độ dài 4 + (-2) + 2 = 4 là đúng, nhưng chưa đầy đủ vì hai đường đi đến đỉnh 2 và đỉnh 3 cũng đúng.",
+      "Sai: Đường đi 4→2 có độ dài d[2] = 4 là đúng, nhưng chưa bao quát toàn bộ các kết quả đúng.",
+      "Sai: Đường đi 4→2→3 có độ dài 4 + (-2) = 2 < a[4][3] = 3 là đúng, nhưng chưa đầy đủ.",
+      "Đúng: Đồ thị không có chu trình âm và Bellman-Ford từ s = 4 tìm được d[2] = 4 (4→2), d[3] = 2 (4→2→3) và d[1] = 4 (4→2→3→1); mọi đường đi và độ dài nêu ra đều chính xác.",
+      "Sai: Cả ba đường đi ngắn nhất và độ dài tương ứng đều đúng."
     ]
   },
   {
-    "id": "TRR5034",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5034] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 3 đến các đỉnh còn lại\ncủa G. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5034] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 3 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "G chứa chu trình âm.",
       "Đường đi ngắn nhất từ đỉnh 3 đến đỉnh 1 là 3→1 với độ dài d[1] = -2.",
@@ -1043,8 +1058,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị chứa chu trình âm 1→4→2→3→1 có tổng trọng số (-1) + 4 + (-2) + (-2) = -1 < 0, nên thuật toán Bellman-Ford phát hiện chu trình âm và không tồn tại đường đi ngắn nhất hữu hạn.",
     "tables": [
       {
         "type": "matrix",
@@ -1075,13 +1089,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Xét chu trình có hướng 3→1→4→2→3 có tổng trọng số a[3][1] + a[1][4] + a[4][2] + a[2][3] = (-2) + (-1) + 4 + (-2) = -1 < 0; vì chứa chu trình âm đi qua đỉnh xuất phát nên Bellman-Ford báo G chứa chu trình âm.",
+      "Sai: Do tồn tại chu trình âm 3→1→4→2→3 dài -1, ta có thể đi lặp lại chu trình này để độ dài từ 3 đến 1 giảm xuống -∞, không dừng ở -2.",
+      "Sai: Đường đi từ 3 đến 2 không có giá trị nhỏ nhất hữu hạn vì có thể đi qua chu trình âm nhiều lần (ngoài ra ký hiệu d[4] cũng sai đỉnh).",
+      "Sai: Độ dài từ 3 đến 4 giảm vô hạn khi lặp lại chu trình âm 3→1→4→2→3, không dừng ở -3.",
+      "Sai: Kết luận đồ thị G chứa chu trình âm đã hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5035",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5035] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 3 của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5035] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 3 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→4→3 với độ dài d[3] = 5.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→4→2→3 với độ dài d[3] = 5.",
@@ -1090,8 +1110,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Bellman-Ford từ s = 1 theo thứ tự duyệt đỉnh tăng dần: ở lượt 1 cập nhật d[2] = 3 (e[2] = 4) rồi cập nhật d[3] = d[2] + a[2][3] = 5 (e[3] = 2); do 2 + 3 = 5 không nhỏ hơn 5 nên thuật toán giữ nguyên đường đi 1→4→2→3 với d[3] = 5.",
     "tables": [
       {
         "type": "matrix",
@@ -1122,13 +1141,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường 1→4→3 cũng có tổng trọng số 2 + 3 = 5, nhưng trong Bellman-Ford duyệt đỉnh theo thứ tự 1..4 thì d[3] = 5 đã được cập nhật qua u = 2 trước (d[2] = 3, a[2][3] = 2), nên khi xét u = 4 phép so sánh nghiêm ngặt d[3] > d[4] + a[4][3] (5 > 5) không thỏa mãn.",
+      "Đúng: Khởi tạo d = [0, 5, 7, 2]; ở lượt 1, khi v = 2 cập nhật d[2] = d[4] + a[4][2] = 2 + 1 = 3 (e[2] = 4), sau đó khi v = 3 và u = 2 cập nhật d[3] = 3 + 2 = 5 (e[3] = 2), cho đường đi 1→4→2→3 với d[3] = 5.",
+      "Sai: Tổng trọng số của đường đi 1→4→2→3 là 2 + 1 + 2 = 5, không phải 4.",
+      "Sai: Đồ thị có toàn bộ trọng số dương nên hoàn toàn không có chu trình âm và đủ điều kiện chạy Bellman-Ford.",
+      "Sai: Đã có phương án đúng là 1→4→2→3 với độ dài d[3] = 5."
     ]
   },
   {
-    "id": "TRR5036",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5036] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 2 đến đỉnh t = 4 của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5036] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 2 đến đỉnh t = 4 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "G không thỏa mãn điều kiện để sử dụng thuật toán Bellman-Ford.",
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 4 là 2→4 với độ dài d[4] = -1.",
@@ -1137,8 +1162,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị không chứa chu trình âm (chu trình 2→3→1→4→2 có tổng 3 - 2 + 4 - 2 = 3 > 0; 2→1→4→2 có tổng 7 + 4 - 2 = 9 > 0), nên Bellman-Ford từ s = 2 cho đường đi ngắn nhất đến 4 là 2→3→1→4 với d[4] = 5.",
     "tables": [
       {
         "type": "matrix",
@@ -1169,13 +1193,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đồ thị có hướng và mọi chu trình đều có tổng trọng số dương (nhỏ nhất là 2→3→1→4→2 bằng 3 > 0), nên hoàn toàn thỏa mãn điều kiện chạy Bellman-Ford.",
+      "Sai: Không có cung trực tiếp từ 2 đến 4 (a[2][4] = ∞), nên không tồn tại đường đi 2→4 với độ dài -1.",
+      "Đúng: Chạy Bellman-Ford từ s = 2 thu được d[3] = 3 (2→3), d[1] = 3 + (-2) = 1 (2→3→1) và d[4] = 1 + 4 = 5 theo đường đi ngắn nhất 2→3→1→4.",
+      "Sai: Từ đỉnh 2 có hai đường đi tới đỉnh 4 là 2→1→4 (dài 11) và 2→3→1→4 (dài 5).",
+      "Sai: Đã có đáp số chính xác là đường đi 2→3→1→4 với độ dài d[4] = 5."
     ]
   },
   {
-    "id": "TRR5037",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5037] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến đỉnh t = 1 của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5037] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến đỉnh t = 1 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "G chứa chu trình âm.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 1 là 4→2→3→1 với độ dài d[1] = 1.",
@@ -1184,8 +1214,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị chứa chu trình âm 4→3→1→4 (tổng 4 - 3 - 4 = -3 < 0) và 4→2→3→1→4 (tổng 2 + 2 - 3 - 4 = -3 < 0), nên thuật toán Bellman-Ford kết luận G chứa chu trình âm.",
     "tables": [
       {
         "type": "matrix",
@@ -1216,13 +1245,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Từ đỉnh 4 tồn tại chu trình âm 4→3→1→4 với tổng trọng số 4 + (-3) + (-4) = -3 < 0 (và chu trình 4→2→3→1→4 cũng có tổng -3 < 0), nên không tồn tại đường đi ngắn nhất hữu hạn.",
+      "Sai: Vì có chu trình âm đi qua 4 và 1, độ dài đường đi từ 4 đến 1 có thể giảm vô hạn xuống -∞ chứ không dừng ở 1.",
+      "Sai: Do tồn tại chu trình âm nên không có đường đi ngắn nhất hữu hạn từ 4 đến 1 (đồng thời tổng 4→3→1 là 4 - 3 = 1 chứ không phải -1).",
+      "Sai: Vẫn tồn tại đường đi từ 4 đến 1 (như 4→3→1), vấn đề là đồ thị có chu trình âm nên không có đường đi ngắn nhất.",
+      "Sai: Kết luận G chứa chu trình âm là hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5038",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5038] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 2 đến các đỉnh còn lại\ncủa G. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5038] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 2 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 1 là 2→4→1 với độ dài d[1] = 3.",
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 3 là 2→4→1→3 với độ dài d[3] = 4.",
@@ -1231,8 +1266,7 @@
       "Các phương án đưa ra đường đi ngắn nhất và độ dài tương ứng đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Bellman-Ford từ s = 2 trên đồ thị vô hướng cho d[4] = 1 (2→4), d[1] = 3 (2→4→1) và d[3] = 4 (2→4→1→3); cả ba đường đi và độ dài nêu ra đều đúng.",
     "tables": [
       {
         "type": "matrix",
@@ -1271,13 +1305,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường đi 2→4→1 với độ dài 1 + 2 = 3 là đúng, nhưng chưa đầy đủ vì hai đường đi đến đỉnh 3 và đỉnh 4 cũng đều chính xác.",
+      "Sai: Đường đi 2→4→1→3 với độ dài 1 + 2 + 1 = 4 là đúng, nhưng chưa đầy đủ.",
+      "Sai: Đường đi 2→4 với độ dài d[4] = 1 là đúng, nhưng chưa bao quát cả ba kết quả đều đúng.",
+      "Đúng: Từ s = 2, các đường đi ngắn nhất lần lượt là 2→4 (d[4] = 1), 2→4→1 (d[1] = 1 + 2 = 3) và 2→4→1→3 (d[3] = 3 + 1 = 4); tất cả đều chính xác.",
+      "Sai: Cả ba đường đi và độ dài tương ứng đều đúng với danh sách cạnh đã cho."
     ]
   },
   {
-    "id": "TRR5039",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5039] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại\ncủa G. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5039] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 1 là 4→2→3→1 với độ dài d[1] = -3.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→2 với độ dài d[2] = 2.",
@@ -1286,8 +1326,7 @@
       "Các phương án đưa ra đường đi ngắn nhất và độ dài tương ứng đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị có hướng này là DAG (thứ tự topo 4→2→3→1, không có chu trình). Chạy Bellman-Ford từ s = 4 cho d[2] = 2 (4→2), d[3] = -1 (4→2→3) và d[1] = -3 (4→2→3→1).",
     "tables": [
       {
         "type": "table",
@@ -1331,13 +1370,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường đi 4→2→3→1 có độ dài 2 + (-3) + (-2) = -3 là đúng, nhưng chưa đầy đủ vì cả hai đường đi còn lại cũng đúng.",
+      "Sai: Đường đi 4→2 có độ dài d[2] = 2 là đúng, nhưng chưa đầy đủ.",
+      "Sai: Đường đi 4→2→3 có độ dài 2 + (-3) = -1 < w(4,3) = 1 là đúng, nhưng chưa đầy đủ.",
+      "Đúng: Đồ thị không có chu trình (các cung chỉ đi theo chiều 4→2→3→1), Bellman-Ford từ s = 4 cho d[2] = 2 (4→2), d[3] = -1 (4→2→3) và d[1] = -3 (4→2→3→1); mọi đường đi và độ dài đều đúng.",
+      "Sai: Cả ba đường đi ngắn nhất và độ dài tương ứng đều hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5040",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5040] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại\ncủa G. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5040] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "G không thỏa mãn điều kiện để sử dụng thuật toán Bellman-Ford.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 2 là 1→2 với độ dài d[1] = 1.",
@@ -1346,8 +1391,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị có chu trình âm 1→2→3→1 với tổng trọng số 1 + 4 + (-7) = -2 < 0, nên không thỏa mãn điều kiện tìm đường đi ngắn nhất bằng Bellman-Ford.",
     "tables": [
       {
         "type": "matrix",
@@ -1386,13 +1430,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Đồ thị chứa chu trình âm 1→2→3→1 có tổng trọng số 1 + 4 - 7 = -2 < 0 đi qua đỉnh nguồn s = 1, nên không thỏa mãn điều kiện không có chu trình âm để tìm đường đi ngắn nhất bằng Bellman-Ford.",
+      "Sai: Do có chu trình âm 1→2→3→1, độ dài từ 1 đến 2 có thể giảm vô hạn xuống -∞ (ngoài ra ký hiệu d[1] = 1 cũng sai đỉnh).",
+      "Sai: Đường đi từ 1 đến 3 không dừng ở độ dài 5 mà giảm về -∞ khi lặp chu trình âm 1→2→3→1.",
+      "Sai: Đường đi từ 1 đến 4 có thể đi qua chu trình âm 1→2→3→1 nhiều lần trước khi rẽ sang 4 nên không có độ dài ngắn nhất bằng 11.",
+      "Sai: Kết luận đồ thị không thỏa mãn điều kiện sử dụng Bellman-Ford do có chu trình âm là chính xác."
     ]
   },
   {
-    "id": "TRR5041",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5041] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 3 của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5041] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 3 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→4→3 với độ dài d[3] = 6.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 3 là 1→4→2→3 với độ dài d[3] = 6.",
@@ -1401,8 +1451,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Bellman-Ford từ s = 1 theo thứ tự duyệt đỉnh 1..4: ở lượt 1 cập nhật d[2] = 3 (e[2] = 4) rồi cập nhật d[3] = d[2] + w(2,3) = 6 (e[3] = 2); khi xét tiếp u = 4 có 1 + 5 = 6 không nhỏ hơn 6 nên giữ đường đi 1→4→2→3 với d[3] = 6.",
     "tables": [
       {
         "type": "matrix",
@@ -1441,13 +1490,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đường đi 1→4→3 cũng có tổng trọng số 1 + 5 = 6, nhưng theo thứ tự duyệt tăng dần của Bellman-Ford thì d[3] = 6 đã được cập nhật qua u = 2 trước (d[2] = 3, w(2,3) = 3), nên không bị ghi đè khi xét u = 4.",
+      "Đúng: Khởi tạo d = [0, 4, 8, 1]; ở lượt 1, cập nhật d[2] = d[4] + w(4,2) = 1 + 2 = 3 (e[2] = 4), sau đó khi v = 3 và u = 2 cập nhật d[3] = 3 + 3 = 6 (e[3] = 2), thu được đường đi 1→4→2→3 với d[3] = 6.",
+      "Sai: Tổng trọng số của đường đi 1→4→2→3 là 1 + 2 + 3 = 6, không phải 5.",
+      "Sai: Đồ thị vô hướng liên thông có toàn bộ trọng số dương nên luôn tồn tại đường đi ngắn nhất từ 1 đến 3.",
+      "Sai: Đã có kết quả chính xác là 1→4→2→3 với d[3] = 6."
     ]
   },
   {
-    "id": "TRR5042",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5042] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến đỉnh t = 2 của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5042] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến đỉnh t = 2 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→3→1→2 với độ dài d[3] = 3.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 2 là 4→3→1→2 với độ dài d[3] = 2.",
@@ -1456,8 +1511,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị không có chu trình (thứ tự topo 4→3→1→2). Chạy Bellman-Ford từ s = 4 theo thứ tự đỉnh 1..4: lượt 1 cập nhật d[1] = 1 - 5 = -4 (e[1] = 3), rồi khi v = 2 và u = 1 cập nhật d[2] = -4 + 7 = 3 (e[2] = 1), cho đường đi 4→3→1→2 dài 3.",
     "tables": [
       {
         "type": "matrix",
@@ -1496,13 +1550,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Khởi tạo d = [4, 8, 1, 0]; ở lượt 1 cập nhật d[1] = d[3] + w(3,1) = 1 + (-5) = -4 (e[1] = 3), tiếp theo với v = 2 và u = 1 cập nhật d[2] = -4 + 7 = 3 (e[2] = 1), còn với u = 3 thì 1 + 2 = 3 không nhỏ hơn 3 nên giữ nguyên 4→3→1→2 với độ dài 3 (chỉ số d[3] trong câu gốc là lỗi in ấn thay cho d[2]).",
+      "Sai: Tổng trọng số của đường đi 4→3→1→2 là 1 + (-5) + 7 = 3, không phải 2.",
+      "Sai: Đường 4→3→2 cũng có độ dài 1 + 2 = 3, nhưng trong Bellman-Ford duyệt u từ 1 đến 4 thì u = 1 đã cập nhật d[2] = 3 (e[2] = 1) trước, nên khi xét u = 3 điều kiện 3 > 3 là sai và e[2] không đổi sang 3.",
+      "Sai: Đồ thị là đồ thị có hướng không chu trình (DAG) và có đường đi từ 4 đến 2 nên hoàn toàn tìm được đường đi ngắn nhất.",
+      "Sai: Kết quả đường đi 4→3→1→2 với độ dài 3 đã được nêu ra."
     ]
   },
   {
-    "id": "TRR5043",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5043] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 4 của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5043] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 1 đến đỉnh t = 4 của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là 1→3→2→4 với độ dài d[4] = -1.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là 1→4 với độ dài d[4] = -1.",
@@ -1511,8 +1571,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị chứa chu trình âm 2→4→3→2 với tổng trọng số 1 + 2 + (-4) = -1 < 0 và đỉnh nguồn s = 1 đi tới được chu trình này, nên Bellman-Ford báo G chứa chu trình âm.",
     "tables": [
       {
         "type": "matrix",
@@ -1551,13 +1610,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Dù đường đi đơn 1→3→2→4 có tổng 2 - 4 + 1 = -1, ta có thể đi lặp lại chu trình âm 2→4→3→2 (tổng -1) để độ dài đến 4 tiến về -∞.",
+      "Sai: Tương tự, đường đi trực tiếp 1→4 dài -1 không phải ngắn nhất vì từ 4 có thể đi theo chu trình âm 4→3→2→4 để giảm mãi độ dài.",
+      "Đúng: Các cung (2,4) = 1, (4,3) = 2 và (3,2) = -4 tạo thành chu trình âm 2→4→3→2 có tổng trọng số -1 < 0, đi tới được từ đỉnh 1, nên G chứa chu trình âm.",
+      "Sai: Đáp án chính xác và cụ thể hơn là chỉ ra nguyên nhân G chứa chu trình âm.",
+      "Sai: Kết luận G chứa chu trình âm là hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5044",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5044] Cho đơn đồ thị có trọng số G gồm 4 đỉnh với các trọng số không âm. Kí hiệu d[i][j] là\nđộ dài đường đi ngắn nhất từ i đến j và e[i][j] là đỉnh trước j trên đường đi ngắn nhất từ i\nđến j. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của G nhận được\nkết quả sau:\nChọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5044] Cho đơn đồ thị có trọng số G gồm 4 đỉnh với các trọng số không âm. Kí hiệu d[i][j] là độ dài đường đi ngắn nhất từ i đến j và e[i][j] là đỉnh trước j trên đường đi ngắn nhất từ i đến j. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của G nhận được kết quả sau. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 1 là 2→3→4→1 với độ dài d[2][1] = 5.",
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 3 là 2→3 với độ dài d[2][3] = 2.",
@@ -1566,8 +1631,7 @@
       "Các phương án đưa ra đường đi ngắn nhất và độ dài tương ứng đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Truy vết ngược theo mảng e[2][j] từ bảng kết quả Floyd: 2→3 (d = 2), 2→3→4 (d = 4, với e[2][4] = 3) và 2→3→4→1 (d = 5); cả ba đường đi và độ dài đều chính xác.",
     "tables": [
       {
         "type": "table",
@@ -1580,13 +1644,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Truy vết từ 1 ngược về 2 cho e[2][1] = 4, e[2][4] = 3, e[2][3] = 2 tạo đường đi 2→3→4→1 dài d[2][1] = 5 là đúng, nhưng chưa đầy đủ vì hai đường đi còn lại cũng đúng.",
+      "Sai: Từ d[2][3] = 2 và e[2][3] = 2 suy ra đường đi 2→3 dài 2 là đúng, nhưng chưa bao quát toàn bộ các kết quả đúng.",
+      "Sai: Từ d[2][4] = 4 và e[2][4] = 3 (lỗi in e[2][2] = 3 trong ô cuối), e[2][3] = 2 suy ra đường đi 2→3→4 dài 4 là đúng, nhưng chưa đầy đủ.",
+      "Đúng: Dựa trên bảng d[2][j] và e[2][j] của thuật toán Floyd, cả ba đường đi truy vết (2→3 dài 2, 2→3→4 dài 4, 2→3→4→1 dài 5) đều hoàn toàn chính xác.",
+      "Sai: Cả ba đường đi ngắn nhất và độ dài tương ứng đều khớp đúng với bảng kết quả Floyd."
     ]
   },
   {
-    "id": "TRR5045",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5045] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của G. Chọn phương\nán đúng trong các phương án dưới đây:",
+    "question": "[TRR5045] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "G chứa chu trình âm.",
       "Đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là 1→4 với độ dài d[1][4] = -4.",
@@ -1595,8 +1665,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị chứa chu trình âm như 1→4→1 (tổng -4 + 1 = -3 < 0) và 2→3→4→2 (tổng -6 - 2 + 2 = -6 < 0), nên sau thuật toán Floyd có d[u][u] < 0 và kết luận G chứa chu trình âm.",
     "tables": [
       {
         "type": "matrix",
@@ -1627,13 +1696,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Xét ngay chu trình 1→4→1 có tổng trọng số a[1][4] + a[4][1] = (-4) + 1 = -3 < 0 (cũng như 2→3→4→2 có tổng -6 < 0), khiến đường chéo chính sau Floyd mang giá trị âm; vậy G chứa chu trình âm.",
+      "Sai: Vì đồ thị có chu trình âm 1→4→1 nên không tồn tại đường đi ngắn nhất hữu hạn từ 1 đến 4 với độ dài -4.",
+      "Sai: Vì đỉnh 3 thuộc chu trình âm 2→3→4→2 và đi tới được 1→4→1, đường đi từ 3 đến 1 không có độ dài nhỏ nhất hữu hạn bằng 3.",
+      "Sai: Đỉnh 4 và 2 nằm trên chu trình âm 2→3→4→2 nên không tồn tại đường đi ngắn nhất hữu hạn từ 4 đến 2.",
+      "Sai: Kết luận G chứa chu trình âm là hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5046",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5046] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nKí hiệu d[i][j] là độ dài đường đi ngắn nhất từ i đến j và e[i][j] là đỉnh trước j trên đường đi\nngắn nhất từ i đến j. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5046] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Kí hiệu d[i][j] là độ dài đường đi ngắn nhất từ i đến j và e[i][j] là đỉnh trước j trên đường đi ngắn nhất từ i đến j. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Có các giá trị khởi tạo: e[1][4] = 4, e[3][2] = 3, e[4][2] = 4, e[4][1] = 1..",
       "Có các giá trị khởi tạo: d[1][4] = ∞, d[3][2] = 4, d[4][2] = -7, d[4][1] = 8.",
@@ -1642,8 +1717,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Ở bước khởi tạo thuật toán Floyd, d[i][j] = a[i][j] (bằng ∞ nếu không có cung trực tiếp từ i đến j) và e[i][j] = i; do đó d[1][4] = ∞, d[3][2] = 4, d[4][2] = -7 và d[4][1] = 8.",
     "tables": [
       {
         "type": "matrix",
@@ -1682,13 +1756,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Theo quy ước khởi tạo Floyd e[i][j] = i, ta phải có e[1][4] = 1 và e[4][1] = 4, không phải e[1][4] = 4 và e[4][1] = 1.",
+      "Đúng: Từ danh sách cung: không có cung (1, 4) nên d[1][4] = ∞; có các cung (3, 2) = 4, (4, 2) = -7 và (4, 1) = 8 nên d[3][2] = 4, d[4][2] = -7, d[4][1] = 8.",
+      "Sai: Giá trị khởi tạo e[4][1] phải bằng đỉnh đầu là 4, không phải 1.",
+      "Sai: Đồ thị này là đồ thị có hướng không chu trình (thứ tự topo 4→3→1→2) nên không có chu trình âm và hoàn toàn đủ điều kiện dùng Floyd.",
+      "Sai: Đã có bộ giá trị khởi tạo d[i][j] hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5047",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5047] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nKí hiệu d[i][j] là độ dài đường đi ngắn nhất từ i đến j và e[i][j] là đỉnh trước j trên đường đi\nngắn nhất từ i đến j. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của\nG. Chọn phương án đúng trong các phương án dưới đây:",
+    "question": "[TRR5047] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Kí hiệu d[i][j] là độ dài đường đi ngắn nhất từ i đến j và e[i][j] là đỉnh trước j trên đường đi ngắn nhất từ i đến j. Sử dụng thuật toán Floyd tìm đường đi ngắn nhất giữa các cặp đỉnh của G. Chọn phương án đúng trong các phương án dưới đây:",
     "options": [
       "Đường đi ngắn nhất từ đỉnh 2 đến đỉnh 3 là 2→3 với độ dài d[2][3] = -5.",
       "Đường đi ngắn nhất từ đỉnh 4 đến đỉnh 1 là 4→1 với độ dài d[4][1] = -6.",
@@ -1697,8 +1777,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 3,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị có chu trình âm 1→2→3→4→1 với tổng trọng số 3 + (-5) + 1 + (-6) = -7 < 0, nên sau thuật toán Floyd mọi d[u][u] < 0 và kết luận G chứa chu trình âm.",
     "tables": [
       {
         "type": "matrix",
@@ -1737,13 +1816,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đỉnh 2 và 3 nằm trên chu trình âm 1→2→3→4→1 (tổng -7) nên không tồn tại đường đi ngắn nhất hữu hạn bằng -5.",
+      "Sai: Đỉnh 4 và 1 nằm trên chu trình âm 1→2→3→4→1 nên đường đi từ 4 đến 1 có thể giảm vô hạn xuống -∞.",
+      "Sai: Đồ thị có chu trình âm (đồng thời không có cung trực tiếp 4→3 và ký hiệu d[4][1] cũng không khớp).",
+      "Đúng: Chu trình có hướng 1→2→3→4→1 có tổng trọng số 3 + (-5) + 1 + (-6) = -7 < 0, làm xuất hiện giá trị âm trên đường chéo chính ma trận d sau khi chạy Floyd; do đó G chứa chu trình âm.",
+      "Sai: Kết luận G chứa chu trình âm là hoàn toàn chính xác."
     ]
   },
   {
-    "id": "TRR5048",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5048] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại của\nG. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
+    "question": "[TRR5048] Cho đơn đồ thị vô hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 1 đến các đỉnh còn lại của G. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
     "options": [
       "Đỉnh t = 2.",
       "Đỉnh t = 3.",
@@ -1752,8 +1837,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 1,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 1 thu được d[4] = 1 (1→4), d[2] = 4 (1→4→2) và d[3] = 6 (1→4→2→3); giá trị lớn nhất là d[3] = 6 tại đỉnh t = 3.",
     "tables": [
       {
         "type": "matrix",
@@ -1789,13 +1873,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Độ dài đường đi ngắn nhất từ 1 đến 2 là d[2] = 4 (qua 1→4→2), nhỏ hơn d[3] = 6.",
+      "Đúng: Kết quả Dijkstra từ s = 1 cho d[1] = 0, d[4] = 1, d[2] = 4 và d[3] = 6 (đường 1→4→2→3); do đó đỉnh t = 3 có khoảng cách ngắn nhất lớn nhất.",
+      "Sai: Đỉnh 4 kề trực tiếp với đỉnh 1 với d[4] = 1, là đỉnh có khoảng cách nhỏ nhất trong các đỉnh còn lại.",
+      "Sai: Chỉ có duy nhất một đỉnh đạt giá trị lớn nhất d[t] = 6 là đỉnh 3.",
+      "Sai: Đã xác định chính xác đỉnh t = 3."
     ]
   },
   {
-    "id": "TRR5049",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5049] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến các đỉnh còn lại của\nG. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
+    "question": "[TRR5049] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Dijkstra tìm đường đi ngắn nhất từ đỉnh s = 2 đến các đỉnh còn lại của G. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
     "options": [
       "Đỉnh t = 1.",
       "Đỉnh t = 3.",
@@ -1804,8 +1894,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Chạy Dijkstra từ s = 2 thu được d[3] = 1 (2→3), d[1] = 2 (2→3→1) và d[4] = 5 (2→3→4 hoặc 2→3→1→4); giá trị lớn nhất là d[4] = 5 tại đỉnh t = 4.",
     "tables": [
       {
         "type": "matrix",
@@ -1844,13 +1933,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Độ dài đường đi ngắn nhất từ 2 đến 1 là d[1] = 2 (theo 2→3→1 = 1 + 1), nhỏ hơn d[4] = 5.",
+      "Sai: Độ dài đường đi ngắn nhất từ 2 đến 3 là d[3] = 1 (theo cung trực tiếp 2→3), là khoảng cách nhỏ nhất.",
+      "Đúng: Chạy Dijkstra từ s = 2 cho d[3] = 1 (2→3), d[1] = 2 (2→3→1) và d[4] = min(6, 1 + 4, 2 + 3) = 5; vậy đỉnh có khoảng cách ngắn nhất lớn nhất là t = 4.",
+      "Sai: Chỉ có duy nhất đỉnh t = 4 đạt giá trị lớn nhất bằng 5.",
+      "Sai: Đã xác định chính xác đỉnh t = 4."
     ]
   },
   {
-    "id": "TRR5050",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5050] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại\ncủa G. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
+    "question": "[TRR5050] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh dạng ma trận trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại của G. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
     "options": [
       "Đỉnh t = 1.",
       "Đỉnh t = 2.",
@@ -1859,8 +1954,7 @@
       "Các phương án khác đều sai."
     ],
     "answer": 0,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị không có chu trình âm; chạy Bellman-Ford từ s = 4 thu được d[3] = 2 (4→2→3), d[2] = 4 (4→2) và d[1] = 5 (4→2→3→1), nên đỉnh t = 1 có giá trị lớn nhất bằng 5.",
     "tables": [
       {
         "type": "matrix",
@@ -1891,13 +1985,19 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Đúng: Chạy Bellman-Ford từ s = 4 (đồ thị không có chu trình âm vì 4→2→3→1→4 có tổng 4 - 2 + 3 - 1 = 4 > 0) cho d[3] = 4 + (-2) = 2, d[2] = 4 và d[1] = 2 + 3 = 5 (4→2→3→1); vậy t = 1 đạt giá trị lớn nhất.",
+      "Sai: Khoảng cách ngắn nhất từ 4 đến 2 là d[2] = 4 (4→2), nhỏ hơn d[1] = 5.",
+      "Sai: Khoảng cách ngắn nhất từ 4 đến 3 là d[3] = 2 (4→2→3), nhỏ nhất trong các đỉnh còn lại.",
+      "Sai: Chỉ có duy nhất đỉnh t = 1 đạt khoảng cách ngắn nhất lớn nhất bằng 5.",
+      "Sai: Đã xác định chính xác đỉnh t = 1."
     ]
   },
   {
-    "id": "TRR5051",
     "subject": "Toán rời rạc 2",
     "chapter": "Chương 5: Bài toán tìm đường đi ngắn nhất",
-    "question": "[TRR5051] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh\nvới trọng số:\nSử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại\ncủa G. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
+    "question": "[TRR5051] Cho đơn đồ thị có hướng có trọng số G gồm 4 đỉnh và 6 cạnh dưới dạng danh sách cạnh với trọng số. Sử dụng thuật toán Bellman-Ford tìm đường đi ngắn nhất từ đỉnh s = 4 đến các đỉnh còn lại của G. Đỉnh t có đường đi ngắn nhất từ s đến t có giá trị lớn nhất là:",
     "options": [
       "Không tìm được t do G chứa chu trình âm.",
       "Đỉnh t = 1.",
@@ -1906,8 +2006,7 @@
       "Các phương án đưa ra đường đi ngắn nhất và độ dài tương ứng đều sai."
     ],
     "answer": 2,
-    "explanation": "",
-    "pinLastOption": true,
+    "explanation": "Đồ thị không có chu trình (thứ tự topo 4→2→3→1); chạy Bellman-Ford từ s = 4 cho d[2] = 2 (4→2), d[3] = -1 (4→2→3) và d[1] = -3 (4→2→3→1), nên đỉnh t = 2 có giá trị lớn nhất bằng 2.",
     "tables": [
       {
         "type": "matrix",
@@ -1946,6 +2045,13 @@
           ]
         ]
       }
+    ],
+    "optionExplanations": [
+      "Sai: Đồ thị là đồ thị có hướng không chu trình (các cung đều đi theo thứ tự 4→2→3→1) nên hoàn toàn không chứa chu trình âm.",
+      "Sai: Khoảng cách ngắn nhất từ 4 đến 1 là d[1] = 2 + (-3) + (-2) = -3 (đường 4→2→3→1), là giá trị nhỏ nhất.",
+      "Đúng: Chạy Bellman-Ford từ s = 4 cho d[2] = 2 (4→2), d[3] = -1 (4→2→3) và d[1] = -3 (4→2→3→1); so sánh 2 > -1 > -3 nên đỉnh t = 2 có độ dài đường đi ngắn nhất lớn nhất.",
+      "Sai: Khoảng cách ngắn nhất từ 4 đến 3 là d[3] = 2 + (-3) = -1 (đường 4→2→3), nhỏ hơn d[2] = 2.",
+      "Sai: Đã xác định chính xác đỉnh t = 2 đạt giá trị lớn nhất là 2."
     ]
   }
 ]
