@@ -573,6 +573,27 @@
     <!-- VIEW 1: DASHBOARD -->
     <section id="view-dashboard" class="space-y-6 animate-fade-up">
 
+      <!-- Resume Unfinished Session Banner -->
+      <div id="resume-session-card" class="hidden glass-card rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-indigo-500/12 via-violet-500/10 to-sky-500/10 dark:from-indigo-500/20 dark:via-violet-500/15 dark:to-sky-500/15 border border-indigo-500/35 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="resume-session-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-600 text-white">Trắc nghiệm</span>
+              <span class="text-xs font-bold text-indigo-700 dark:text-indigo-300">Đang làm dở</span>
+              <span id="resume-session-meta" class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 tabular-nums"></span>
+            </div>
+            <div id="resume-session-subtitle" class="text-sm font-bold text-slate-900 dark:text-white truncate"></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-discard-session" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Huỷ</button>
+            <button id="btn-resume-session" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span>Tiếp tục</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
       <!-- 2x2 Stats Grid -->
       <div class="grid grid-cols-2 gap-3 sm:gap-4">
         <!-- Card 1: Total Questions -->
@@ -1994,6 +2015,12 @@
       const el = {
         html: document.documentElement,
         viewDashboard: document.getElementById('view-dashboard'),
+        resumeSessionCard: document.getElementById('resume-session-card'),
+        resumeSessionModeBadge: document.getElementById('resume-session-mode-badge'),
+        resumeSessionSubtitle: document.getElementById('resume-session-subtitle'),
+        resumeSessionMeta: document.getElementById('resume-session-meta'),
+        btnResumeSession: document.getElementById('btn-resume-session'),
+        btnDiscardSession: document.getElementById('btn-discard-session'),
         viewQuiz: document.getElementById('view-quiz'),
         viewFlashcard: document.getElementById('view-flashcard'),
         viewExam: document.getElementById('view-exam'),
@@ -2456,6 +2483,214 @@
         }
       }
 
+      const ACTIVE_SESSION_KEY = 'autri_active_session_v1';
+
+      function clearActiveSession() {
+        try { localStorage.removeItem(ACTIVE_SESSION_KEY); } catch (e) {}
+      }
+
+      function saveActiveSession() {
+        const s = currentSession;
+        if (!s || !Array.isArray(s.questions) || s.questions.length === 0) return;
+        try {
+          const payload = {
+            mode: s.mode,
+            wrongOnly: !!s.wrongOnly,
+            scopeKey: s.scopeKey || 'ALL',
+            subjectName: s.subjectName || '',
+            chapterLabel: s.chapterLabel || '',
+            index: s.index || 0,
+            answered: !!s.answered,
+            selectedIndices: Array.isArray(s.selectedIndices) ? s.selectedIndices : [],
+            flipped: !!s.flipped,
+            score: s.score || 0,
+            combo: s.combo || 0,
+            maxCombo: s.maxCombo || 0,
+            lives: typeof s.lives === 'number' ? s.lives : 3,
+            maxLives: typeof s.maxLives === 'number' ? s.maxLives : 3,
+            knownCount: s.knownCount || 0,
+            reviewCount: s.reviewCount || 0,
+            mistakes: (s.mistakes || []).map(m => ({
+              qId: m.questionObj ? m.questionObj.id : m.qId,
+              chosenText: m.chosenText || '',
+              correctText: m.correctText || ''
+            })),
+            examAnswers: Array.isArray(s.examAnswers) ? s.examAnswers : [],
+            examFlagged: Array.isArray(s.examFlagged) ? s.examFlagged : [],
+            examRemainingSec: typeof s.examRemainingSec === 'number' ? s.examRemainingSec : 0,
+            startTime: s.startTime || Date.now(),
+            savedAt: Date.now(),
+            items: s.questions.map(q => ({
+              id: q.id,
+              optOrder: (q.renderedOptions || []).map(o => typeof o.origIdx === 'number' ? o.origIdx : q.options.indexOf(o.text))
+            }))
+          };
+          localStorage.setItem(ACTIVE_SESSION_KEY, JSON.stringify(payload));
+        } catch (e) {}
+      }
+
+      function loadActiveSession() {
+        try {
+          const raw = localStorage.getItem(ACTIVE_SESSION_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.items) || parsed.items.length === 0) return null;
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function renderResumeSessionBanner() {
+        if (!el.resumeSessionCard) return;
+        const saved = loadActiveSession();
+        if (!saved) {
+          el.resumeSessionCard.classList.add('hidden');
+          return;
+        }
+        const byId = new Map(state.questions.map(q => [q.id, q]));
+        const validCount = saved.items.filter(it => byId.has(it.id)).length;
+        if (validCount === 0) {
+          el.resumeSessionCard.classList.add('hidden');
+          return;
+        }
+
+        const modeLabels = {
+          quiz: 'Trắc nghiệm',
+          flashcard: 'Lật thẻ',
+          exam: 'Thi thử',
+          survival: 'Sinh tồn 3❤️',
+          audio: 'Nghe Audio'
+        };
+        if (el.resumeSessionModeBadge) {
+          el.resumeSessionModeBadge.textContent = modeLabels[saved.mode] || 'Luyện tập';
+        }
+        const total = validCount;
+        let curIdx = Math.min(total - 1, Math.max(0, saved.index || 0));
+        if ((saved.mode === 'quiz' || saved.mode === 'survival') && saved.answered && curIdx + 1 < total) {
+          curIdx += 1;
+        }
+        const extraParts = [`Câu ${curIdx + 1}/${total}`];
+        if (saved.mode === 'survival') {
+          extraParts.push(`${'❤️'.repeat(Math.max(0, saved.lives || 0))}`);
+        } else if (saved.mode === 'exam') {
+          const rem = Math.max(0, saved.examRemainingSec || 0);
+          const mm = String(Math.floor(rem / 60)).padStart(2, '0');
+          const ss = String(rem % 60).padStart(2, '0');
+          extraParts.push(`Còn ${mm}:${ss}`);
+        }
+        if (el.resumeSessionMeta) {
+          el.resumeSessionMeta.textContent = extraParts.join(' • ');
+        }
+        if (el.resumeSessionSubtitle) {
+          const parts = [];
+          if (saved.subjectName) parts.push(saved.subjectName);
+          if (saved.wrongOnly) parts.push('Ôn kho câu sai');
+          else if (saved.chapterLabel) parts.push(saved.chapterLabel);
+          el.resumeSessionSubtitle.textContent = parts.join(' — ') || 'Phiên luyện tập đang dở';
+        }
+        el.resumeSessionCard.classList.remove('hidden');
+      }
+
+      function resumeSavedSession() {
+        const saved = loadActiveSession();
+        if (!saved) {
+          renderResumeSessionBanner();
+          return;
+        }
+        const byId = new Map(state.questions.map(q => [q.id, q]));
+        const restoredQuestions = [];
+        const keptIndices = [];
+
+        saved.items.forEach((it, origPos) => {
+          const q = byId.get(it.id);
+          if (!q) return;
+          const correctSet = new Set(getAnswerIndices(q));
+          const optExps = Array.isArray(q.optionExplanations) ? q.optionExplanations : [];
+          const baseOpts = q.options.map((text, idx) => ({
+            origIdx: idx,
+            text,
+            isCorrect: correctSet.has(idx),
+            explanation: optExps[idx] ? String(optExps[idx]).trim() : ''
+          }));
+          let renderedOpts = baseOpts;
+          if (Array.isArray(it.optOrder) && it.optOrder.length === baseOpts.length) {
+            const reordered = it.optOrder.map(i => baseOpts[i]).filter(Boolean);
+            if (reordered.length === baseOpts.length) renderedOpts = reordered;
+          }
+          restoredQuestions.push({
+            ...q,
+            isMulti: correctSet.size > 1,
+            renderedOptions: renderedOpts
+          });
+          keptIndices.push(origPos);
+        });
+
+        if (restoredQuestions.length === 0) {
+          clearActiveSession();
+          renderResumeSessionBanner();
+          showToast('Không tìm thấy câu hỏi của phiên cũ.', 'error');
+          return;
+        }
+
+        let startIdx = Math.min(restoredQuestions.length - 1, Math.max(0, saved.index || 0));
+        if ((saved.mode === 'quiz' || saved.mode === 'survival') && saved.answered && startIdx + 1 < restoredQuestions.length) {
+          startIdx += 1;
+        }
+
+        const examAnswers = keptIndices.map(origPos =>
+          Array.isArray(saved.examAnswers?.[origPos]) ? [...saved.examAnswers[origPos]] : []
+        );
+        const examFlagged = keptIndices.map(origPos => Boolean(saved.examFlagged?.[origPos]));
+        const restoredMistakes = (saved.mistakes || []).map(m => {
+          const qObj = byId.get(m.qId);
+          return qObj ? { questionObj: qObj, chosenText: m.chosenText || '', correctText: m.correctText || '' } : null;
+        }).filter(Boolean);
+
+        currentSession = {
+          mode: saved.mode || 'quiz',
+          wrongOnly: !!saved.wrongOnly,
+          scopeKey: saved.scopeKey || getScopeKey(),
+          subjectName: saved.subjectName || '',
+          chapterLabel: saved.chapterLabel || '',
+          questions: restoredQuestions,
+          index: startIdx,
+          answered: false,
+          selectedIndices: [],
+          flipped: !!saved.flipped,
+          score: saved.score || 0,
+          combo: saved.combo || 0,
+          maxCombo: saved.maxCombo || 0,
+          lives: typeof saved.lives === 'number' ? saved.lives : 3,
+          maxLives: typeof saved.maxLives === 'number' ? saved.maxLives : 3,
+          knownCount: saved.knownCount || 0,
+          reviewCount: saved.reviewCount || 0,
+          mistakes: restoredMistakes,
+          examAnswers,
+          examFlagged,
+          examRemainingSec: typeof saved.examRemainingSec === 'number' && saved.examRemainingSec > 0 ? saved.examRemainingSec : examDurationMinutes * 60,
+          startTime: saved.startTime || Date.now()
+        };
+
+        if (currentSession.mode === 'flashcard') {
+          el.fcModeBadge.classList.toggle('hidden', !currentSession.wrongOnly);
+          showView('flashcard');
+          renderFlashcard();
+        } else if (currentSession.mode === 'audio') {
+          showView('audio');
+          renderAudioQuestion();
+        } else if (currentSession.mode === 'exam') {
+          showView('exam');
+          startExamTimer();
+          renderExamQuestion();
+        } else {
+          el.quizModeBadge.classList.toggle('hidden', !currentSession.wrongOnly);
+          showView('quiz');
+          renderQuestion();
+        }
+        showToast('Đã khôi phục bài đang làm dở!', 'success');
+      }
+
       function showView(name) {
         if (name !== 'quiz' && el.quizTopNextWrap) el.quizTopNextWrap.classList.add('hidden');
         if (name !== 'exam') stopExamTimer();
@@ -2818,6 +3053,7 @@
       }
 
       function renderDashboard() {
+        renderResumeSessionBanner();
         const validIds = new Set(state.questions.map(q => q.id));
         state.correctIds = state.correctIds.filter(id => validIds.has(id));
         state.wrongIds = state.wrongIds.filter(id => validIds.has(id));
@@ -3044,6 +3280,7 @@
           const correctSet = new Set(getAnswerIndices(q));
           const optExps = Array.isArray(q.optionExplanations) ? q.optionExplanations : [];
           const indexedOpts = q.options.map((text, idx) => ({
+            origIdx: idx,
             text,
             isCorrect: correctSet.has(idx),
             explanation: optExps[idx] ? String(optExps[idx]).trim() : ''
@@ -3064,10 +3301,15 @@
           };
         });
 
+        const activeSubjLabel = Array.from(selectedSubjects)[0] || (prepared[0] ? getQuestionSubject(prepared[0]) : '');
+        const chVal = el.selectChapter ? el.selectChapter.value : 'ALL';
+        const activeChapLabel = wrongOnly ? 'Ôn kho câu sai' : (chVal === 'ALL' ? 'Tất cả chương' : chVal);
         currentSession = {
           mode,
           wrongOnly,
           scopeKey: getScopeKey(),
+          subjectName: activeSubjLabel,
+          chapterLabel: activeChapLabel,
           questions: prepared,
           index: 0,
           answered: false,
@@ -3104,6 +3346,7 @@
           showView('quiz');
           renderQuestion();
         }
+        saveActiveSession();
       }
 
       // ========================
@@ -3252,6 +3495,7 @@
           el.quizOptions.appendChild(btn);
         });
         lucide.createIcons();
+        saveActiveSession();
       }
 
       function handleOptionClick(idx) {
@@ -3347,6 +3591,7 @@
           playSound('wrong');
         }
         saveState();
+        saveActiveSession();
 
         updateComboUI();
         updateSurvivalLivesUI(!isExactMatch);
@@ -3464,6 +3709,7 @@
       // FLASHCARD RENDER & HANDLERS
       // ========================
       function renderFlashcard() {
+        saveActiveSession();
         const s = currentSession;
         const q = s.questions[s.index];
         const total = s.questions.length;
@@ -3645,6 +3891,7 @@
             return;
           }
           currentSession.examRemainingSec -= 1;
+          if (currentSession.examRemainingSec % 5 === 0) saveActiveSession();
           updateExamTimerUI();
           if (currentSession.examRemainingSec <= 0) {
             stopExamTimer();
@@ -3688,6 +3935,7 @@
       }
 
       function renderExamQuestion() {
+        saveActiveSession();
         const s = currentSession;
         if (!s || s.mode !== 'exam') return;
         const q = s.questions[s.index];
@@ -3834,6 +4082,7 @@
       // ========================
       function finishSession() {
         stopExamTimer();
+        clearActiveSession();
         const s = currentSession;
         const isFc = s.mode === 'flashcard';
         const isSurv = s.mode === 'survival';
@@ -4250,7 +4499,25 @@
       el.btnStartQuiz.addEventListener('click', () => startSession({ wrongOnly: false, mode: studyMode }));
       el.btnPracticeWrong.addEventListener('click', () => startSession({ wrongOnly: true, mode: studyMode === 'exam' ? 'quiz' : studyMode }));
 
+      if (el.btnResumeSession) {
+        el.btnResumeSession.addEventListener('click', resumeSavedSession);
+      }
+      if (el.btnDiscardSession) {
+        el.btnDiscardSession.addEventListener('click', () => {
+          clearActiveSession();
+          renderResumeSessionBanner();
+          showToast('Đã huỷ bài làm dở.', 'info');
+        });
+      }
+      window.addEventListener('pagehide', () => {
+        if (currentSession) saveActiveSession();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden' && currentSession) saveActiveSession();
+      });
+
       el.btnExitQuiz.addEventListener('click', () => {
+        saveActiveSession();
         currentSession = null;
         showView('dashboard');
       });
@@ -4300,6 +4567,7 @@
 
       // Flashcard Listeners
       el.btnExitFc.addEventListener('click', () => {
+        saveActiveSession();
         currentSession = null;
         showView('dashboard');
       });
@@ -4324,6 +4592,7 @@
       // Exam Listeners
       el.btnExitExam.addEventListener('click', () => {
         stopExamTimer();
+        saveActiveSession();
         currentSession = null;
         showView('dashboard');
       });
@@ -6044,6 +6313,7 @@
       }
 
       function renderAudioQuestion() {
+        saveActiveSession();
         const s = currentSession;
         if (!s || s.mode !== 'audio') return;
         const q = s.questions[s.index];
