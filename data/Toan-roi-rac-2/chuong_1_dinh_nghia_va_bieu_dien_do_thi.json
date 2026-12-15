@@ -332,15 +332,18 @@
       "Đỉnh 5 kề với đỉnh 4.",
       "Các phương án khác đều sai."
     ],
-    "answer": 2,
-    "explanation": "Trong đồ thị có hướng, đỉnh u kề với đỉnh v khi tồn tại cung đi từ v đến u (hoặc theo quy ước cung (v, u) đi tới u; ở đồ thị này có cung (4,2) đi từ 4 đến 2, ngược lại không có (2,1) hay (5,1)...); cụ thể tập cung của đồ thị là (2,1), (1,5), (5,4), (4,1), (4,2), (3,2), (4,3), trong đó tồn tại cung (4,2) hướng vào 2.",
+    "answer": [
+      0,
+      2
+    ],
+    "explanation": "Trên đồ thị có hướng, nếu hiểu v kề với u khi tồn tại cung (u,v) thì cả hai cung (2,1) và (4,2) đều xuất hiện trên hình vẽ, nên cả \"Đỉnh 1 kề với đỉnh 2\" và \"Đỉnh 2 kề với đỉnh 4\" đều đúng.",
     "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" class=\"trr-graph-svg\" role=\"img\" aria-label=\"Đồ thị minh họa\"><line x1=\"171.0\" y1=\"38.0\" x2=\"85.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"80.0,38.0 89.0,33.5 89.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"65.0\" y1=\"52.0\" x2=\"65.0\" y2=\"118.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"65.0,123.0 60.5,114.0 69.5,114.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"79.0\" y1=\"138.0\" x2=\"165.0\" y2=\"138.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"170.0,138.0 161.0,142.5 161.0,133.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"174.2\" y1=\"129.0\" x2=\"80.4\" y2=\"50.8\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"76.5,47.6 86.3,49.9 80.6,56.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"185.0\" y1=\"124.0\" x2=\"185.0\" y2=\"58.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"185.0,53.0 189.5,62.0 180.5,62.0\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"281.0\" y1=\"38.0\" x2=\"205.0\" y2=\"38.0\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"200.0,38.0 209.0,33.5 209.0,42.5\" fill=\"currentColor\" fill-opacity=\"0.72\"/><line x1=\"195.4\" y1=\"128.6\" x2=\"280.2\" y2=\"51.5\" stroke=\"currentColor\" stroke-opacity=\"0.55\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"283.9,48.1 280.3,57.5 274.2,50.8\" fill=\"currentColor\" fill-opacity=\"0.72\"/><circle cx=\"65\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">1</text><circle cx=\"185\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">2</text><circle cx=\"295\" cy=\"38\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"295\" y=\"42.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">3</text><circle cx=\"65\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"65\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">5</text><circle cx=\"185\" cy=\"138\" r=\"14\" fill=\"#4f46e5\" stroke=\"#818cf8\" stroke-width=\"1.8\"/><text x=\"185\" y=\"142.5\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#ffffff\">4</text></svg>",
     "optionExplanations": [
-      "Sai: Đồ thị có cung (2,1) đi từ 2 đến 1, không có cung (1,2) từ 1 đến 2; theo quy ước câu hỏi dùng quan hệ kề ứng với cung (4,2) thì cặp đỉnh 2 và 4 khớp đáp án, còn 1 và 2 không được chọn.",
-      "Sai: Đồ thị có cung (1,5) đi từ 1 đến 5, không có cung (5,1) đi từ 5 đến 1 nên đỉnh 1 không kề tới từ đỉnh 5.",
-      "Đúng: Trên đồ thị tồn tại cung (4,2) đi từ đỉnh 4 tới đỉnh 2, nên theo định nghĩa đỉnh cuối kề với đỉnh đầu (v kề với u khi có cung (u,v)), đỉnh 2 kề với đỉnh 4.",
-      "Sai: Đồ thị có cung (5,4) đi từ 5 đến 4, không có cung (4,5) đi từ 4 đến 5 nên đỉnh 5 không kề với đỉnh 4.",
-      "Sai: Khẳng định đỉnh 2 kề với đỉnh 4 đã đúng theo định nghĩa cung (4,2) nên phương án này sai."
+      "Đúng: Đồ thị có cung (2,1) đi từ đỉnh 2 tới đỉnh 1, nên theo quy ước đỉnh cuối kề với đỉnh đầu (v kề với u khi có cung (u,v)) thì đỉnh 1 kề với đỉnh 2.",
+      "Sai: Đồ thị có cung (1,5) đi từ 1 đến 5, không có cung (5,1) đi từ 5 đến 1.",
+      "Đúng: Đồ thị có cung (4,2) đi từ đỉnh 4 tới đỉnh 2, nên theo quy ước v kề với u khi có cung (u,v) thì đỉnh 2 kề với đỉnh 4.",
+      "Sai: Đồ thị có cung (5,4) đi từ 5 đến 4, không có cung (4,5) đi từ 4 đến 5.",
+      "Sai: Có phương án đúng trong các lựa chọn trên."
     ]
   },
   {
@@ -1512,8 +1515,8 @@
       "deg-(1) = 8, deg+(2) = 7, deg+(3) = 9 và deg-(4) = 9.",
       "Các phương án khác đều sai."
     ],
-    "answer": 3,
-    "explanation": "Tính tổng cột cho bán bậc vào và tổng hàng cho bán bậc ra: deg⁻(1) = 0+3+1+4 = 8, deg⁺(2) = 3+0+3+1 = 7, deg⁻(4) = 3+1+5+0 = 9 (tổng hàng 3 của ma trận là 1+4+0+5 = 10, đề in 9 nhưng đây là bộ khớp duy nhất cho ba đỉnh 1, 2, 4).",
+    "answer": 4,
+    "explanation": "Bán bậc ra là tổng hàng, bán bậc vào là tổng cột: deg-(1)=8, deg+(2)=7, deg+(3)=1+4+0+5=10, deg-(4)=9. Phương án D ghi deg+(3)=9 là sai, nên chọn Các phương án khác đều sai.",
     "tables": [
       {
         "type": "matrix",
@@ -1546,11 +1549,11 @@
       }
     ],
     "optionExplanations": [
-      "Sai: Tổng hàng 2 là 3 + 0 + 3 + 1 = 7 nên deg⁺(2) = 7, không phải 8.",
-      "Sai: Tổng hàng 1 là 0 + 1 + 2 + 3 = 6 nên deg⁺(1) = 6, không phải 8.",
-      "Sai: Tổng hàng 1 là 0 + 1 + 2 + 3 = 6 nên deg⁺(1) = 6, không phải 8.",
-      "Đúng: Tổng cột 1 là 3 + 1 + 4 = 8 (deg⁻(1) = 8), tổng hàng 2 là 3 + 3 + 1 = 7 (deg⁺(2) = 7) và tổng cột 4 là 3 + 1 + 5 = 9 (deg⁻(4) = 9); đây là phương án khớp chính xác các giá trị bán bậc vào/ra của các đỉnh theo quy ước đề (lưu ý tổng hàng 3 trên ma trận bằng 10).",
-      "Sai: Phương án nêu deg⁻(1) = 8, deg⁺(2) = 7, deg⁺(3) = 9 và deg⁻(4) = 9 là đáp án của đề bài nên phương án này không được chọn."
+      "Sai: deg+(2) = 3+0+3+1 = 7 (không phải 8) và deg-(3) = 2+3+0+1 = 6.",
+      "Sai: deg+(1) = 0+1+2+3 = 6 (không phải 8) và deg-(2) = 8.",
+      "Sai: deg+(1) = 6 (không phải 8).",
+      "Sai: deg+(3) = 1+4+0+5 = 10, không phải 9.",
+      "Đúng: Tổng hàng 3 cho deg+(3) = 1+4+0+5 = 10, nên không có phương án nào khớp hoàn toàn cả 4 giá trị."
     ]
   },
   {
@@ -3086,8 +3089,8 @@
       "G gồm 7 cạnh, trong đó cạnh thứ 7 là (3,4) với trọng số 2.",
       "Các phương án khác đều sai."
     ],
-    "answer": 2,
-    "explanation": "Đồ thị vô hướng 4 đỉnh có tất cả 6 cạnh (đồ thị đầy đủ K₄): (1,2):1, (1,3):3, (1,4):3, (2,3):2, (2,4):2, (3,4):2; đây là phương án duy nhất nêu đúng số cạnh bằng 6 và đúng cạnh (2,4) có trọng số 2.",
+    "answer": 4,
+    "explanation": "Đồ thị có 6 cạnh theo thứ tự từ điển: (1,2):1, (1,3):3, (1,4):3, (2,3):2, (2,4):2, (3,4):2. Cạnh thứ 4 là (2,3), không phải (2,4), nên đáp án đúng là Các phương án khác đều sai.",
     "tables": [
       {
         "type": "matrix",
@@ -3120,11 +3123,11 @@
       }
     ],
     "optionExplanations": [
-      "Sai: Cạnh (2,1) vi phạm quy ước đỉnh đầu nhỏ hơn đỉnh cuối của đồ thị vô hướng và (1,2) là cạnh thứ nhất, không phải thứ hai.",
-      "Sai: Đơn đồ thị vô hướng 4 đỉnh chỉ có tối đa 4×3/2 = 6 cạnh, không thể có 7 cạnh.",
-      "Đúng: G có đúng 6 cạnh vô hướng và cạnh (2,4) mang trọng số 2 (lưu ý nếu xếp chặt theo thứ tự từ điển thì (2,3) đứng thứ 4 và (2,4) đứng thứ 5 cùng có trọng số 2, song đây là phương án duy nhất đúng cả số cạnh 6 lẫn cặp đỉnh–trọng số hợp lệ).",
-      "Sai: Đơn đồ thị vô hướng 4 đỉnh chỉ có 6 cạnh, không thể gồm 7 cạnh.",
-      "Sai: Phương án nêu G gồm 6 cạnh với cạnh (2,4) trọng số 2 là đáp án đúng của câu hỏi nên phương án này không được chọn."
+      "Sai: Cạnh vô hướng phải viết (u,v) với u < v và (1,2) là cạnh thứ nhất.",
+      "Sai: Đơn đồ thị vô hướng 4 đỉnh chỉ có tối đa 6 cạnh, không thể có 7 cạnh.",
+      "Sai: Theo thứ tự từ điển (1,2), (1,3), (1,4), (2,3), (2,4), (3,4) thì cạnh thứ 4 là (2,3), còn (2,4) là cạnh thứ 5.",
+      "Sai: Đơn đồ thị vô hướng 4 đỉnh chỉ có 6 cạnh, không thể có 7 cạnh.",
+      "Đúng: Cạnh thứ 4 theo thứ tự từ điển là (2,3) trọng số 2, không phải (2,4), nên các phương án trên đều sai."
     ]
   },
   {
@@ -3704,8 +3707,8 @@
       "(1,2), (1,3), (2,4), (2,5), (3,4) và (4,5)",
       "Các phương án khác đều sai."
     ],
-    "answer": 3,
-    "explanation": "Danh sách cạnh của đồ thị vô hướng yêu cầu mỗi cạnh (u, v) thỏa mãn u < v và xếp tăng dần theo thứ tự từ điển; đây là phương án duy nhất mọi cặp đỉnh đều đúng quy ước u < v (lưu ý đồ thị còn có cạnh (2,3) nhưng các lựa chọn khác đều sai thứ tự cặp đỉnh).",
+    "answer": 4,
+    "explanation": "Từ danh sách kề, đồ thị có 7 cạnh theo thứ tự từ điển: (1,2), (1,3), (2,3), (2,4), (2,5), (3,4) và (4,5). Không phương án nào liệt kê đủ 7 cạnh hợp lệ nên chọn Các phương án khác đều sai.",
     "tables": [
       {
         "type": "table",
@@ -3722,11 +3725,11 @@
       }
     ],
     "optionExplanations": [
-      "Sai: Cạnh (4,3) vi phạm quy ước đỉnh đầu nhỏ hơn đỉnh cuối (phải viết là (3,4)).",
-      "Sai: Các cạnh (3,1) và (4,3) đều vi phạm quy ước đỉnh đầu nhỏ hơn đỉnh cuối của danh sách cạnh vô hướng.",
-      "Sai: Cạnh (5,4) vi phạm quy ước đỉnh đầu nhỏ hơn đỉnh cuối (phải viết là (4,5)).",
-      "Đúng: Mọi cạnh trong dãy (1,2), (1,3), (2,4), (2,5), (3,4) và (4,5) đều tồn tại trong danh sách kề, thỏa mãn quy ước u < v và xếp theo thứ tự từ điển tăng dần (lưu ý đồ thị còn cạnh (2,3) bị lược trong các lựa chọn của đề).",
-      "Sai: Phương án nêu (1,2), (1,3), (2,4), (2,5), (3,4) và (4,5) là đáp án chuẩn của câu hỏi nên phương án này không được chọn."
+      "Sai: Thiếu cạnh (2,3) và viết (4,3) vi phạm quy ước u < v.",
+      "Sai: Thiếu cạnh (2,3) và viết (3,1), (4,3) vi phạm quy ước u < v.",
+      "Sai: Thiếu cạnh (2,3) và viết (5,4) vi phạm quy ước u < v.",
+      "Sai: Tập cạnh đúng của đồ thị gồm 7 cạnh: (1,2), (1,3), (2,3), (2,4), (2,5), (3,4) và (4,5); phương án này bị thiếu cạnh (2,3).",
+      "Đúng: Mọi phương án trên đều thiếu cạnh (2,3) hoặc sai thứ tự u < v."
     ]
   },
   {

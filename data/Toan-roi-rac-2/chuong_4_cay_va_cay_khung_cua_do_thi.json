@@ -1625,8 +1625,8 @@
       "T = {(1,4), (4,2), (1,3)} với WT = 21.",
       "Các phương án khác đều sai."
     ],
-    "answer": 0,
-    "explanation": "Prim tìm cây khung lớn nhất từ s = 1 chọn lần lượt (1,4):8, (4,2):7 và (1,3):6 (tổng thực tế 8 + 7 + 6 = 21; phương án đúng của bộ câu hỏi ghi WT = 20).",
+    "answer": 3,
+    "explanation": "Thuật toán Prim tìm cây khung lớn nhất bắt đầu từ đỉnh 1 lần lượt chọn các cạnh (1,4):8, (4,2):7 và (1,3):6, cho tổng trọng số WT = 8 + 7 + 6 = 21.",
     "tables": [
       {
         "type": "matrix",
@@ -1667,11 +1667,11 @@
       }
     ],
     "optionExplanations": [
-      "Đúng: Bước 1 từ VT={1} chọn (1,4):8; bước 2 từ VT={1,4} chọn (4,2):7; bước 3 nối đỉnh 3 vào VT={1,2,4} có (1,3)=(2,3)=(4,3)=6 nên ưu tiên đỉnh đầu nhỏ nhất chọn (1,3):6 (lưu ý phép cộng đúng là 8 + 7 + 6 = 21, bộ câu hỏi ghi nhầm thành WT = 20 ở lựa chọn này).",
-      "Sai: Ở bước 3 khi cùng trọng số 6, cạnh (1,3) có đỉnh đầu nhỏ hơn (2,3) nên phải chọn (1,3).",
-      "Sai: Ở bước 3 khi cùng trọng số 6, cạnh (1,3) có đỉnh đầu nhỏ hơn (4,3) nên phải chọn (1,3).",
-      "Sai: Thứ tự cạnh {(1,4), (4,2), (1,3)} và phép cộng 8 + 7 + 6 = 21 khớp về mặt toán học, nhưng không trùng với lựa chọn có WT = 20 được chốt làm đáp án của câu hỏi này.",
-      "Sai: Không phải lựa chọn được chốt cho câu hỏi này."
+      "Sai: Tổng trọng số đúng là 8 + 7 + 6 = 21, không phải 20.",
+      "Sai: Tổng trọng số đúng là 21 và cạnh thứ 3 theo thứ tự đỉnh ưu tiên từ s=1 là (1,3).",
+      "Sai: Tổng trọng số đúng là 21.",
+      "Đúng: Prim tìm cây khung lớn nhất từ đỉnh 1 chọn lần lượt (1,4) trọng số 8, (4,2) trọng số 7 và (1,3) trọng số 6, tổng WT = 8 + 7 + 6 = 21.",
+      "Sai: Phương án T = {(1,4), (4,2), (1,3)} với WT = 21 đã đúng."
     ]
   },
   {

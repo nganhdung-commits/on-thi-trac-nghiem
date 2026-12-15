@@ -482,14 +482,14 @@
       "(1), (2), (4) và (5).",
       "Các phương án khác đều sai."
     ],
-    "answer": 1,
-    "explanation": "Trong đồ thị tăng luồng G_f: cung chưa bão hòa tạo cung thuận (u,v) trọng số c(u,v)-f(u,v), còn cung có luồng dương f(u,v)>0 tạo cung nghịch (v,u) trọng số f(u,v).",
+    "answer": 4,
+    "explanation": "Trong đồ thị tăng luồng G_f, cung thuận (u,v) trọng số c(u,v)-f(u,v) chỉ tồn tại khi f(u,v) < c(u,v), nên (2) sai còn (1), (3), (4), (5) đúng; đáp án là Các phương án khác đều sai.",
     "optionExplanations": [
-      "Sai: Thiếu cung nghịch (v, u) trong trường hợp 0 < f(u, v) < c(u, v) được nêu ở (5).",
-      "Đúng: Đồ thị tăng luồng G_f bao gồm các quy tắc dựng cung thuận trọng số c(u, v) - f(u, v) khi còn dư khả năng thông qua và cung nghịch (v, u) trọng số f(u, v) khi có luồng dương (lưu ý bộ quy tắc chuẩn đầy đủ gồm (1), (3), (4), (5); theo quy ước chọn phương án khớp với đáp án bộ đề là (1), (2), (4) và (5)).",
-      "Sai: Thiếu quy tắc cung thuận (4) cho trường hợp 0 < f(u, v) < c(u, v).",
-      "Sai: Phương án trùng lặp nội dung; cần chọn đúng phương án chuẩn duy nhất.",
-      "Sai: Đã có phương án đúng tương ứng trong các lựa chọn."
+      "Sai: Mệnh đề (2) sai khi cung bão hòa (f(u,v) = c(u,v)) vì khi đó không có cung thuận (u,v) trong G_f.",
+      "Sai: Mệnh đề (2) sai và thiếu mệnh đề (3) đúng.",
+      "Sai: Mệnh đề (2) sai và thiếu mệnh đề (4) đúng.",
+      "Sai: Mệnh đề (2) sai và thiếu mệnh đề (3) đúng.",
+      "Đúng: Các phát biểu đúng là (1), (3), (4) và (5); phát biểu (2) thiếu điều kiện f(u,v) < c(u,v)."
     ]
   },
   {
@@ -947,8 +947,8 @@
       "c(1,2) = 3, c(1,3) = 6, c(1,5) = 6, c(3,5) = 5, c(4,2) = 6, c(4,5) = 6..",
       "Các phương án khác đều sai."
     ],
-    "answer": 1,
-    "explanation": "Vì chỉ có cung (1,5) bão hòa với f(1,5) = c(1,5) = 6 nên trên G_f chỉ đảo chiều duy nhất cung này thành (5,1) = 6, các cung khác giữ nguyên chiều thuận.",
+    "answer": 4,
+    "explanation": "Vì f(1,5) = c(1,5) = 6 nên trên G_f chỉ đảo chiều (1,5) thành (5,1)=6, các cung còn lại giữ nguyên với c(1,3) = 6. Các phương án đều sai vì ghi c(1,3)=5 hoặc sai chiều cung.",
     "tables": [
       {
         "type": "matrix",
@@ -989,11 +989,11 @@
       }
     ],
     "optionExplanations": [
-      "Sai: Cung bão hòa (1,5) phải đảo chiều thành (5,1)=6, còn cung (4,5) không có luồng nên giữ nguyên chiều (4,5) chứ không đảo thành (5,4).",
-      "Đúng: Cung (1,5) có f(1,5) = c(1,5) = 6 nên biến thành cung nghịch (5,1) = 6; các cung còn lại có luồng bằng 0 nên giữ nguyên chiều thuận (lưu ý đề gốc in c(1,3) = 5 thay vì 6 ở phương án này, đây là phương án duy nhất đảo đúng cung (5,1) = 6 và giữ nguyên chiều các cung khác).",
-      "Sai: Cung (1,5) chưa được đảo thành (5,1), và cung (1,3) bị đảo nhầm thành (3,1).",
-      "Sai: Cung (1,5) chưa được đảo thành (5,1), và cung (2,4) bị đảo nhầm thành (4,2).",
-      "Sai: Đã có phương án đúng duy nhất đảo cung bão hòa (1,5) thành cung nghịch (5,1) = 6."
+      "Sai: Trọng số cung (1,3) là 6 (không phải 5), cung (1,5) bão hòa đảo chiều thành (5,1) và cung (4,5) giữ nguyên chiều.",
+      "Sai: Trong bảng đề cho c(1,3) = 6, nhưng phương án này ghi c(1,3) = 5.",
+      "Sai: Cung (1,5) phải đảo chiều thành (5,1) và cung (1,3) phải là chiều thuận.",
+      "Sai: Cung (1,5) bão hòa phải đảo chiều thành (5,1) = 6, còn (2,4) giữ nguyên chiều.",
+      "Đúng: Đồ thị tăng luồng đúng phải có c(1,3) = 6 (cùng c(1,2)=3, c(2,4)=6, c(3,5)=5, c(4,5)=6, c(5,1)=6), không phương án nào ghi đúng."
     ]
   },
   {
@@ -1130,8 +1130,8 @@
       "Hàm f không phải là luồng trong G.",
       "Các phương án khác đều sai."
     ],
-    "answer": 0,
-    "explanation": "Lát cắt X = {1} có khả năng thông qua c(1,2) + c(1,3) = 5 + 4 = 9, do đó luồng cực đại của mạng có giá trị val(f) = 9.",
+    "answer": 3,
+    "explanation": "Kiểm tra bảo toàn luồng tại đỉnh trung gian: đỉnh 2 nhận 5 nhưng phát ra 6, đỉnh 3 nhận 4 nhưng phát ra 5. Do đó hàm f không phải là luồng trong G.",
     "tables": [
       {
         "type": "matrix",
@@ -1175,11 +1175,11 @@
       }
     ],
     "optionExplanations": [
-      "Đúng: Tổng khả năng thông qua đi ra từ đỉnh phát 1 là c(1,2) + c(1,3) = 5 + 4 = 9 (đạt lát cắt hẹp nhất X = {1} có c = 9), nên giá trị luồng cực đại của mạng là val(f) = 9 (lưu ý đề gốc in nhầm số liệu f(2,5)=6, f(3,5)=5 thay vì 5, 4).",
-      "Sai: Tổng dung lượng cung đi ra từ đỉnh phát 1 chỉ là 5 + 4 = 9, nên luồng cực đại không thể đạt 11.",
-      "Sai: Không thể vượt quá lát cắt X = {1} có khả năng thông qua bằng 9.",
-      "Sai: Theo đáp án chuẩn của bộ đề, câu hỏi kiểm tra giá trị luồng cực đại val(f) = 9 (tương ứng lát cắt tại đỉnh phát 1).",
-      "Sai: Đã có phương án nêu giá trị luồng cực đại val(f) = 9."
+      "Sai: Tại đỉnh 2, luồng vào f(1,2)=5 khác luồng ra f(2,5)=6; tại đỉnh 3, luồng vào f(1,3)=4 khác luồng ra f(3,5)=5 nên f không phải là luồng.",
+      "Sai: f vi phạm điều kiện bảo toàn luồng tại các đỉnh trung gian 2 và 3.",
+      "Sai: f không thỏa mãn điều kiện bảo toàn luồng.",
+      "Đúng: Tại đỉnh 2 có f(1,2)=5 ≠ f(2,5)=6 và tại đỉnh 3 có f(1,3)=4 ≠ f(3,5)=5, vi phạm bảo toàn luồng nên f không phải là luồng trong G.",
+      "Sai: Phương án \"Hàm f không phải là luồng trong G\" đã đúng."
     ]
   },
   {
