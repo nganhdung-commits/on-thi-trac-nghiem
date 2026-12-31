@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="app-version" content="2027.01.01-layout-v2" />
+  <meta name="app-version" content="2027.01.01-layout-v3" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -419,6 +419,17 @@
       white-space: pre-wrap;
       word-break: break-word;
       text-align: left;
+    }
+    .subject-accordion-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .subject-accordion-body.open {
+      grid-template-rows: 1fr;
+    }
+    .subject-accordion-inner {
+      overflow: hidden;
     }
   </style>
 </head>
@@ -1405,21 +1416,38 @@
       </button>
     </div>
   </div>
-  <!-- Subject Picker Modal -->
+  <!-- Subject Picker Modal (Auto-Grouped Compact Accordion) -->
   <div id="modal-subject-picker" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
     <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-fade-up">
-      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 dark:border-slate-800 shrink-0">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
-            <i data-lucide="book-open" class="w-4 h-4"></i>
+      <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-900 shrink-0 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-xl bg-indigo-500/15 text-indigo-500 flex items-center justify-center shrink-0">
+              <i data-lucide="book-open" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Chọn môn học</h3>
+              <p id="subject-picker-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Tự động gom các bộ đề trùng môn</p>
+            </div>
           </div>
-          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Chọn môn học</h3>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-collapse-subject-groups" type="button" class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+              Thu gọn
+            </button>
+            <button id="btn-close-subject-picker" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
         </div>
-        <button id="btn-close-subject-picker" type="button" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="input-search-subject-picker" type="text" placeholder="Tìm nhanh môn hoặc bộ đề (vd: Quizizz, Ngân hàng)..." class="w-full pl-9 pr-8 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500 transition placeholder:text-slate-400" />
+          <button id="btn-clear-subject-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
       </div>
-      <div id="subject-picker-grid" class="flex-1 min-h-0 p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4 content-start auto-rows-max"></div>
+      <div id="subject-picker-grid" class="flex-1 min-h-0 p-3 sm:p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 content-start items-start"></div>
     </div>
   </div>
 
@@ -3058,8 +3086,52 @@
         </svg>`;
       }
 
+      let subjectPickerSearchQuery = '';
+      const expandedSubjectGroups = new Set();
+
+      function parseSubjectGroupName(rawName) {
+        const trimmed = String(rawName || '').trim();
+        const m = trimmed.match(/^(.+?)\s*\(([^()]+)\)\s*$/);
+        if (m) return { base: m[1].trim(), variant: m[2].trim() };
+        return { base: trimmed, variant: null };
+      }
+
+      function saveSelectedSubjectsToStorage() {
+        try {
+          const arr = Array.from(selectedSubjects);
+          if (arr.length === 1) {
+            localStorage.setItem(SUBJECT_STORAGE_KEY, arr[0]);
+          } else if (arr.length > 1) {
+            localStorage.setItem(SUBJECT_STORAGE_KEY, JSON.stringify(arr));
+          }
+        } catch {}
+      }
+
+      function loadSelectedSubjectsFromStorage(subjectsMap) {
+        let raw = '';
+        try { raw = localStorage.getItem(SUBJECT_STORAGE_KEY) || ''; } catch {}
+        if (!raw) return [];
+        if (raw.startsWith('[')) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed.filter(s => subjectsMap.has(s));
+          } catch {}
+        }
+        return subjectsMap.has(raw) ? [raw] : [];
+      }
+
       function openSubjectPicker() {
         if (!el.modalSubjectPicker) return;
+        subjectPickerSearchQuery = '';
+        const searchInput = document.getElementById('input-search-subject-picker');
+        const clearBtn = document.getElementById('btn-clear-subject-search');
+        if (searchInput) searchInput.value = '';
+        if (clearBtn) clearBtn.classList.add('hidden');
+        // Auto-expand the group containing the currently active subject(s)
+        expandedSubjectGroups.clear();
+        Array.from(selectedSubjects).forEach(s => {
+          expandedSubjectGroups.add(parseSubjectGroupName(s).base.toLowerCase());
+        });
         renderSubjectPickerCards();
         el.modalSubjectPicker.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -3074,47 +3146,269 @@
 
       function renderSubjectPickerCards() {
         if (!el.subjectPickerGrid) return;
-        const subjectsMap = new Map();
+        const correctSet = new Set(state.correctIds || []);
+        const subjStats = new Map();
         state.questions.forEach(q => {
           const subj = getQuestionSubject(q);
-          subjectsMap.set(subj, (subjectsMap.get(subj) || 0) + 1);
+          if (!subjStats.has(subj)) {
+            subjStats.set(subj, { count: 0, correct: 0, chapters: new Set() });
+          }
+          const st = subjStats.get(subj);
+          st.count += 1;
+          if (correctSet.has(q.id)) st.correct += 1;
+          st.chapters.add(q.chapter || 'Chung');
         });
-        const sortedSubjects = Array.from(subjectsMap.keys()).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
-        const currentSubj = Array.from(selectedSubjects)[0] || sortedSubjects[0] || '';
-        el.subjectPickerGrid.innerHTML = '';
 
+        const sortedSubjects = Array.from(subjStats.keys()).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+        const groupsMap = new Map();
         sortedSubjects.forEach(subj => {
-          const isCurrent = subj === currentSubj;
-          const card = document.createElement('div');
-          card.className = isCurrent
-            ? 'rounded-2xl overflow-hidden bg-slate-50 dark:bg-navy-800 border-2 border-indigo-500 shadow-lg shadow-indigo-500/15 flex flex-col transition'
-            : 'rounded-2xl overflow-hidden bg-slate-50 dark:bg-navy-800 border border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 shadow-sm flex flex-col transition';
-          card.innerHTML = `
-            <div class="relative shrink-0 h-36 w-full overflow-hidden bg-navy-900">
-              ${getSubjectArtworkSVG(subj)}
-              ${isCurrent ? '<span class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-white shadow">Đang chọn</span>' : ''}
-            </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-              <h4 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(subj)}</h4>
-              <button type="button" class="btn-pick-subject w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-sm transition active:scale-[0.98] ${
-                isCurrent
-                  ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm'
-                  : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm shadow-indigo-600/20'
+          const parsed = parseSubjectGroupName(subj);
+          const key = parsed.base.toLowerCase();
+          if (!groupsMap.has(key)) {
+            groupsMap.set(key, { key, base: parsed.base, firstSubj: subj, items: [] });
+          }
+          const st = subjStats.get(subj);
+          const mastery = st.count > 0 ? Math.round((st.correct / st.count) * 100) : 0;
+          groupsMap.get(key).items.push({
+            subj,
+            base: parsed.base,
+            variant: parsed.variant || 'Bản chuẩn',
+            count: st.count,
+            chapters: st.chapters.size,
+            mastery
+          });
+        });
+
+        const allGroups = Array.from(groupsMap.values());
+        const q = subjectPickerSearchQuery.trim().toLowerCase();
+        const filteredGroups = allGroups
+          .map(g => {
+            if (!q) return g;
+            const baseMatch = g.base.toLowerCase().includes(q);
+            const matchedItems = baseMatch ? g.items : g.items.filter(it => it.subj.toLowerCase().includes(q));
+            return matchedItems.length ? { ...g, items: matchedItems } : null;
+          })
+          .filter(Boolean);
+
+        const subEl = document.getElementById('subject-picker-subtitle');
+        if (subEl) {
+          const totalSets = filteredGroups.reduce((sum, g) => sum + g.items.length, 0);
+          subEl.textContent = filteredGroups.length < totalSets
+            ? `${totalSets} bộ đề được gom thành ${filteredGroups.length} môn`
+            : `${totalSets} môn học sẵn sàng`;
+        }
+
+        el.subjectPickerGrid.innerHTML = '';
+        if (!filteredGroups.length) {
+          el.subjectPickerGrid.innerHTML = `
+            <div class="col-span-full py-10 text-center space-y-2">
+              <div class="w-10 h-10 mx-auto rounded-xl bg-slate-100 dark:bg-navy-800 flex items-center justify-center text-slate-400">
+                <i data-lucide="search-x" class="w-5 h-5"></i>
+              </div>
+              <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">Không tìm thấy môn nào khớp "${escapeHtml(subjectPickerSearchQuery)}"</p>
+            </div>`;
+          lucide.createIcons();
+          return;
+        }
+
+        filteredGroups.forEach(g => {
+          const isGroup = g.items.length > 1;
+          const selectedInGroup = g.items.filter(it => selectedSubjects.has(it.subj));
+          const hasSelection = selectedInGroup.length > 0;
+          const isAllSelected = isGroup && selectedInGroup.length === g.items.length && selectedSubjects.size === g.items.length;
+
+          // 1) SINGLETON SUBJECT: Direct 1-tap compact row
+          if (!isGroup) {
+            const it = g.items[0];
+            const isCurrent = selectedSubjects.size === 1 && selectedSubjects.has(it.subj);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `w-full text-left p-2.5 rounded-2xl border transition flex items-center gap-3 group active:scale-[0.99] ${
+              isCurrent
+                ? 'border-indigo-500 bg-indigo-50/80 dark:bg-indigo-500/15 shadow-sm shadow-indigo-500/10'
+                : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/80 hover:border-indigo-400/70'
+            }`;
+            btn.innerHTML = `
+              <div class="w-12 h-11 rounded-xl overflow-hidden bg-navy-900 shrink-0 border border-slate-200/60 dark:border-slate-700/70">
+                ${getSubjectArtworkSVG(it.subj)}
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-bold leading-snug line-clamp-2 ${isCurrent ? 'text-indigo-700 dark:text-indigo-200' : 'text-slate-900 dark:text-white'}">${escapeHtml(it.subj)}</p>
+                <div class="mt-1 flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span>${it.count} câu</span>
+                  <span>•</span>
+                  <span>${it.chapters} chương</span>
+                  <span>•</span>
+                  <span class="${it.mastery >= 50 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : ''}">${it.mastery}%</span>
+                </div>
+              </div>
+              <div class="shrink-0 w-6 h-6 rounded-full flex items-center justify-center ${
+                isCurrent ? 'bg-indigo-600 text-white' : 'border border-slate-300 dark:border-slate-600 text-transparent group-hover:border-indigo-400'
               }">
-                <span>${isCurrent ? 'Đang chọn ✓' : 'Chọn môn'}</span>
-              </button>
+                <i data-lucide="check" class="w-3.5 h-3.5"></i>
+              </div>
+            `;
+            btn.addEventListener('click', () => {
+              selectedSubjects.clear();
+              selectedSubjects.add(it.subj);
+              saveSelectedSubjectsToStorage();
+              closeSubjectPicker();
+              renderDashboard();
+            });
+            el.subjectPickerGrid.appendChild(btn);
+            return;
+          }
+
+          // 2) GROUPED SUBJECT: Compact Accordion Card with Sub-Options + Merge All
+          const isOpen = Boolean(q) || expandedSubjectGroups.has(g.key);
+          const totalQ = g.items.reduce((sum, it) => sum + it.count, 0);
+          const activeBadgeText = isAllSelected
+            ? `Đang gộp ${g.items.length} bộ`
+            : hasSelection
+              ? `Đang chọn: ${selectedInGroup[0].variant}`
+              : '';
+
+          const wrap = document.createElement('div');
+          wrap.className = `rounded-2xl border transition overflow-hidden ${
+            hasSelection
+              ? 'border-indigo-500/80 bg-indigo-50/40 dark:bg-indigo-500/10'
+              : 'border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-navy-800/80'
+          }`;
+
+          wrap.innerHTML = `
+            <button type="button" class="btn-toggle-subject-group w-full text-left p-2.5 flex items-center gap-3 hover:bg-slate-100/70 dark:hover:bg-navy-700/40 transition">
+              <div class="relative w-12 h-11 rounded-xl overflow-hidden bg-navy-900 shrink-0 border border-slate-200/60 dark:border-slate-700/70">
+                ${getSubjectArtworkSVG(g.firstSubj)}
+                <span class="absolute bottom-0.5 right-0.5 px-1.5 py-0.2 rounded-md bg-slate-950/85 text-white text-[9px] font-extrabold border border-white/20">${g.items.length}</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <p class="text-[13px] font-bold leading-snug line-clamp-2 text-slate-900 dark:text-white">${escapeHtml(g.base)}</p>
+                <div class="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                  <span>${g.items.length} bộ đề • ${totalQ} câu</span>
+                  ${activeBadgeText ? `<span class="px-1.5 py-0.5 rounded-md bg-indigo-600/15 text-indigo-600 dark:text-indigo-300 font-bold text-[10px]">${escapeHtml(activeBadgeText)}</span>` : ''}
+                </div>
+              </div>
+              <div class="shrink-0 w-7 h-7 rounded-xl bg-slate-200/70 dark:bg-navy-900/80 flex items-center justify-center text-slate-500 dark:text-slate-400 transition-transform duration-200 ${isOpen ? 'rotate-180 bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' : ''}">
+                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+              </div>
+            </button>
+            <div class="subject-accordion-body ${isOpen ? 'open' : ''}">
+              <div class="subject-accordion-inner">
+                <div class="subject-sublist px-2.5 pb-2.5 pt-1.5 border-t border-slate-200/70 dark:border-slate-700/60 space-y-1.5 bg-white/70 dark:bg-navy-900/60"></div>
+              </div>
             </div>
           `;
-          card.querySelector('.btn-pick-subject').addEventListener('click', () => {
+
+          wrap.querySelector('.btn-toggle-subject-group').addEventListener('click', () => {
+            if (expandedSubjectGroups.has(g.key)) {
+              expandedSubjectGroups.delete(g.key);
+            } else {
+              expandedSubjectGroups.add(g.key);
+            }
+            renderSubjectPickerCards();
+          });
+
+          const subList = wrap.querySelector('.subject-sublist');
+          g.items.forEach(it => {
+            const subActive = selectedSubjects.size === 1 && selectedSubjects.has(it.subj);
+            const inMerged = selectedSubjects.size > 1 && selectedSubjects.has(it.subj);
+            const subBtn = document.createElement('button');
+            subBtn.type = 'button';
+            subBtn.className = `w-full text-left px-3 py-2 rounded-xl border transition flex items-center justify-between gap-2.5 active:scale-[0.99] ${
+              subActive
+                ? 'border-indigo-500 bg-indigo-600 text-white shadow-sm shadow-indigo-500/30'
+                : inMerged
+                  ? 'border-indigo-500/50 bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
+                  : 'border-slate-200/80 dark:border-slate-700/70 bg-white dark:bg-navy-800 hover:border-indigo-400/70 text-slate-800 dark:text-slate-100'
+            }`;
+            subBtn.innerHTML = `
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full shrink-0 ${subActive ? 'bg-white' : 'bg-indigo-500'}"></span>
+                  <span class="text-xs font-bold truncate">${escapeHtml(it.variant)}</span>
+                </div>
+                <div class="mt-1 flex items-center gap-2 text-[10px] ${subActive ? 'text-indigo-100' : 'text-slate-500 dark:text-slate-400'}">
+                  <span>${it.count} câu</span>
+                  <span>•</span>
+                  <span>${it.chapters} chương</span>
+                  <div class="flex-1 max-w-[60px] h-1.5 rounded-full overflow-hidden ${subActive ? 'bg-white/25' : 'bg-slate-200 dark:bg-slate-700'}">
+                    <div class="h-full rounded-full ${subActive ? 'bg-white' : 'bg-emerald-500'}" style="width: ${it.mastery}%"></div>
+                  </div>
+                  <span>${it.mastery}%</span>
+                </div>
+              </div>
+              <div class="shrink-0">
+                ${subActive
+                  ? '<i data-lucide="check-circle-2" class="w-4 h-4 text-white"></i>'
+                  : '<i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>'
+                }
+              </div>
+            `;
+            subBtn.addEventListener('click', () => {
+              selectedSubjects.clear();
+              selectedSubjects.add(it.subj);
+              saveSelectedSubjectsToStorage();
+              closeSubjectPicker();
+              renderDashboard();
+            });
+            subList.appendChild(subBtn);
+          });
+
+          // Merge-all button for this group
+          const mergeBtn = document.createElement('button');
+          mergeBtn.type = 'button';
+          mergeBtn.className = `w-full px-3 py-1.5 rounded-xl border border-dashed transition flex items-center justify-center gap-1.5 text-[11px] font-bold active:scale-[0.99] ${
+            isAllSelected
+              ? 'border-indigo-500 bg-indigo-600 text-white'
+              : 'border-indigo-400/50 text-indigo-600 dark:text-indigo-300 hover:bg-indigo-500/10'
+          }`;
+          mergeBtn.innerHTML = `
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+            <span>${isAllSelected ? `Đang ôn gộp cả ${g.items.length} bộ đề (${totalQ} câu)` : `Ôn gộp tất cả ${g.items.length} bộ đề (${totalQ} câu)`}</span>
+          `;
+          mergeBtn.addEventListener('click', () => {
             selectedSubjects.clear();
-            selectedSubjects.add(subj);
-            try { localStorage.setItem(SUBJECT_STORAGE_KEY, subj); } catch {}
+            g.items.forEach(it => selectedSubjects.add(it.subj));
+            saveSelectedSubjectsToStorage();
             closeSubjectPicker();
             renderDashboard();
           });
-          el.subjectPickerGrid.appendChild(card);
+          subList.appendChild(mergeBtn);
+
+          el.subjectPickerGrid.appendChild(wrap);
         });
+
+        lucide.createIcons();
       }
+
+      // Wire Subject Picker search & collapse buttons
+      (function wireSubjectPickerControls() {
+        const searchInput = document.getElementById('input-search-subject-picker');
+        const clearBtn = document.getElementById('btn-clear-subject-search');
+        const collapseBtn = document.getElementById('btn-collapse-subject-groups');
+        if (searchInput) {
+          searchInput.addEventListener('input', () => {
+            subjectPickerSearchQuery = searchInput.value;
+            if (clearBtn) clearBtn.classList.toggle('hidden', !subjectPickerSearchQuery);
+            renderSubjectPickerCards();
+          });
+        }
+        if (clearBtn && searchInput) {
+          clearBtn.addEventListener('click', () => {
+            subjectPickerSearchQuery = '';
+            searchInput.value = '';
+            clearBtn.classList.add('hidden');
+            renderSubjectPickerCards();
+            searchInput.focus();
+          });
+        }
+        if (collapseBtn) {
+          collapseBtn.addEventListener('click', () => {
+            expandedSubjectGroups.clear();
+            renderSubjectPickerCards();
+          });
+        }
+      })();
 
       function renderDashboard() {
         renderResumeSessionBanner();
@@ -3132,26 +3426,36 @@
           if (!subjectsMap.has(sName)) selectedSubjects.delete(sName);
         });
 
-        // Always enforce single active subject (no multi-select, no 'Tất cả')
         const sortedSubjectNames = Array.from(subjectsMap.keys()).sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
-        if (sortedSubjectNames.length > 0 && selectedSubjects.size !== 1) {
-          let savedSubj = '';
-          try { savedSubj = localStorage.getItem(SUBJECT_STORAGE_KEY) || ''; } catch {}
-          const pick = subjectsMap.has(savedSubj) ? savedSubj : sortedSubjectNames[0];
+        if (sortedSubjectNames.length > 0 && selectedSubjects.size === 0) {
+          const restored = loadSelectedSubjectsFromStorage(subjectsMap);
           selectedSubjects.clear();
-          selectedSubjects.add(pick);
+          if (restored.length > 0) {
+            restored.forEach(s => selectedSubjects.add(s));
+          } else {
+            selectedSubjects.add(sortedSubjectNames[0]);
+          }
         }
 
-        const activeSubjName = Array.from(selectedSubjects)[0] || '';
+        const activeSubjList = Array.from(selectedSubjects);
+        const firstActiveSubj = activeSubjList[0] || '';
+        let displaySubjTitle = firstActiveSubj || 'Chưa có môn học';
+        if (activeSubjList.length > 1) {
+          const baseName = parseSubjectGroupName(firstActiveSubj).base;
+          displaySubjTitle = `${baseName} (Gộp ${activeSubjList.length} bộ đề)`;
+        }
         if (el.currentSubjectName) {
-          el.currentSubjectName.textContent = activeSubjName || 'Chưa có môn học';
+          el.currentSubjectName.textContent = displaySubjTitle;
         }
         if (el.currentSubjectThumb) {
-          el.currentSubjectThumb.innerHTML = activeSubjName ? getSubjectArtworkSVG(activeSubjName) : '';
+          el.currentSubjectThumb.innerHTML = firstActiveSubj ? getSubjectArtworkSVG(firstActiveSubj) : '';
         }
         if (el.selectedSubjectsHint) {
+          const uniqueGroupsCount = new Set(sortedSubjectNames.map(s => parseSubjectGroupName(s).base.toLowerCase())).size;
           el.selectedSubjectsHint.textContent = sortedSubjectNames.length > 1
-            ? `Có ${sortedSubjectNames.length} môn — nhấn để đổi môn`
+            ? (uniqueGroupsCount < sortedSubjectNames.length
+                ? `Có ${uniqueGroupsCount} môn (${sortedSubjectNames.length} bộ đề) — nhấn để đổi`
+                : `Có ${sortedSubjectNames.length} môn — nhấn để đổi môn`)
             : '1 môn đang sẵn sàng';
         }
 
