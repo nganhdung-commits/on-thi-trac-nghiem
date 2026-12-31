@@ -2,7 +2,11 @@
 <html lang="vi" class="dark" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="app-version" content="2027.01.01-layout-v2" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0b1120" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -568,7 +572,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="relative z-10 max-w-4xl lg:max-w-5xl mx-auto px-4 py-5 sm:py-7 pb-32 lg:pb-24">
+  <main class="relative z-10 max-w-4xl lg:max-w-5xl mx-auto px-4 py-5 sm:py-7 pb-40 lg:pb-24">
 
     <!-- VIEW 1: DASHBOARD -->
     <section id="view-dashboard" class="space-y-6 animate-fade-up">
@@ -885,20 +889,6 @@
             <div id="exam-history-chart" class="w-full h-28"></div>
           </div>
           <div id="exam-history-list" class="space-y-2.5"></div>
-        </div>
-      </div>
-
-      <!-- Mobile Sticky Bottom CTA Bar (Always reachable in thumb zone on <1024px) -->
-      <div id="mobile-sticky-start-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 px-4 pt-2.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-white/92 dark:bg-navy-900/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-700/80 shadow-[0_-10px_30px_-10px_rgba(0,0,0,0.28)]">
-        <div class="max-w-4xl mx-auto space-y-1.5">
-          <div class="flex items-center justify-between gap-2 px-0.5 text-[11px]">
-            <span id="mobile-sticky-summary" class="font-semibold text-slate-600 dark:text-slate-300 truncate">Trắc nghiệm • Tất cả chương</span>
-            <span id="mobile-sticky-count" class="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">Sẵn sàng</span>
-          </div>
-          <button id="btn-start-quiz-mobile" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-[15px] shadow-[0_4px_0_#3730a3,0_10px_20px_-6px_rgba(79,70,229,0.55)] active:translate-y-[3px] active:shadow-[0_1px_0_#3730a3] flex items-center justify-center gap-2 transition">
-            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-            <span id="btn-start-label-mobile">Bắt đầu luyện tập</span>
-          </button>
         </div>
       </div>
     </section>
@@ -1401,6 +1391,20 @@
     </section>
 
   </main>
+
+  <!-- Mobile Fixed Bottom CTA Bar (Direct child of <body> so iOS Safari/PWA viewport-fixed works cleanly above toolbar & Home Indicator) -->
+  <div id="mobile-sticky-start-bar" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 px-4 pt-2.5 bg-white/95 dark:bg-navy-900/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-700/80 shadow-[0_-10px_30px_-10px_rgba(0,0,0,0.32)]" style="padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));">
+    <div class="max-w-4xl mx-auto space-y-1.5">
+      <div class="flex items-center justify-between gap-2 px-0.5 text-[11px]">
+        <span id="mobile-sticky-summary" class="font-semibold text-slate-600 dark:text-slate-300 truncate">Trắc nghiệm • Tất cả chương</span>
+        <span id="mobile-sticky-count" class="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">Sẵn sàng</span>
+      </div>
+      <button id="btn-start-quiz-mobile" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-[15px] shadow-[0_4px_0_#3730a3,0_10px_20px_-6px_rgba(79,70,229,0.55)] active:translate-y-[3px] active:shadow-[0_1px_0_#3730a3] flex items-center justify-center gap-2 transition">
+        <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+        <span id="btn-start-label-mobile">Bắt đầu luyện tập</span>
+      </button>
+    </div>
+  </div>
   <!-- Subject Picker Modal -->
   <div id="modal-subject-picker" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-sm">
     <div class="w-full max-w-2xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl overflow-hidden animate-fade-up">
@@ -2759,6 +2763,8 @@
         el.viewExam.classList.add('hidden');
         el.viewAudio.classList.add('hidden');
         el.viewResult.classList.add('hidden');
+        const mobileStickyBar = document.getElementById('mobile-sticky-start-bar');
+        if (mobileStickyBar) mobileStickyBar.classList.toggle('hidden', name !== 'dashboard');
         if (name === 'dashboard') {
           el.viewDashboard.classList.remove('hidden');
           renderDashboard();
@@ -7548,6 +7554,43 @@
       syncMusicAudioSettings();
       lucide.createIcons();
       syncFromGithub({ silent: true });
+
+      // === AUTO-UPDATE CHECKER FOR PWA / HOME SCREEN LINKS ===
+      (function setupAutoUpdateChecker() {
+        if (!/^https?:$/i.test(window.location.protocol)) return;
+        const metaVer = document.querySelector('meta[name="app-version"]');
+        const currentVer = metaVer ? metaVer.getAttribute('content') : '';
+        if (!currentVer) return;
+        let lastCheck = 0;
+        let notifiedUpdate = false;
+        async function checkUpdate() {
+          const now = Date.now();
+          if (now - lastCheck < 30000) return;
+          lastCheck = now;
+          try {
+            const url = window.location.pathname + (window.location.pathname.endsWith('/') ? 'index.html' : '') + '?_v=' + now;
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) return;
+            const text = await res.text();
+            const match = text.match(/<meta\s+name=["']app-version["']\s+content=["']([^"']+)["']/i);
+            const remoteVer = match ? match[1] : '';
+            if (remoteVer && remoteVer !== currentVer) {
+              const inActiveQuiz = Boolean(typeof currentSession !== 'undefined' && currentSession);
+              if (!inActiveQuiz) {
+                const nextUrl = window.location.pathname + '?v=' + encodeURIComponent(remoteVer) + window.location.hash;
+                window.location.replace(nextUrl);
+              } else if (!notifiedUpdate && typeof showToast === 'function') {
+                notifiedUpdate = true;
+                showToast('Đã có phiên bản mới — trang sẽ tự cập nhật sau khi hoàn thành bài.', 'info');
+              }
+            }
+          } catch (_) { /* ignore offline/network errors */ }
+        }
+        window.addEventListener('load', () => setTimeout(checkUpdate, 1500));
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') checkUpdate();
+        });
+      })();
     })();
   </script>
 </body>
