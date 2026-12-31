@@ -568,7 +568,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="relative z-10 max-w-4xl mx-auto px-4 py-6 sm:py-8 pb-24">
+  <main class="relative z-10 max-w-4xl lg:max-w-5xl mx-auto px-4 py-5 sm:py-7 pb-32 lg:pb-24">
 
     <!-- VIEW 1: DASHBOARD -->
     <section id="view-dashboard" class="space-y-6 animate-fade-up">
@@ -592,6 +592,194 @@
             </button>
           </div>
         </div>
+      </div>
+
+      <!-- Practice Configuration (Option 1: Hero Subject+Chapter Top, Desktop 2-Col Sticky Launch, Mobile Sticky Bottom CTA) -->
+      <div class="lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start space-y-4 lg:space-y-0">
+
+        <!-- Left Column: Prioritized Setup Controls -->
+        <div class="lg:col-span-7 rounded-2xl p-4 sm:p-5 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-4">
+
+          <!-- PRIORITY 1: Unified Subject & Chapter Hero Block -->
+          <div class="rounded-2xl p-3.5 sm:p-4 bg-gradient-to-b from-indigo-50/90 to-slate-50/90 dark:from-indigo-950/45 dark:to-navy-900/90 border border-indigo-200/80 dark:border-indigo-500/30 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>Môn học & Chương</span>
+              </span>
+              <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Ưu tiên số 1</span>
+            </div>
+
+            <!-- Prominent Full-Width Subject Picker Trigger (No text crushing) -->
+            <button id="btn-open-subject-picker" type="button" class="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 dark:hover:border-indigo-400 shadow-sm transition text-left group active:scale-[0.99]">
+              <div class="flex items-center gap-3 min-w-0">
+                <div id="current-subject-thumb" class="w-12 h-11 rounded-xl overflow-hidden shrink-0 border border-slate-200/80 dark:border-slate-700/80 bg-indigo-950"></div>
+                <div class="min-w-0">
+                  <div id="current-subject-name" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug line-clamp-2">Chưa có môn học</div>
+                  <div id="selected-subjects-hint" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">Nhấn để đổi môn học</div>
+                </div>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-indigo-600/12 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 group-hover:bg-indigo-600 group-hover:text-white text-xs font-bold transition">
+                <span>Đổi</span>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+              </span>
+            </button>
+            <div id="subject-pills" class="hidden"></div>
+
+            <!-- Prominent Chapter Selector right inside Hero Block -->
+            <div class="space-y-1.5">
+              <label for="select-chapter" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chương đang chọn</label>
+              <select id="select-chapter" class="w-full rounded-xl px-3.5 py-3 text-sm font-bold bg-white dark:bg-navy-800 border-2 border-indigo-200/90 dark:border-indigo-500/35 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 shadow-sm cursor-pointer">
+                <option value="ALL">Tất cả các chương</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PRIORITY 2: Compact 1-Row Study Mode Selector (5 Modes) -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chế độ học</span>
+              <span id="survival-record-hint" class="hidden text-[11px] font-bold text-rose-500 dark:text-rose-400">Kỷ lục sinh tồn: 0 câu</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+              <button type="button" data-mode="quiz" class="mode-pill flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+                <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
+                <span class="leading-tight text-center">Trắc nghiệm</span>
+              </button>
+              <button type="button" data-mode="flashcard" class="mode-pill flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+                <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+                <span class="leading-tight text-center">Lật thẻ</span>
+              </button>
+              <button type="button" data-mode="exam" class="mode-pill flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+                <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
+                <span class="leading-tight text-center">Thi thử</span>
+              </button>
+              <button type="button" data-mode="survival" class="mode-pill flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+                <i data-lucide="heart" class="w-4 h-4 shrink-0"></i>
+                <span class="leading-tight text-center">Sinh tồn 3❤️</span>
+              </button>
+              <button type="button" data-mode="audio" class="mode-pill flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border text-[11px] sm:text-xs font-bold transition">
+                <i data-lucide="headphones" class="w-4 h-4 shrink-0"></i>
+                <span class="leading-tight text-center">Nghe ôn bài</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam Duration Pills (Only visible in Exam mode) -->
+          <div id="exam-duration-wrap" class="hidden space-y-2 p-3 rounded-xl bg-amber-500/5 dark:bg-amber-500/10 border border-amber-500/25">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">Thời gian làm bài thi thử</span>
+            <div id="exam-duration-pills" class="flex flex-wrap gap-1.5 sm:gap-2">
+              <button type="button" data-minutes="10" class="exam-dur-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">10 phút</button>
+              <button type="button" data-minutes="15" class="exam-dur-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">15 phút</button>
+              <button type="button" data-minutes="30" class="exam-dur-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">30 phút</button>
+              <button type="button" data-minutes="45" class="exam-dur-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">45 phút</button>
+              <button type="button" data-minutes="60" class="exam-dur-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">60 phút</button>
+            </div>
+          </div>
+
+          <!-- PRIORITY 3: Compact Question Count + Smart Filter -->
+          <div id="wrap-question-count" class="space-y-1.5">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Số lượng câu hỏi</span>
+            <div id="count-pills" class="grid grid-cols-5 gap-1.5 sm:gap-2">
+              <button type="button" data-count="10" class="count-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold border transition text-center whitespace-nowrap">10 câu</button>
+              <button type="button" data-count="20" class="count-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold border transition text-center whitespace-nowrap">20 câu</button>
+              <button type="button" data-count="30" class="count-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold border transition text-center whitespace-nowrap">30 câu</button>
+              <button type="button" data-count="50" class="count-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold border transition text-center whitespace-nowrap">50 câu</button>
+              <button type="button" data-count="ALL" class="count-pill py-2 px-1 rounded-xl text-[11px] sm:text-xs font-semibold border transition text-center whitespace-nowrap">Tất cả</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Bộ lọc thông minh</span>
+            <div id="filter-pills" class="flex flex-wrap gap-1.5 sm:gap-2">
+              <button type="button" data-filter="all" class="filter-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition">Tất cả</button>
+              <button type="button" data-filter="unseen" class="filter-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span id="filter-unseen-label">Chưa làm (0)</span>
+              </button>
+              <button type="button" data-filter="bookmarked" class="filter-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                <i data-lucide="star" class="w-3.5 h-3.5"></i>
+                <span id="filter-bookmarked-label">Đã gắn sao (0)</span>
+              </button>
+              <button type="button" data-filter="leech" title="Những câu bạn từng làm sai từ 2 lần trở lên" class="filter-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                <span id="filter-leech-label">Câu hay bẫy (0)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PRIORITY 4: Collapsible Advanced Shuffle & Reset Options -->
+          <div class="rounded-xl bg-slate-50 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-700/70 overflow-hidden">
+            <button id="btn-toggle-adv-options" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition">
+              <div class="flex items-center gap-2 min-w-0">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i>
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200 shrink-0">Tùy chọn đảo & tiến độ</span>
+                <span id="adv-options-summary" class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-300 truncate">• Đảo đáp án, Đảo câu</span>
+              </div>
+              <i id="icon-adv-options-chevron" data-lucide="chevron-down" class="w-4 h-4 text-slate-400 shrink-0 transition-transform"></i>
+            </button>
+            <div id="adv-options-body" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 dark:border-slate-700/70 space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label id="wrap-shuffle-options" class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="shuffle" class="w-4 h-4 text-indigo-500"></i>
+                    <span class="text-xs sm:text-sm font-medium">Đảo đáp án A/B/C/D</span>
+                  </div>
+                  <input id="toggle-shuffle-options" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+                </label>
+
+                <label class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 cursor-pointer">
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="list-ordered" class="w-4 h-4 text-blue-500"></i>
+                    <span class="text-xs sm:text-sm font-medium">Đảo thứ tự câu hỏi</span>
+                  </div>
+                  <input id="toggle-shuffle-questions" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
+                </label>
+              </div>
+              <div class="flex justify-end pt-0.5">
+                <button id="btn-reset-progress" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>Đặt lại tiến độ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column (Desktop Only): Sticky Session Summary & Primary Launch CTA -->
+        <aside class="hidden lg:block lg:col-span-5 lg:sticky lg:top-20">
+          <div class="rounded-2xl p-5 bg-white dark:bg-navy-800 border border-indigo-200/90 dark:border-indigo-500/35 shadow-md shadow-indigo-500/5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="text-base font-extrabold text-slate-900 dark:text-white">Tóm tắt buổi học</h2>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Sẵn sàng</span>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-900/80 border border-slate-200/80 dark:border-slate-700/70 space-y-1">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Môn & Chương</div>
+                <div id="summary-desktop-subject" class="font-bold text-slate-900 dark:text-white leading-snug">—</div>
+                <div id="summary-desktop-chapter" class="text-xs font-medium text-indigo-600 dark:text-indigo-300 leading-snug">Tất cả các chương</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/80 border border-slate-200/80 dark:border-slate-700/70">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Chế độ</div>
+                  <div id="summary-desktop-mode" class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5">Trắc nghiệm</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-navy-900/80 border border-slate-200/80 dark:border-slate-700/70">
+                  <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Số lượng & Lọc</div>
+                  <div id="summary-desktop-count" class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-0.5 truncate">30 câu • Tất cả</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Primary Start Button (Desktop) -->
+            <button id="btn-start-quiz" type="button" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-base shadow-[0_4px_0_#3730a3,0_10px_22px_-6px_rgba(79,70,229,0.55)] active:translate-y-[3px] active:shadow-[0_1px_0_#3730a3] flex items-center justify-center gap-2 transition">
+              <i data-lucide="play" class="w-5 h-5 fill-current"></i>
+              <span id="btn-start-label">Bắt đầu luyện tập</span>
+            </button>
+          </div>
+        </aside>
       </div>
 
       <!-- 2x2 Stats Grid -->
@@ -655,150 +843,6 @@
         </button>
       </div>
 
-      <!-- Practice Configuration Card -->
-      <div class="rounded-2xl p-5 sm:p-6 bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 shadow-sm space-y-5">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
-              <i data-lucide="sliders-horizontal" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Thiết lập luyện tập</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Chọn chế độ học, bộ lọc, chương và tùy chọn đảo</p>
-            </div>
-          </div>
-          <button id="btn-reset-progress" type="button" class="text-xs font-medium text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 transition">
-            Đặt lại tiến độ
-          </button>
-        </div>
-
-        <!-- Study Mode Selector (5 Modes) -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chế độ học</span>
-            <span id="survival-record-hint" class="hidden text-[11px] font-bold text-rose-500 dark:text-rose-400">Kỷ lục sinh tồn: 0 câu</span>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
-            <button type="button" data-mode="quiz" class="mode-pill flex items-center justify-center gap-2 p-3 rounded-xl border text-xs sm:text-sm font-bold transition">
-              <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
-              <span>Trắc nghiệm</span>
-            </button>
-            <button type="button" data-mode="flashcard" class="mode-pill flex items-center justify-center gap-2 p-3 rounded-xl border text-xs sm:text-sm font-bold transition">
-              <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
-              <span>Lật thẻ</span>
-            </button>
-            <button type="button" data-mode="exam" class="mode-pill flex items-center justify-center gap-2 p-3 rounded-xl border text-xs sm:text-sm font-bold transition">
-              <i data-lucide="clock" class="w-4 h-4 shrink-0"></i>
-              <span>Thi thử</span>
-            </button>
-            <button type="button" data-mode="survival" class="mode-pill flex items-center justify-center gap-2 p-3 rounded-xl border text-xs sm:text-sm font-bold transition">
-              <i data-lucide="heart" class="w-4 h-4 shrink-0"></i>
-              <span>Sinh tồn 3❤️</span>
-            </button>
-            <button type="button" data-mode="audio" class="mode-pill col-span-2 sm:col-span-1 flex items-center justify-center gap-2 p-3 rounded-xl border text-xs sm:text-sm font-bold transition">
-              <i data-lucide="headphones" class="w-4 h-4 shrink-0"></i>
-              <span>Nghe ôn bài</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Exam Duration Pills (Only visible in Exam mode) -->
-        <div id="exam-duration-wrap" class="hidden space-y-2 p-3.5 rounded-xl bg-amber-500/5 dark:bg-amber-500/10 border border-amber-500/25">
-          <span class="block text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">Thời gian làm bài thi thử</span>
-          <div id="exam-duration-pills" class="flex flex-wrap gap-2">
-            <button type="button" data-minutes="10" class="exam-dur-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition">10 phút</button>
-            <button type="button" data-minutes="15" class="exam-dur-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition">15 phút</button>
-            <button type="button" data-minutes="30" class="exam-dur-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition">30 phút</button>
-            <button type="button" data-minutes="45" class="exam-dur-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition">45 phút</button>
-            <button type="button" data-minutes="60" class="exam-dur-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition">60 phút</button>
-          </div>
-        </div>
-
-        <!-- Single Subject Selector Trigger -->
-        <div class="space-y-2">
-          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Môn học</span>
-          <button id="btn-open-subject-picker" type="button" class="w-full flex items-center justify-between gap-3 p-2.5 rounded-2xl bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition text-left group">
-            <div class="flex items-center gap-3 min-w-0">
-              <div id="current-subject-thumb" class="w-14 h-10 rounded-xl overflow-hidden shrink-0 border border-slate-200/80 dark:border-slate-700/80 bg-indigo-950"></div>
-              <div class="min-w-0">
-                <div id="current-subject-name" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">Chưa có môn học</div>
-                <div id="selected-subjects-hint" class="text-xs text-slate-500 dark:text-slate-400 truncate">Nhấn để đổi môn học</div>
-              </div>
-            </div>
-            <span class="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-indigo-600 group-hover:bg-indigo-500 text-white text-xs font-bold shadow-sm transition">
-              <span>Chọn môn</span>
-              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-            </span>
-          </button>
-          <div id="subject-pills" class="hidden"></div>
-        </div>
-
-        <!-- Smart Question Filter Pills -->
-        <div class="space-y-2">
-          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Bộ lọc thông minh</span>
-          <div id="filter-pills" class="flex flex-wrap gap-2">
-            <button type="button" data-filter="all" class="filter-pill px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">Tất cả</button>
-            <button type="button" data-filter="unseen" class="filter-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              <span id="filter-unseen-label">Chưa làm (0)</span>
-            </button>
-            <button type="button" data-filter="bookmarked" class="filter-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
-              <i data-lucide="star" class="w-3.5 h-3.5"></i>
-              <span id="filter-bookmarked-label">Đã gắn sao (0)</span>
-            </button>
-            <button type="button" data-filter="leech" title="Những câu bạn từng làm sai từ 2 lần trở lên" class="filter-pill inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition">
-              <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
-              <span id="filter-leech-label">Câu hay bẫy (0)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Chapter Select -->
-        <div class="space-y-2">
-          <label for="select-chapter" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Chọn Chương</label>
-          <select id="select-chapter" class="w-full rounded-xl px-3.5 py-2.5 text-sm font-medium bg-slate-50 dark:bg-navy-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="ALL">Tất cả các chương</option>
-          </select>
-        </div>
-
-        <!-- Question Count Pills -->
-        <div id="wrap-question-count" class="space-y-2">
-          <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Số lượng câu hỏi</span>
-          <div id="count-pills" class="flex flex-wrap gap-2">
-            <button type="button" data-count="10" class="count-pill px-4 py-2 rounded-xl text-sm font-semibold border transition">10 câu</button>
-            <button type="button" data-count="20" class="count-pill px-4 py-2 rounded-xl text-sm font-semibold border transition">20 câu</button>
-            <button type="button" data-count="30" class="count-pill px-4 py-2 rounded-xl text-sm font-semibold border transition">30 câu</button>
-            <button type="button" data-count="50" class="count-pill px-4 py-2 rounded-xl text-sm font-semibold border transition">50 câu</button>
-            <button type="button" data-count="ALL" class="count-pill px-4 py-2 rounded-xl text-sm font-semibold border transition">Tất cả</button>
-          </div>
-        </div>
-
-        <!-- Toggles -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <label id="wrap-shuffle-options" class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-700/70 cursor-pointer">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="shuffle" class="w-4 h-4 text-indigo-500"></i>
-              <span class="text-sm font-medium">Đảo đáp án A/B/C/D</span>
-            </div>
-            <input id="toggle-shuffle-options" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
-          </label>
-
-          <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 dark:bg-navy-900/70 border border-slate-200 dark:border-slate-700/70 cursor-pointer">
-            <div class="flex items-center gap-2.5">
-              <i data-lucide="list-ordered" class="w-4 h-4 text-blue-500"></i>
-              <span class="text-sm font-medium">Đảo thứ tự câu hỏi</span>
-            </div>
-            <input id="toggle-shuffle-questions" type="checkbox" checked class="w-4 h-4 accent-indigo-600 rounded cursor-pointer" />
-          </label>
-        </div>
-
-        <!-- Start Button -->
-        <button id="btn-start-quiz" type="button" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-bold text-base shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition active:scale-[0.99]">
-          <i data-lucide="play" class="w-5 h-5 fill-current"></i>
-          <span id="btn-start-label">Bắt đầu luyện tập</span>
-        </button>
-      </div>
-
       <!-- Chapter Breakdown (Weakest Chapter Spotlight) -->
       <div id="chapter-stats-card" class="rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-700/70 shadow-sm overflow-hidden">
         <button id="btn-toggle-chapter-stats" type="button" class="w-full p-5 flex items-center justify-between text-left hover:bg-slate-50 dark:hover:bg-navy-900/40 transition">
@@ -841,6 +885,20 @@
             <div id="exam-history-chart" class="w-full h-28"></div>
           </div>
           <div id="exam-history-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Sticky Bottom CTA Bar (Always reachable in thumb zone on <1024px) -->
+      <div id="mobile-sticky-start-bar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 px-4 pt-2.5 pb-[max(0.85rem,env(safe-area-inset-bottom))] bg-white/92 dark:bg-navy-900/95 backdrop-blur-xl border-t border-slate-200/90 dark:border-slate-700/80 shadow-[0_-10px_30px_-10px_rgba(0,0,0,0.28)]">
+        <div class="max-w-4xl mx-auto space-y-1.5">
+          <div class="flex items-center justify-between gap-2 px-0.5 text-[11px]">
+            <span id="mobile-sticky-summary" class="font-semibold text-slate-600 dark:text-slate-300 truncate">Trắc nghiệm • Tất cả chương</span>
+            <span id="mobile-sticky-count" class="font-bold text-indigo-600 dark:text-indigo-400 shrink-0">Sẵn sàng</span>
+          </div>
+          <button id="btn-start-quiz-mobile" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white font-extrabold text-[15px] shadow-[0_4px_0_#3730a3,0_10px_20px_-6px_rgba(79,70,229,0.55)] active:translate-y-[3px] active:shadow-[0_1px_0_#3730a3] flex items-center justify-center gap-2 transition">
+            <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+            <span id="btn-start-label-mobile">Bắt đầu luyện tập</span>
+          </button>
         </div>
       </div>
     </section>
@@ -3166,21 +3224,20 @@
           el.selectChapter.value = 'ALL';
         }
 
-        // Study mode pills
+        // Study mode pills (compact 1-row 5-icon grid)
         el.modePills.forEach(btn => {
           const isActive = btn.dataset.mode === studyMode;
-          const spanCls = btn.dataset.mode === 'audio' ? 'col-span-2 sm:col-span-1 ' : '';
           if (isActive) {
             const activeColors = btn.dataset.mode === 'survival'
-              ? 'bg-rose-600 text-white border-rose-600 shadow-sm shadow-rose-600/20'
+              ? 'bg-rose-600 text-white border-rose-600 shadow-sm shadow-rose-600/25'
               : (btn.dataset.mode === 'exam'
-                ? 'bg-amber-600 text-white border-amber-600 shadow-sm shadow-amber-600/20'
+                ? 'bg-amber-600 text-white border-amber-600 shadow-sm shadow-amber-600/25'
                 : (btn.dataset.mode === 'audio'
-                  ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm shadow-cyan-600/20'
-                  : 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20'));
-            btn.className = `mode-pill ${spanCls}flex items-center justify-center gap-2 p-3 rounded-xl border text-xs sm:text-sm font-bold transition ${activeColors}`;
+                  ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm shadow-cyan-600/25'
+                  : 'bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/25'));
+            btn.className = `mode-pill flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border text-[11px] sm:text-xs font-bold transition ${activeColors}`;
           } else {
-            btn.className = `mode-pill ${spanCls}flex items-center justify-center gap-2 p-3 rounded-xl border text-xs sm:text-sm font-bold transition bg-slate-50 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400`;
+            btn.className = `mode-pill flex flex-col items-center justify-center gap-1 py-2.5 px-1 rounded-xl border text-[11px] sm:text-xs font-bold transition bg-slate-50 dark:bg-navy-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400`;
           }
         });
 
@@ -3216,15 +3273,17 @@
           el.btnStartLabel.textContent = 'Bắt đầu luyện tập';
         }
 
-        // Count pills
+        // Count pills (compact 5-col grid)
         el.countPills.forEach(btn => {
           const isActive = btn.dataset.count === String(selectedCount);
           if (isActive) {
-            btn.className = 'count-pill px-4 py-2 rounded-xl text-sm font-semibold border transition bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20';
+            btn.className = 'count-pill py-2 px-1 rounded-xl text-xs sm:text-sm font-bold border transition text-center bg-indigo-600 text-white border-indigo-600 shadow-sm shadow-indigo-600/20';
           } else {
-            btn.className = 'count-pill px-4 py-2 rounded-xl text-sm font-semibold border transition bg-slate-50 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
+            btn.className = 'count-pill py-2 px-1 rounded-xl text-xs sm:text-sm font-semibold border transition text-center bg-slate-50 dark:bg-navy-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400';
           }
         });
+
+        if (typeof syncLaunchSummary === 'function') syncLaunchSummary();
 
         renderChapterStats(scopedQuestions);
         renderExamHistory();
@@ -4497,6 +4556,57 @@
       });
 
       el.btnStartQuiz.addEventListener('click', () => startSession({ wrongOnly: false, mode: studyMode }));
+      const btnStartMobile = document.getElementById('btn-start-quiz-mobile');
+      if (btnStartMobile) {
+        btnStartMobile.addEventListener('click', () => startSession({ wrongOnly: false, mode: studyMode }));
+      }
+      const btnToggleAdv = document.getElementById('btn-toggle-adv-options');
+      if (btnToggleAdv) {
+        btnToggleAdv.addEventListener('click', () => {
+          const body = document.getElementById('adv-options-body');
+          const chev = document.getElementById('icon-adv-options-chevron');
+          if (!body) return;
+          const isOpen = !body.classList.toggle('hidden');
+          if (chev) chev.style.transform = isOpen ? 'rotate(180deg)' : '';
+        });
+      }
+      function syncLaunchSummary() {
+        const modeMap = { quiz: 'Trắc nghiệm', flashcard: 'Lật thẻ', exam: `Thi thử (${examDurationMinutes}p)`, survival: 'Sinh tồn 3❤️', audio: 'Nghe ôn bài' };
+        const filterMap = { all: 'Tất cả', unseen: 'Chưa làm', bookmarked: 'Đã gắn sao', leech: 'Câu hay bẫy' };
+        const subjName = (document.getElementById('current-subject-name') || {}).textContent || 'Chưa chọn môn';
+        const sel = el.selectChapter;
+        const chapText = sel && sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent : 'Tất cả các chương';
+        const cntText = studyMode === 'survival' ? '3 mạng ❤️' : (String(selectedCount) === 'ALL' ? 'Tất cả câu' : `${selectedCount} câu`);
+        const modeText = modeMap[studyMode] || 'Trắc nghiệm';
+        const filterText = filterMap[selectedFilter] || 'Tất cả';
+
+        const dSubj = document.getElementById('summary-desktop-subject');
+        const dChap = document.getElementById('summary-desktop-chapter');
+        const dMode = document.getElementById('summary-desktop-mode');
+        const dCnt = document.getElementById('summary-desktop-count');
+        if (dSubj) dSubj.textContent = subjName;
+        if (dChap) dChap.textContent = chapText;
+        if (dMode) dMode.textContent = modeText;
+        if (dCnt) dCnt.textContent = `${cntText} • ${filterText}`;
+
+        const mSum = document.getElementById('mobile-sticky-summary');
+        const mCnt = document.getElementById('mobile-sticky-count');
+        const mLbl = document.getElementById('btn-start-label-mobile');
+        if (mSum) mSum.textContent = `${modeText} • ${chapText}`;
+        if (mCnt) mCnt.textContent = cntText;
+        if (mLbl && el.btnStartLabel) mLbl.textContent = el.btnStartLabel.textContent;
+
+        const advSum = document.getElementById('adv-options-summary');
+        if (advSum) {
+          const parts = [];
+          if (el.toggleShuffleOptions && el.toggleShuffleOptions.checked) parts.push('Đảo đáp án');
+          if (el.toggleShuffleQuestions && el.toggleShuffleQuestions.checked) parts.push('Đảo câu');
+          advSum.textContent = parts.length ? '• ' + parts.join(', ') : '• Không đảo';
+        }
+      }
+      if (el.selectChapter) el.selectChapter.addEventListener('change', syncLaunchSummary);
+      if (el.toggleShuffleOptions) el.toggleShuffleOptions.addEventListener('change', syncLaunchSummary);
+      if (el.toggleShuffleQuestions) el.toggleShuffleQuestions.addEventListener('change', syncLaunchSummary);
       el.btnPracticeWrong.addEventListener('click', () => startSession({ wrongOnly: true, mode: studyMode === 'exam' ? 'quiz' : studyMode }));
 
       if (el.btnResumeSession) {
